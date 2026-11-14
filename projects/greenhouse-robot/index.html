@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Greenhouse harvesting robot: B.Sc. thesis · Md Firoz Wadud</title>
+<meta name="description" content="My B.Sc. thesis with three teammates: a tracked robot with a 6-DOF arm that uses ROS, inverse kinematics and deep learning to find and reach ripe tomatoes.">
+<link rel="canonical" href="https://firozwadud.github.io/projects/greenhouse-robot/">
+<meta name="author" content="Md Firoz Wadud">
+<meta name="theme-color" content="#F6F2E8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Firoz Wadud">
+<meta property="og:title" content="Greenhouse harvesting robot: B.Sc. thesis · Md Firoz Wadud">
+<meta property="og:description" content="My B.Sc. thesis with three teammates: a tracked robot with a 6-DOF arm that uses ROS, inverse kinematics and deep learning to find and reach ripe tomatoes.">
+<meta property="og:url" content="https://firozwadud.github.io/projects/greenhouse-robot/">
+<meta property="og:image" content="https://firozwadud.github.io/assets/img/og-greenhouse-robot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=fb3b6e42">
+<script>try{document.documentElement.classList.add("js");if(localStorage.getItem("fw-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+
+</head>
+<body class="" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-mark" viewBox="0 0 32 32"><path d="M6 28V14a10 10 0 0 1 20 0v14M3 28h26"/><path d="M16 28V19"/><path d="M16 22c-4.5 0-7-2.2-7-6 4.2 0 7 2.2 7 6Z"/><path d="M16 19c0-3.4 2.4-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-8.5 5-15 15-15 0 10.5-6 15.5-14 15.5"/><path d="M5 20c2-4.5 5-7.5 9-9.5"/></symbol>
+<symbol id="i-rover" viewBox="0 0 48 32"><circle cx="11" cy="25.5" r="4.5"/><circle cx="24" cy="25.5" r="4.5"/><circle cx="37" cy="25.5" r="4.5"/><rect x="8" y="12.5" width="32" height="8" rx="2.5"/><path d="M33 12.5V5.5"/><rect x="29" y="1.5" width="9" height="4" rx="1.2"/><path d="M8 15.5 3.5 10.5 6.5 6.5"/></symbol>
+<symbol id="i-rover-top" viewBox="0 0 24 32"><rect x="1.5" y="3" width="4" height="7" rx="1.5"/><rect x="1.5" y="12.5" width="4" height="7" rx="1.5"/><rect x="1.5" y="22" width="4" height="7" rx="1.5"/><rect x="18.5" y="3" width="4" height="7" rx="1.5"/><rect x="18.5" y="12.5" width="4" height="7" rx="1.5"/><rect x="18.5" y="22" width="4" height="7" rx="1.5"/><path d="M5.5 6.5h2M5.5 16h2M5.5 25.5h2M16.5 6.5h2M16.5 16h2M16.5 25.5h2"/><rect x="7.5" y="4" width="9" height="24" rx="2.5"/><circle cx="12" cy="10" r="2.2"/><path d="M10 17.5h4M10 21h4M10 24.5h4"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="../../" aria-label="Md Firoz Wadud, home"><svg class="ico brand-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="brand-name">Md Firoz Wadud</span></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Work</a></li><li><a href="../../research/">Research</a></li><li><a href="../../skills/">Skills</a></li><li><a href="../../journey/">Journey</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <div class="tools">
+      <a class="btn btn-sm btn-ghost cv-link" href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>CV</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><svg class="ico i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="ico i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ico i-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico i-shut" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="wrap">
+      <ul class="menu-list"><li><a href="../../projects/" aria-current="page"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Work</strong><small>A Mars rover, rescue robots, a harvesting robot and smaller builds.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../research/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span><strong>Research</strong><small>Three conference papers and a robotics thesis.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../skills/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg><span><strong>Skills</strong><small>Tools and methods, and the coursework behind them.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../journey/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg><span><strong>Journey</strong><small>A timeline and a map: where I studied, built and competed.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../about/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span><strong>About</strong><small>The person behind the robots: teaching, sketches, guitar, garden.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../contact/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span><strong>Contact</strong><small>Say hello, or download my CV.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li></ul>
+      <p class="menu-foot"><a class="btn btn-primary" href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download my CV</a></p>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="case">
+  <header class="case-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../projects/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Greenhouse harvesting robot</span></nav>
+      <div class="case-head-grid">
+        <div class="case-head-text">
+          <p class="eyebrow">B.Sc. thesis · ROS · deep learning</p>
+          <h1>Greenhouse harvesting robot</h1>
+          <p class="lead">A tracked robot with a six-joint arm that finds ripe tomatoes, tracks them and reaches out to pick them. Built from parts you can buy locally.</p>
+          <ul class="chips"><li>ROS · Gazebo</li><li>A* path planning</li><li>Inverse kinematics</li><li>YOLO · DeepSORT</li><li>Jetson Nano</li></ul>
+        </div>
+        <figure class="case-hero" style="view-transition-name:img-greenhouse-robot"><img src="../../assets/img/greenhouse-robot-960.webp" srcset="../../assets/img/greenhouse-robot-480.webp 480w, ../../assets/img/greenhouse-robot-960.webp 960w, ../../assets/img/greenhouse-robot-1600.webp 1600w, ../../assets/img/greenhouse-robot-2400.webp 2400w" sizes="(min-width: 900px) 560px, 100vw" width="2400" height="1800" alt="The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper" fetchpriority="high" decoding="async" style="background:#68635c;object-position:55% 40%"></figure>
+      </div>
+    </div>
+  </header>
+  <div class="wrap case-summary">
+    <dl class="facts">
+      <div><dt>What</dt><dd>B.Sc. thesis, Computer Science and Engineering, BRAC University</dd></div><div><dt>Team</dt><dd>Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam</dd></div><div><dt>Supervisors</dt><dd>Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)</dd></div><div><dt>Title</dt><dd>Greenhouse monitoring and harvesting mobile robot with 6DOF manipulator utilizing ROS, inverse kinematics and deep learning models</dd></div>
+    </dl>
+    <ul class="outcomes" aria-label="Outcomes">
+      <li><strong>6-DOF</strong><span>Arm driven by inverse kinematics</span></li><li><strong>0.85 mAP</strong><span>Best detector on a Jetson Nano (YOLOR), at 2.5 FPS</span></li><li><strong>14,346</strong><span>Tomato instances in our own night-time dataset after augmentation</span></li>
+    </ul>
+  </div>
+  <div class="wrap case-layout">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol class="wp-list" data-waypoints>
+        <li><a data-wp href="#idea">The idea</a></li><li><a data-wp href="#robot">The robot</a></li><li><a data-wp href="#vision">Teaching it to see tomatoes</a></li><li><a data-wp href="#lessons">What it taught us</a></li><li><a data-wp href="#photos">Photos</a></li>
+        <li class="wp-rover" aria-hidden="true"><svg class="ico rover" aria-hidden="true" focusable="false"><use href="#i-rover-top"/></svg></li>
+      </ol>
+    </aside>
+    <div class="case-main">
+      
+<section class="case-sec reveal" id="idea" data-section>
+  <h2>The idea</h2>
+  <p>Climate change and the loss of fertile land push farming into greenhouses. We wanted a robot that could live there: monitor the soil and the air, count the fruit, and pick it when it is ripe. We also wanted it to be cheap enough to matter, so every part is something you can buy in a local market: an Arduino, a Raspberry Pi, an NVIDIA Jetson Nano, feedback linear actuators and motor drivers.</p>
+</section>
+
+<section class="case-sec reveal" id="robot" data-section>
+  <h2>The robot</h2>
+  <div class="mini-grid"><article class="tile"><h3>Moves</h3><p>A tracked base for mud and soil. The greenhouse is cut into a grid and an A* search finds the shortest path between plant beds, with ROS and Gazebo tying it together.</p></article><article class="tile"><h3>Reaches</h3><p>A six-degree-of-freedom arm built on feedback linear actuators. An Arduino reads the actuators' analog position, and we map those readings to joint angles in radians.</p></article><article class="tile"><h3>Solves</h3><p>Inverse kinematics (pseudo-inverse of the Jacobian) turns a target point in space into joint angles, so the gripper reaches the fruit.</p></article><article class="tile"><h3>Sees</h3><p>Cameras and a detection-and-tracking pipeline pick out ripe and unripe tomatoes, keep following each one, and check leaves for disease.</p></article></div>
+<p>Everything runs on ROS, with a Python GUI for manual and automatic control. A <strong>Raspberry Pi</strong> or <strong>Jetson Nano</strong> runs the high-level software, and three motor drivers move the arm.</p>
+</section>
+
+<section class="case-sec reveal" id="vision" data-section>
+  <h2>Teaching it to see tomatoes</h2>
+  <p>No public dataset matched our greenhouse, so we collected our own: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. We cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. We combined these with public tomato sets and trained several detectors by transfer learning.</p>
+<p>For disease, we compared OpenAI's CLIP with ResNet-34 as classifiers on eight tomato leaf classes (9,978 images from a public plant-disease set). Detected fruit is then followed from frame to frame with DeepSORT.</p>
+<figure class="table-fig"><div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Detector on a Jetson Nano</th><th scope="col">mAP</th><th scope="col">Frames per second</th></tr></thead>
+<tbody><tr><th scope="row">YOLOv5n</th><td>0.65</td><td>4</td></tr><tr><th scope="row">YOLOv5s</th><td>0.74</td><td>3</td></tr><tr><th scope="row">Detectron2</th><td>0.78</td><td>2.7</td></tr><tr><th scope="row">YOLOR</th><td>0.85</td><td>2.5</td></tr></tbody>
+</table></div><figcaption>Accuracy against speed on the robot's own computer. The thesis picked the Jetson Nano for its speed, size and flexibility, and YOLOR with DeepSORT as the best fit. For comparison, YOLOv5n runs at 23 FPS on a GTX 1650 GPU and 0.7 FPS on a Raspberry Pi 4.</figcaption></figure>
+</section>
+
+<section class="case-sec reveal" id="lessons" data-section>
+  <h2>What it taught us</h2>
+  <ul class="ticks"><li><strong>ROS gets heavy as it grows.</strong> With many nodes and topics, the stream of data from the controlling laptop to the robot's computer was slow. Sending data only when new data was produced, instead of continuously, fixed the latency.</li><li><strong>Inference speed is the real budget.</strong> Small boards run these models at a few frames per second, which shapes everything else: how fast the robot can move and how it tracks.</li><li><strong>Kinematics is the hard part of picking.</strong> Finding the 3D position of the end effector was one of the hardest parts, and converting actuator readings into joint angles needed care.</li></ul>
+</section>
+      
+<section class="case-sec gallery-sec reveal" id="photos" data-section>
+  <h2>Photos</h2>
+  <ul class="gallery" data-gallery>
+    <li class=""><figure>
+      <a class="lb" href="../../assets/img/greenhouse-robot-1600.webp" data-caption="The finished robot." data-alt="The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper"><img src="../../assets/img/greenhouse-robot-960.webp" srcset="../../assets/img/greenhouse-robot-480.webp 480w, ../../assets/img/greenhouse-robot-960.webp 960w, ../../assets/img/greenhouse-robot-1600.webp 1600w, ../../assets/img/greenhouse-robot-2400.webp 2400w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="2400" height="1800" alt="The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper" loading="lazy" decoding="async" style="background:#68635c;object-position:55% 40%"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>The finished robot.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/greenhouse-electronics-960.webp" data-caption="Inside the control box: a Raspberry Pi, an Arduino and three motor drivers." data-alt="The robot's control box opened to show an Arduino, a Raspberry Pi and motor drivers glowing under red lights"><img src="../../assets/img/greenhouse-electronics-960.webp" srcset="../../assets/img/greenhouse-electronics-480.webp 480w, ../../assets/img/greenhouse-electronics-960.webp 960w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="960" height="720" alt="The robot's control box opened to show an Arduino, a Raspberry Pi and motor drivers glowing under red lights" loading="lazy" decoding="async" style="background:#532e30"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>Inside the control box: a Raspberry Pi, an Arduino and three motor drivers.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/greenhouse-rviz-960.webp" data-caption="The arm in the RViz visualiser." data-alt="The robot's arm and wheels shown as a 3D model with joint frames in the RViz visualiser"><img src="../../assets/img/greenhouse-rviz-960.webp" srcset="../../assets/img/greenhouse-rviz-480.webp 480w, ../../assets/img/greenhouse-rviz-960.webp 960w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="1010" height="718" alt="The robot's arm and wheels shown as a 3D model with joint frames in the RViz visualiser" loading="lazy" decoding="async" style="background:#46474b"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>The arm in the RViz visualiser.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/greenhouse-astar-783.webp" data-caption="A* finding a path around obstacles on the greenhouse grid." data-alt="A grid map where a path found by the A star algorithm routes around black obstacle cells"><img src="../../assets/img/greenhouse-astar-783.webp" srcset="../../assets/img/greenhouse-astar-480.webp 480w, ../../assets/img/greenhouse-astar-783.webp 783w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="783" height="485" alt="A grid map where a path found by the A star algorithm routes around black obstacle cells" loading="lazy" decoding="async" style="background:#e3cece"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>A* finding a path around obstacles on the greenhouse grid.</figcaption>
+    </figure></li>
+<li class="wide"><figure>
+      <a class="lb" href="../../assets/img/greenhouse-team-1152.webp" data-caption="The thesis team." data-alt="Four students from the thesis team crowding into a selfie in a university room"><img src="../../assets/img/greenhouse-team-960.webp" srcset="../../assets/img/greenhouse-team-480.webp 480w, ../../assets/img/greenhouse-team-960.webp 960w, ../../assets/img/greenhouse-team-1152.webp 1152w" sizes="(min-width: 900px) 740px, 100vw" width="1152" height="864" alt="Four students from the thesis team crowding into a selfie in a university room" loading="lazy" decoding="async" style="background:#8c8583"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>The thesis team.</figcaption>
+    </figure></li>
+  </ul>
+</section>
+      
+    </div>
+  </div>
+  <nav class="wrap case-next" aria-label="More case studies">
+    <a class="next-card prev" href="../../projects/dichari/" rel="prev">
+      <span class="nc-dir"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>Previous case study</span>
+      <strong>Dichari</strong><span>Rescue robots · European Robotics League Emergency</span></a>
+    <a class="next-card next" href="../../projects/mongol-tori/" rel="next">
+      <span class="nc-dir">Next case study<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span>
+      <strong>Mongol-Tori</strong><span>Mars rover · University Rover Challenge</span></a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../"><svg class="ico brand-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="brand-name">Md Firoz Wadud</span></a>
+      <p>Computer vision, deep learning and autonomous systems.<br>Stockholm, Sweden.</p>
+      <p class="footer-avail"><span class="dot" aria-hidden="true"></span>Open to a thesis internship (spring 2027) and part-time work. PhD from autumn 2027.</p>
+    </div>
+    <nav aria-label="Footer"><h2 class="footer-h">Explore</h2><ul><li><a href="../../projects/">Work</a></li><li><a href="../../research/">Research</a></li><li><a href="../../skills/">Skills</a></li><li><a href="../../journey/">Journey</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <div><h2 class="footer-h">Elsewhere</h2><ul>
+      <li><a class="" href="../../contact/" data-email data-user="mdfirozwadud" data-host="gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/firozwadud" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/FirozWadud" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download>CV (PDF)</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Md Firoz Wadud. Last updated 14 November 2026. Plain HTML, CSS and a little JavaScript; no trackers, no cookies.</p>
+    <a class="to-top" href="#top">Back to top <svg class="ico up" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=a6079cd9" defer></script>
+</body>
+</html>

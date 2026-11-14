@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>.bg{fill:#1D5A41}.fg{fill:none;stroke:#F6F2E8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme:dark){.bg{fill:#8FD3A6}.fg{stroke:#0D1711}}</style>
+<rect class="bg" width="32" height="32" rx="8"/>
+<g class="fg" transform="translate(4 4) scale(.75)"><path d="M6 28V14a10 10 0 0 1 20 0v14M3 28h26"/><path d="M16 28V19"/><path d="M16 22c-4.5 0-7-2.2-7-6 4.2 0 7 2.2 7 6Z"/><path d="M16 19c0-3.4 2.4-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></g>
+</svg>

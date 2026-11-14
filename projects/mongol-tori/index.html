@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mongol-Tori: Mars rover · Md Firoz Wadud</title>
+<meta name="description" content="A student-built Mars rover that drives to waypoints on its own, avoids obstacles and runs a soil lab on board. I led the team in 2020 and 2021.">
+<link rel="canonical" href="https://firozwadud.github.io/projects/mongol-tori/">
+<meta name="author" content="Md Firoz Wadud">
+<meta name="theme-color" content="#F6F2E8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Firoz Wadud">
+<meta property="og:title" content="Mongol-Tori: Mars rover · Md Firoz Wadud">
+<meta property="og:description" content="A student-built Mars rover that drives to waypoints on its own, avoids obstacles and runs a soil lab on board. I led the team in 2020 and 2021.">
+<meta property="og:url" content="https://firozwadud.github.io/projects/mongol-tori/">
+<meta property="og:image" content="https://firozwadud.github.io/assets/img/og-mongol-tori.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=fb3b6e42">
+<script>try{document.documentElement.classList.add("js");if(localStorage.getItem("fw-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+
+</head>
+<body class="" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-mark" viewBox="0 0 32 32"><path d="M6 28V14a10 10 0 0 1 20 0v14M3 28h26"/><path d="M16 28V19"/><path d="M16 22c-4.5 0-7-2.2-7-6 4.2 0 7 2.2 7 6Z"/><path d="M16 19c0-3.4 2.4-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-8.5 5-15 15-15 0 10.5-6 15.5-14 15.5"/><path d="M5 20c2-4.5 5-7.5 9-9.5"/></symbol>
+<symbol id="i-rover" viewBox="0 0 48 32"><circle cx="11" cy="25.5" r="4.5"/><circle cx="24" cy="25.5" r="4.5"/><circle cx="37" cy="25.5" r="4.5"/><rect x="8" y="12.5" width="32" height="8" rx="2.5"/><path d="M33 12.5V5.5"/><rect x="29" y="1.5" width="9" height="4" rx="1.2"/><path d="M8 15.5 3.5 10.5 6.5 6.5"/></symbol>
+<symbol id="i-rover-top" viewBox="0 0 24 32"><rect x="1.5" y="3" width="4" height="7" rx="1.5"/><rect x="1.5" y="12.5" width="4" height="7" rx="1.5"/><rect x="1.5" y="22" width="4" height="7" rx="1.5"/><rect x="18.5" y="3" width="4" height="7" rx="1.5"/><rect x="18.5" y="12.5" width="4" height="7" rx="1.5"/><rect x="18.5" y="22" width="4" height="7" rx="1.5"/><path d="M5.5 6.5h2M5.5 16h2M5.5 25.5h2M16.5 6.5h2M16.5 16h2M16.5 25.5h2"/><rect x="7.5" y="4" width="9" height="24" rx="2.5"/><circle cx="12" cy="10" r="2.2"/><path d="M10 17.5h4M10 21h4M10 24.5h4"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="../../" aria-label="Md Firoz Wadud, home"><svg class="ico brand-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="brand-name">Md Firoz Wadud</span></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Work</a></li><li><a href="../../research/">Research</a></li><li><a href="../../skills/">Skills</a></li><li><a href="../../journey/">Journey</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <div class="tools">
+      <a class="btn btn-sm btn-ghost cv-link" href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>CV</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><svg class="ico i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="ico i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ico i-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico i-shut" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="wrap">
+      <ul class="menu-list"><li><a href="../../projects/" aria-current="page"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Work</strong><small>A Mars rover, rescue robots, a harvesting robot and smaller builds.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../research/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span><strong>Research</strong><small>Three conference papers and a robotics thesis.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../skills/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg><span><strong>Skills</strong><small>Tools and methods, and the coursework behind them.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../journey/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg><span><strong>Journey</strong><small>A timeline and a map: where I studied, built and competed.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../about/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span><strong>About</strong><small>The person behind the robots: teaching, sketches, guitar, garden.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="../../contact/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span><strong>Contact</strong><small>Say hello, or download my CV.</small></span><svg class="ico go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li></ul>
+      <p class="menu-foot"><a class="btn btn-primary" href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download my CV</a></p>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="case">
+  <header class="case-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../projects/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Mongol-Tori</span></nav>
+      <div class="case-head-grid">
+        <div class="case-head-text">
+          <p class="eyebrow">Mars rover · University Rover Challenge</p>
+          <h1>Mongol-Tori</h1>
+          <p class="lead">A Mars rover built by students from three disciplines. I led the team through two seasons, with autonomous driving and a soil-science lab as the big upgrades.</p>
+          <ul class="chips"><li>Team lead</li><li>Pixhawk · ArduRover</li><li>RPLidar</li><li>OpenCV</li><li>ROS</li><li>Jetson Nano</li></ul>
+        </div>
+        <figure class="case-hero" style="view-transition-name:img-mongol-tori"><img src="../../assets/img/mongoltori-rover-field-703.webp" srcset="../../assets/img/mongoltori-rover-field-480.webp 480w, ../../assets/img/mongoltori-rover-field-703.webp 703w" sizes="(min-width: 900px) 560px, 100vw" width="703" height="527" alt="The Mongol-Tori rover on red soil with its robotic arm raised" fetchpriority="high" decoding="async" style="background:#926e5c;object-position:50% 55%"></figure>
+      </div>
+    </div>
+  </header>
+  <div class="wrap case-summary">
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Team lead. Hands-on with the electronics, the power system and autonomous navigation.</dd></div><div><dt>Team</dt><dd>Students from mechanical, electronics and computer science at BRAC University</dd></div><div><dt>Advisors</dt><dd>Dr Md. Khalilur Rhaman and Abdulla Hil Kafi</dd></div><div><dt>Competitions</dt><dd>University Rover Challenge (USA), Indian Rover Challenge</dd></div>
+    </dl>
+    <ul class="outcomes" aria-label="Outcomes">
+      <li><strong>22nd</strong><span>University Rover Challenge 2019, Utah (before I led the team)</span></li><li><strong>5th</strong><span>Indian Rover Challenge 2020</span></li><li><strong>3rd &amp; 4th</strong><span>Virtual University Rover Challenge, 2020 and 2021 seasons</span></li>
+    </ul>
+  </div>
+  <div class="wrap case-layout">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol class="wp-list" data-waypoints>
+        <li><a data-wp href="#challenge">The challenge</a></li><li><a data-wp href="#autonomy">Driving itself</a></li><li><a data-wp href="#science">The science module</a></li><li><a data-wp href="#electronics">Electronics that survive mistakes</a></li><li><a data-wp href="#mechanics">The machine</a></li><li><a data-wp href="#testing">How we tested</a></li><li><a data-wp href="#since">Since then</a></li><li><a data-wp href="#photos">Photos</a></li><li><a data-wp href="#links">Read and see more</a></li>
+        <li class="wp-rover" aria-hidden="true"><svg class="ico rover" aria-hidden="true" focusable="false"><use href="#i-rover-top"/></svg></li>
+      </ol>
+    </aside>
+    <div class="case-main">
+      
+<section class="case-sec reveal" id="challenge" data-section>
+  <h2>The challenge</h2>
+  <p>The University Rover Challenge, run by the Mars Society at the Mars Desert Research Station in Utah, asks student teams to build a rover that would help early explorers on Mars. Four tasks decide the score: <strong>retrieve and deliver</strong> heavy objects over rough ground, <strong>service equipment</strong> with a robotic arm, <strong>drive autonomously</strong> to waypoints and tagged posts, and do <strong>science</strong> on soil samples.</p>
+<p>Mongol-Tori is BRAC University's entry, a team that started in 2016. For the 2020 season, which I led, we kept the four-wheel layout that had worked and put most of our effort into two things: making the rover drive itself, and rebuilding the science module. In 2020 and 2021 the University Rover Challenge ran online instead of in the desert.</p>
+</section>
+
+<section class="case-sec reveal" id="autonomy" data-section>
+  <h2>Driving itself</h2>
+  <p>For the autonomous traversal task I built on a proven flight-controller stack instead of starting from scratch, and added vision and obstacle sensing on top.</p>
+<div class="mini-grid"><article class="tile"><h3>Waypoints</h3><p>A Pixhawk 4 running ArduRover with a GPS-compass module holds position within 50 cm and follows waypoints set in Mission Planner. Skid-steer outputs are mapped by an ATmega2560 onto the motor drivers.</p></article><article class="tile"><h3>Obstacles</h3><p>A 360-degree RPLidar scans around the rover. When it sees something in the path, it tells the microcontroller to steer around it and then rejoin the waypoints.</p></article><article class="tile"><h3>Tags</h3><p>AR tags are recognised with OpenCV using contour detection and homography, about 80% accurate. In 2021 we added ArUco and ar_track_alvar detection.</p></article><article class="tile"><h3>A second stack</h3><p>In 2021 we also built an autonomy stack from scratch on a Raspberry Pi: USB GPS and an IMU feeding a PID waypoint follower, with a map GUI on OpenStreetMap.</p></article></div>
+<p>To find hidden objects the AI sub-team ran pre-trained Single Shot Detectors on an NVIDIA Jetson Nano.</p>
+</section>
+
+<section class="case-sec reveal" id="science" data-section>
+  <h2>The science module</h2>
+  <p>For 2021 the science setup was rebuilt from scratch. The arm's claw digs up to 20 cm down and takes 80 to 100 g of soil, then feeds an onboard laboratory that works through the samples without a human touching them.</p>
+<div class="mini-grid"><article class="tile"><h3>Biomass</h3><p>A load cell and a small heater measure how much the sample weighs before and after heating.</p></article><article class="tile"><h3>Water capillary</h3><p>A servo pushes a syringe of water through the soil to measure how fast it absorbs.</p></article><article class="tile"><h3>Nutrients</h3><p>Raman spectroscopy for nitrogen, phosphorus and potassium.</p></article><article class="tile"><h3>Microscope</h3><p>A digital microscope examines rock and soil grains, next to an endoscopic camera for the trench.</p></article></div>
+<p>A sensor box adds air and soil temperature, humidity, soil moisture and pH, CO, CO2 and H2 gas, UV and light, and the magnetic field. Readings are saved to CSV for later analysis.</p>
+</section>
+
+<section class="case-sec reveal" id="electronics" data-section>
+  <h2>Electronics that survive mistakes</h2>
+  <p>A rover that crosses rough ground gets bumped, shorted and wired by tired students. The electronics were designed for that.</p>
+<ul class="ticks"><li>Modular boards that plug in, so a faulty one can be swapped and debugged on the bench.</li><li>Back-EMF-protected 30 A motor drivers for smooth wheel control, and a Schottky-diode reverse-polarity circuit that saves the devices from a wrongly connected battery.</li><li>Over-current protection on the main board and a high-current kill switch for emergency shutdown.</li><li>One centralised power system, so every part of the rover runs out of charge at the same time: about 45 to 48 minutes on a full set of batteries.</li><li>In 2021, a redundant control link: two independent control stacks (ROS Melodic with Python nodes, and Python sockets) behind one PyQt5 GUI, with an Intel NUC as the main computer and a Raspberry Pi 4 as the backup.</li><li>A point-to-point 2.4 GHz network with a rotating sector antenna at the base station gives control past one kilometre, with 5.8 GHz analog video for long range and a radio controller as a backup.</li></ul>
+</section>
+
+<section class="case-sec reveal" id="mechanics" data-section>
+  <h2>The machine</h2>
+  <p>The mechanical design was a team effort across the sub-teams. The parts that made the biggest difference:</p>
+<figure class="table-fig"><div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><th scope="row">H-shaped chassis, 0.7 m × 0.55 m</th><td>Triangulated struts stop the frame twisting on rocky ground.</td></tr><tr><th scope="row">Modified rocker-bogie suspension</th><td>The bogies extend from 0.76 m to 1.2 m on two feedback actuators, so the rover lands without flipping on a vertical drop.</td></tr><tr><th scope="row">0.3 m stainless-steel wheels</th><td>Light, strong and shock absorbing, with rubber pads for grip on rock and sand.</td></tr><tr><th scope="row">6-DOF arm with a two-finger claw</th><td>A worm gear at the base rotates it a full turn and locks if the motor fails. A feedback actuator in the claw gives a gentle grip, and a solenoid presses keys for equipment servicing.</td></tr></tbody>
+</table></div></figure>
+</section>
+
+<section class="case-sec reveal" id="testing" data-section>
+  <h2>How we tested</h2>
+  <ol class="steps"><li><h3>Simulate</h3><p>Every subsystem was modelled and simulated in SolidWorks before anything was cut.</p></li><li><h3>Integrate</h3><p>Subsystems were tested alone, then as a full rover: wheels on a custom ramp, the chassis and suspension for rigidity, the arm and claw grabbing tools such as a screwdriver and a hammer, and scooping soil.</p></li><li><h3>Rehearse</h3><p>Each competition task was run against the clock on terrain similar to the Mars Desert Research Station, and the autonomous runs at a site with open sky for GPS.</p></li></ol>
+</section>
+
+<section class="case-sec reveal" id="since" data-section>
+  <h2>Since then</h2>
+  <p>I have mentored the team since 2022. The routine we settled on (simulate each subsystem, test the whole system early, rehearse every task against the clock) is still how I like to run a project.</p>
+</section>
+      
+<section class="case-sec gallery-sec reveal" id="photos" data-section>
+  <h2>Photos</h2>
+  <ul class="gallery" data-gallery>
+    <li class=""><figure>
+      <a class="lb" href="../../assets/img/mongoltori-mdrs-2019-1440.webp" data-caption="At the Mars Desert Research Station, Utah, 2019." data-alt="The Mongol-Tori team and rover beside the Mars Desert Research Station sign in the Utah desert, holding a Bangladeshi flag"><img src="../../assets/img/mongoltori-mdrs-2019-960.webp" srcset="../../assets/img/mongoltori-mdrs-2019-480.webp 480w, ../../assets/img/mongoltori-mdrs-2019-960.webp 960w, ../../assets/img/mongoltori-mdrs-2019-1440.webp 1440w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="1440" height="1004" alt="The Mongol-Tori team and rover beside the Mars Desert Research Station sign in the Utah desert, holding a Bangladeshi flag" loading="lazy" decoding="async" style="background:#8097aa;object-position:50% 60%"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>At the Mars Desert Research Station, Utah, 2019.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/mongoltori-rover-2021-1121.webp" data-caption="The 2021 rover in the workshop, with the new science module." data-alt="The Mongol-Tori rover in the workshop in 2021, with its robotic arm raised and a coloured light over the electronics box"><img src="../../assets/img/mongoltori-rover-2021-960.webp" srcset="../../assets/img/mongoltori-rover-2021-480.webp 480w, ../../assets/img/mongoltori-rover-2021-960.webp 960w, ../../assets/img/mongoltori-rover-2021-1121.webp 1121w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="1121" height="1280" alt="The Mongol-Tori rover in the workshop in 2021, with its robotic arm raised and a coloured light over the electronics box" loading="lazy" decoding="async" style="background:#5b524a"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>The 2021 rover in the workshop, with the new science module.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/mongoltori-rover-rocks-960.webp" data-caption="On rough terrain." data-alt="The Mongol-Tori rover on rocky ground"><img src="../../assets/img/mongoltori-rover-rocks-960.webp" srcset="../../assets/img/mongoltori-rover-rocks-480.webp 480w, ../../assets/img/mongoltori-rover-rocks-960.webp 960w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="979" height="551" alt="The Mongol-Tori rover on rocky ground" loading="lazy" decoding="async" style="background:#8596b3"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>On rough terrain.</figcaption>
+    </figure></li>
+<li class=""><figure>
+      <a class="lb" href="../../assets/img/mongoltori-team-1440.webp" data-caption="The team." data-alt="The Mongol-Tori team in matching shirts posing around the rover"><img src="../../assets/img/mongoltori-team-960.webp" srcset="../../assets/img/mongoltori-team-480.webp 480w, ../../assets/img/mongoltori-team-960.webp 960w, ../../assets/img/mongoltori-team-1440.webp 1440w" sizes="(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw" width="1440" height="960" alt="The Mongol-Tori team in matching shirts posing around the rover" loading="lazy" decoding="async" style="background:#868996"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>The team.</figcaption>
+    </figure></li>
+<li class="wide"><figure>
+      <a class="lb" href="../../assets/img/mongoltori-team-field-1600.webp" data-caption="Team photo from above." data-alt="The Mongol-Tori team standing in formation around the rover on a grass field, photographed from above"><img src="../../assets/img/mongoltori-team-field-960.webp" srcset="../../assets/img/mongoltori-team-field-480.webp 480w, ../../assets/img/mongoltori-team-field-960.webp 960w, ../../assets/img/mongoltori-team-field-1600.webp 1600w, ../../assets/img/mongoltori-team-field-2000.webp 2000w" sizes="(min-width: 900px) 740px, 100vw" width="2000" height="1125" alt="The Mongol-Tori team standing in formation around the rover on a grass field, photographed from above" loading="lazy" decoding="async" style="background:#7b8431"><span class="lb-zoom" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg></span></a>
+      <figcaption>Team photo from above.</figcaption>
+    </figure></li>
+  </ul>
+</section>
+      
+<section class="case-sec reveal" id="links" data-section>
+  <h2>Read and see more</h2>
+  <ul class="link-list">
+    <li><a href="http://www.bracu-mongoltori.com/" target="_blank" rel="noopener"><span class="ll-title">Team website</span><span class="ll-note">BRACU Mongol-Tori</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+<li><a href="https://www.tbsnews.net/bangladesh/education/brac-university-ranks-3rd-globally-urc-2020-competition-76612" target="_blank" rel="noopener"><span class="ll-title">Brac University ranks 3rd globally in URC 2020</span><span class="ll-note">The Business Standard</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+<li><a href="https://www.thedailystar.net/star-youth/news/bracu-mongol-tori-ranks-3rd-university-rover-challenge-2020-1901536" target="_blank" rel="noopener"><span class="ll-title">BRACU Mongol Tori ranks 3rd in University Rover Challenge 2020</span><span class="ll-note">The Daily Star</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
+    </div>
+  </div>
+  <nav class="wrap case-next" aria-label="More case studies">
+    <a class="next-card prev" href="../../projects/greenhouse-robot/" rel="prev">
+      <span class="nc-dir"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>Previous case study</span>
+      <strong>Greenhouse harvesting robot</strong><span>B.Sc. thesis · ROS · deep learning</span></a>
+    <a class="next-card next" href="../../projects/dichari/" rel="next">
+      <span class="nc-dir">Next case study<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span>
+      <strong>Dichari</strong><span>Rescue robots · European Robotics League Emergency</span></a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../"><svg class="ico brand-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="brand-name">Md Firoz Wadud</span></a>
+      <p>Computer vision, deep learning and autonomous systems.<br>Stockholm, Sweden.</p>
+      <p class="footer-avail"><span class="dot" aria-hidden="true"></span>Open to a thesis internship (spring 2027) and part-time work. PhD from autumn 2027.</p>
+    </div>
+    <nav aria-label="Footer"><h2 class="footer-h">Explore</h2><ul><li><a href="../../projects/">Work</a></li><li><a href="../../research/">Research</a></li><li><a href="../../skills/">Skills</a></li><li><a href="../../journey/">Journey</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <div><h2 class="footer-h">Elsewhere</h2><ul>
+      <li><a class="" href="../../contact/" data-email data-user="mdfirozwadud" data-host="gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/firozwadud" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/FirozWadud" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download>CV (PDF)</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Md Firoz Wadud. Last updated 14 November 2026. Plain HTML, CSS and a little JavaScript; no trackers, no cookies.</p>
+    <a class="to-top" href="#top">Back to top <svg class="ico up" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=a6079cd9" defer></script>
+</body>
+</html>

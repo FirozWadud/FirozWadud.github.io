@@ -1,0 +1,19 @@
+{
+  "name": "firozwadud-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site generator for firozwadud.github.io. Output is written to the repository root.",
+  "scripts": {
+    "images": "python3 tools/images.py",
+    "build": "node build.mjs",
+    "preview": "node build.mjs && python3 -m http.server 8080 --directory .."
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "d3-geo": "^3.1.0",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "world-atlas": "^2.0.2"
+  }
+}

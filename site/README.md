@@ -1,0 +1,114 @@
+# How this site is made, and how to change it
+
+The pages you see at the root of this repository (`index.html`, `projects/`, `research/`, …) are **generated**.
+The source is in this `site/` folder. You never edit the generated pages by hand: you change a data file,
+run one command, and commit.
+
+```
+site/
+  data/        ← the words and facts. This is where almost every update happens.
+    site.mjs       name, headline, availability, skills, courses, places on the map, mentoring, awards, sketches
+    projects.mjs   every project (three have full case-study pages)
+    research.mjs   papers, thesis, research interests
+    journey.mjs    the year-by-year timeline
+  img-src/     ← your original photos. A script turns them into small, fast WebP files.
+  pages/       ← one file per page layout (rarely touched)
+  lib/         ← shared pieces: header, footer, icons, maps (rarely touched)
+  src/         ← the stylesheet (css/) and the little bit of JavaScript (site.js)
+  tools/       ← images.py (photos), social.py (share cards), prepare_cv.py (public copy of the CV)
+  build.mjs    ← puts it all together
+assets/        ← generated: css, js, fonts, img, cv (the CV lives here: assets/cv/)
+```
+
+## One-time setup (on your own computer)
+
+You need **Node 20+** and **Python 3** with Pillow (`pip install pillow`).
+
+```bash
+cd site
+npm install
+```
+
+## The everyday loop
+
+```bash
+cd site
+# 1. edit a file in data/  (or add a photo, see below)
+# 2. look at it:
+npm run preview        # builds, then serves http://localhost:8080
+# 3. publish:
+cd ..
+git add -A
+git commit -m "Add the CubeSat summary"
+git push
+```
+
+GitHub Pages serves the `main` branch from the repository root, so a push is all it takes. The site updates
+about a minute later. Nothing else runs on GitHub: no Actions, no build server.
+
+## Common changes
+
+**Edit any wording.** Open the file in `data/`, change the text between the quotes, save. Inline formatting
+works inside most text: `**bold**`, `*italic*`, `[label](https://link)`.
+
+**Add a photo.**
+1. Copy the picture into `site/img-src/` (JPEG or PNG, the right way up, a descriptive name such as
+   `cubesat-lab.jpg`).
+2. `npm run images` creates the responsive WebP files in `assets/img/`.
+3. Use the file name without the extension in a data file: `{ img: "cubesat-lab", alt: "…" }`.
+   Always write an `alt`: a sentence describing what is in the picture, for people who cannot see it.
+
+**Add a photo gallery to a project.** In `data/projects.mjs`, give the project a `gallery: [{ img, alt, caption }]`
+list. Pictures that would sit alone on a row stretch across it automatically.
+
+**Add a project.** Copy a small entry in `data/projects.mjs` and change it. It appears on the Work page and can
+be filtered by its `tags`. To turn a small entry into a full case-study page, add the longer fields that
+`mongol-tori` has (`hero`, `facts`, `outcomes`, `sections`) and set `page: true`. Sections are made of blocks:
+`{ p }`, `{ ul }`, `{ cards }`, `{ stats }`, `{ table }`, `{ figure }`, `{ steps }`, `{ note }`, `{ cols }`.
+The top of `projects.mjs` lists them.
+
+**Add a paper.** Copy an entry in `data/research.mjs` → `papers`. Keep the plain-English summary short.
+
+**Add a timeline entry.** In `data/journey.mjs`, add `{ kind, title, text }` under the right year
+(kinds: study, build, compete, work, teach, research).
+
+**Add a place to the map.** In `data/site.mjs` → `places`, add a `key`, `name`, `country`, `lon`, `lat`, `when`
+and `text`. If the country is new, add its name to `visitedCountries` in the same file so it is coloured in (use the Natural Earth spelling, for example "United States of America").
+
+**Change availability** ("open to…"). `data/site.mjs` → `availability`. It shows in the hero, the footer and
+the contact page.
+
+**Replace the CV.** The public copy must not contain a phone number. Run
+`python3 tools/prepare_cv.py path/to/your-cv.pdf`; it writes `assets/cv/Md-Firoz-Wadud-CV.pdf` without it.
+Never put the original CV in this repository.
+
+**Share cards** (the picture that appears when a link is posted). `python3 tools/social.py` makes one for the
+home page and one per case study. It needs `pip install playwright pillow` and Chrome. Optional: pages without
+a card use the home one.
+
+## What must never go in this repository
+
+The repository is public. Do **not** add transcripts, certificates, registry or credit documents, anything with a
+student or ID number, your original CV, the thesis PDF (its cover lists student numbers), or copies of papers whose
+publisher holds the copyright (link to the DOI or listing instead). Team members' private contact details stay out too.
+
+## Design notes
+
+* **Look:** warm paper, deep green, a little tomato red and sun yellow. Fraunces for headings, Inter for text,
+  both self-hosted (no font service sees your visitors). Bright by default, dark by choice; the choice is
+  remembered on that device only.
+* **The little rover** that rides the side rails (case-study contents, the Journey timeline, the home page on wide
+  screens) is a nod to the work. It stays still for visitors who ask their device for reduced motion.
+* **No trackers, no cookies, no analytics.** The only thing stored is the light/dark choice, on the visitor's device.
+* **Email:** the address is assembled by JavaScript, so simple scrapers do not find it. The contact "letter" opens the
+  visitor's own email app; nothing is sent to or stored by this site.
+* **Works without JavaScript:** content, links and the map's place list stay visible; only the extras (filters, the
+  map toggle, the photo viewer, the letter) need it.
+* **Credits:** world map from Natural Earth via `world-atlas` (public domain); Inter and Fraunces under the SIL Open
+  Font License; icons drawn for this site, except the GitHub mark (GitHub Octicons, MIT).
+
+## If something looks wrong
+
+* A picture is missing → run `npm run images` again and check the file name in the data file (no extension).
+* A page did not change → run `npm run build`, then hard-refresh the browser (Ctrl/Cmd + Shift + R).
+* The map shows a country un-coloured → add it to `visitedCountries` in `data/site.mjs`.

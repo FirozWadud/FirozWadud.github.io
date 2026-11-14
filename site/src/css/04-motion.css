@@ -1,0 +1,25 @@
+/* ───────── motion: all of it switches off for people who ask for less ───────── */
+html.js-reveal .reveal{opacity:0;transform:translateY(18px)}
+html.js-reveal .reveal.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,border-color .35s ease,color .35s ease,fill .35s ease !important}
+
+/* smooth page-to-page transitions (Chromium); the header stays put and the project photo grows into the case study */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  html.js-reveal .reveal{opacity:1;transform:none}
+}
+
+@media print{
+  .site-header,.menu,.rail,.skip,.filterbar,.cta-band,.lightbox,.to-top,.icon-btn{display:none !important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .reveal{opacity:1 !important;transform:none !important}
+  .card,.tile,.col{box-shadow:none;border-color:#999;break-inside:avoid}
+  a{color:#000}
+  .site-footer{background:none}
+}

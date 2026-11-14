@@ -1,0 +1,221 @@
+{
+ "dichari-drone-prep": {
+  "avg": "#6f767b",
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "dichari-poznan-2022": {
+  "avg": "#868683",
+  "h": 1136,
+  "w": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "dichari-rover": {
+  "avg": "#778886",
+  "h": 1046,
+  "w": 1309,
+  "widths": [
+   480,
+   960,
+   1309
+  ]
+ },
+ "dichari-team": {
+  "avg": "#859091",
+  "h": 720,
+  "w": 1280,
+  "widths": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "greenhouse-astar": {
+  "avg": "#e3cece",
+  "h": 485,
+  "w": 783,
+  "widths": [
+   480,
+   783
+  ]
+ },
+ "greenhouse-electronics": {
+  "avg": "#532e30",
+  "h": 720,
+  "w": 960,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "greenhouse-robot": {
+  "avg": "#68635c",
+  "h": 1800,
+  "w": 2400,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "greenhouse-rviz": {
+  "avg": "#46474b",
+  "h": 718,
+  "w": 1010,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "greenhouse-team": {
+  "avg": "#8c8583",
+  "h": 864,
+  "w": 1152,
+  "widths": [
+   480,
+   960,
+   1152
+  ]
+ },
+ "japan-kyutech-lab": {
+  "avg": "#968888",
+  "h": 1536,
+  "w": 1311,
+  "widths": [
+   480,
+   960,
+   1311
+  ]
+ },
+ "mongoltori-mdrs-2019": {
+  "avg": "#8097aa",
+  "h": 1004,
+  "w": 1440,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "mongoltori-rover-2021": {
+  "avg": "#5b524a",
+  "h": 1280,
+  "w": 1121,
+  "widths": [
+   480,
+   960,
+   1121
+  ]
+ },
+ "mongoltori-rover-field": {
+  "avg": "#926e5c",
+  "h": 527,
+  "w": 703,
+  "widths": [
+   480,
+   703
+  ]
+ },
+ "mongoltori-rover-rocks": {
+  "avg": "#8596b3",
+  "h": 551,
+  "w": 979,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "mongoltori-team": {
+  "avg": "#868996",
+  "h": 960,
+  "w": 1440,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "mongoltori-team-field": {
+  "avg": "#7b8431",
+  "h": 1125,
+  "w": 2000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2000
+  ]
+ },
+ "portrait": {
+  "avg": "#48424a",
+  "h": 1254,
+  "w": 1003,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "sketch-colour-figure": {
+  "avg": "#aba79a",
+  "h": 1800,
+  "w": 1350,
+  "widths": [
+   480,
+   960,
+   1350
+  ]
+ },
+ "sketch-corridor": {
+  "avg": "#afa79e",
+  "h": 1800,
+  "w": 1350,
+  "widths": [
+   480,
+   960,
+   1350
+  ]
+ },
+ "sketch-desk": {
+  "avg": "#b6afa4",
+  "h": 1752,
+  "w": 1350,
+  "widths": [
+   480,
+   960,
+   1350
+  ]
+ },
+ "sketch-guitarist": {
+  "avg": "#b0a89d",
+  "h": 1500,
+  "w": 2000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2000
+  ]
+ },
+ "sketch-pavilion": {
+  "avg": "#afa8a0",
+  "h": 1500,
+  "w": 2000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2000
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+# originals that must never be published
+site/img-src/_private/
+*.pptx
