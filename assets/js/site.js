@@ -1,11 +1,12 @@
 /* Progressive enhancement only: every page works without this file.
-   Theme, menu, email, copy buttons, scroll reveal, waypoints (the rover), filters, the journey map, the photo viewer, the letter. */
+   Theme, email, copy buttons, the rover's notes, the photo viewer, the journey map, folds that open from a link, the message composer. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PAPER = { light: "#F6F7F3", dark: "#151A21" };
 
   /* a polite screen-reader announcer */
   const live = Object.assign(document.createElement("div"), { className: "sr-only" });
@@ -38,7 +39,7 @@
     if (t === "dark") root.dataset.theme = "dark";
     else delete root.dataset.theme;
     themeBtn?.setAttribute("aria-pressed", String(t === "dark"));
-    $('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0E1812" : "#F7F3E9");
+    $('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? PAPER.dark : PAPER.light);
     if (save) { try { localStorage.setItem("fw-theme", t); } catch {} }
   };
   setTheme(root.dataset.theme === "dark" ? "dark" : "light");
@@ -48,26 +49,10 @@
     setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
   });
 
-  /* ───── header and menu ───── */
-  const header = $("[data-header]");
-  const onScroll = () => header?.classList.toggle("scrolled", scrollY > 6);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  const menuBtn = $("[data-menu-toggle]");
-  const menu = $("[data-menu]");
-  const setMenu = (open) => {
-    if (!menu || !menuBtn) return;
-    menu.hidden = !open;
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
-  };
-  menuBtn?.addEventListener("click", () => setMenu(menu.hidden));
-  menu?.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-  document.addEventListener("click", (e) => { if (menu && !menu.hidden && !e.target.closest("[data-header]")) setMenu(false); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); }
-  });
-  matchMedia("(min-width: 981px)").addEventListener("change", (e) => e.matches && setMenu(false));
+  /* ───── tabs: on a narrow screen they lie in a row, so bring the current one into view ───── */
+  const onTab = $(".nb-tab.on");
+  const tabRow = onTab?.parentElement;
+  if (tabRow && tabRow.scrollWidth > tabRow.clientWidth) tabRow.scrollLeft = onTab.offsetLeft - tabRow.clientWidth / 2 + onTab.clientWidth / 2;
 
   /* ───── email: assembled here so the address is not sitting in the page source ───── */
   $$("[data-email]").forEach((a) => {
@@ -103,147 +88,95 @@
     })
   );
 
-  /* ───── reveal on scroll ───── */
-  if ("IntersectionObserver" in window && !reduce) {
-    root.classList.add("js-reveal");
+  /* ───── the rover's notes are written in once, when it comes into view ───── */
+  const rover = $(".nb-rover");
+  if (rover && "IntersectionObserver" in window && !reduce) {
+    rover.classList.add("motion");
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }),
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          rover.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 }
     );
-    const parents = new Set($$(".reveal").map((el) => el.parentElement));
-    parents.forEach((p) => [...p.children].filter((c) => c.classList.contains("reveal")).forEach((c, i) => c.style.setProperty("--d", Math.min(i, 5) * 70 + "ms")));
-    $$(".reveal").forEach((el) => io.observe(el));
+    io.observe(rover);
   }
 
-  /* ───── waypoints: a little rover rides along the table of contents, the page rail and the timeline ───── */
-  const waypoints = [];
-  const initWaypoints = (box) => {
-    const all = $$("a[data-wp]", box)
-      .map((a) => ({ a, t: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
-      .filter((p) => p.t);
-    if (!all.length) return;
-    const rover = $(".wp-rover", box);
-    let pts = [];
-    const measure = () => {
-      const cb = box.getBoundingClientRect();
-      pts = all
-        .filter((p) => p.t.offsetParent !== null && p.a.offsetParent !== null)
-        .map((p) => {
-          const r = p.a.getBoundingClientRect();
-          return { a: p.a, top: p.t.getBoundingClientRect().top + scrollY, c: r.top - cb.top + r.height / 2 };
-        });
-    };
-    const update = () => {
-      if (!pts.length) return;
-      const y = scrollY + innerHeight * 0.38;
-      let i = 0;
-      while (i < pts.length - 1 && y >= pts[i + 1].top) i++;
-      const started = y >= pts[0].top;
-      let pos = pts[0].c;
-      if (started && i < pts.length - 1) {
-        const t = Math.min(1, Math.max(0, (y - pts[i].top) / (pts[i + 1].top - pts[i].top)));
-        pos = pts[i].c + t * (pts[i + 1].c - pts[i].c);
-      } else if (started) pos = pts[i].c;
-      rover?.style.setProperty("--y", pos.toFixed(1) + "px");
-      all.forEach((p) => p.a.classList.remove("is-active"));
-      const cur = started ? pts[i] : null;
-      if (cur) {
-        cur.a.classList.add("is-active");
-        const list = cur.a.closest(".wp-list");
-        if (list && list.scrollWidth > list.clientWidth + 4 && getComputedStyle(list).display === "flex")
-          list.scrollTo({ left: cur.a.offsetLeft - list.clientWidth / 2 + cur.a.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
-      }
-    };
-    waypoints.push({ measure, update });
-    measure();
-    update();
+  /* ───── a link that points into a closed fold opens it ───── */
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    const d = el.tagName === "DETAILS" ? el : el.closest("details");
+    if (d && !d.open) {
+      d.open = true;
+      el.scrollIntoView({ block: "start" });
+    }
   };
-  const refresh = () => waypoints.forEach((w) => { w.measure(); w.update(); });
-  let tick = false;
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; waypoints.forEach((w) => w.update()); }); } }, { passive: true });
-  addEventListener("resize", refresh);
-  addEventListener("load", refresh);
-  addEventListener("fw:layout", () => requestAnimationFrame(refresh));
-  document.fonts?.ready.then(refresh);
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
 
-  // the page rail on the home page: one stop per section
-  const stops = $$("[data-rail]");
-  if (stops.length >= 3) {
-    const nav = Object.assign(document.createElement("nav"), { className: "rail" });
-    nav.setAttribute("aria-label", "Sections on this page");
-    nav.innerHTML = `<ol class="rail-list" data-waypoints>${stops
-      .map((s) => `<li><a data-wp href="#${s.id}"><span>${s.dataset.rail}</span></a></li>`)
-      .join("")}<li class="wp-rover" aria-hidden="true"><svg class="ico rover" aria-hidden="true" focusable="false"><use href="#i-rover-top"/></svg></li></ol>`;
-    document.body.append(nav);
-  }
-  $$("[data-waypoints]").forEach(initWaypoints);
-
-  /* ───── filters (work, courses, timeline) ───── */
-  $$("[data-filter-bar]").forEach((bar) => {
-    const target = $(bar.dataset.filterTarget);
-    if (!target) return;
-    const items = $$("[data-filter-item]", target);
-    const sections = $$("[data-filter-section]", target);
-    const empty = $("[data-filter-empty]", target);
-    const count = $("[data-filter-count]", bar);
-    const noun = bar.dataset.noun || "items";
-    const apply = (key) => {
-      let shown = 0;
-      items.forEach((it) => {
-        const ok = key === "all" || it.dataset.tags.split(" ").includes(key);
-        it.hidden = !ok;
-        if (ok) shown++;
-      });
-      sections.forEach((s) => (s.hidden = !$$("[data-filter-item]", s).some((i) => !i.hidden)));
-      if (empty) empty.hidden = shown !== 0;
-      if (count) count.textContent = key === "all" ? `${items.length} ${noun}` : `Showing ${shown} of ${items.length} ${noun}`;
-      $$("[data-filter]", bar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === key)));
-      dispatchEvent(new Event("fw:layout"));
-    };
-    bar.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-filter]");
-      if (b) apply(b.dataset.filter);
-    });
-    apply("all");
-  });
-
-  /* ───── the journey map ───── */
+  /* ───── the journey map: pins, place buttons and one card at a time ───── */
   $$("[data-map]").forEach((ui) => {
-    ui.classList.add("has-js");
+    ui.classList.add("is-ready");
     const views = $$("[data-view]", ui);
     const viewBtns = $$("[data-map-view]", ui);
     const cards = $$("[data-place-card]", ui);
-    const tabs = $$(".place-tabs [data-place]", ui);
-    const pins = $$(".pin[data-place]", ui);
-    let current = null;
-    const hasPin = (view, key) => !!$(`.pin[data-place="${key}"]`, view);
+    const tabs = $$(".nb-placetabs [data-place]", ui);
+    const pins = $$("button.nb-pin[data-place]", ui);
+    const labels = $$(".nb-plabel", ui);
+    const hasPin = (view, key) => !!$(`.nb-pin[data-place="${key}"]`, view);
+    const keys = cards.map((c) => c.dataset.placeCard);
+
     const setView = (name) => {
       views.forEach((v) => (v.hidden = v.dataset.view !== name));
       viewBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mapView === name)));
     };
     const show = (key, { user = false } = {}) => {
-      current = key;
-      cards.forEach((c) => c.classList.toggle("is-active", c.dataset.placeCard === key));
+      cards.forEach((c) => c.classList.toggle("is-open", c.dataset.placeCard === key));
       tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.place === key)));
-      pins.forEach((p) => p.classList.toggle("is-active", p.dataset.place === key));
-      const shownView = views.find((v) => !v.hidden);
-      if (shownView && !hasPin(shownView, key)) {
+      pins.forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.place === key);
+        p.setAttribute("aria-pressed", String(p.dataset.place === key));
+      });
+      labels.forEach((l) => l.classList.toggle("is-active", l.dataset.for === key));
+      const shown = views.find((v) => !v.hidden);
+      if (shown && !hasPin(shown, key)) {
         const other = views.find((v) => hasPin(v, key));
         if (other) setView(other.dataset.view);
       }
       if (user) {
         const card = $(`[data-place-card="${key}"]`, ui);
+        card.focus({ preventScroll: true });
         const r = card.getBoundingClientRect();
         if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        history.replaceState(null, "", "#place-" + key);
       }
     };
-    viewBtns.forEach((b) => b.addEventListener("click", () => setView(b.dataset.mapView)));
+    viewBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        setView(b.dataset.mapView);
+        const shown = views.find((v) => !v.hidden);
+        const cur = cards.find((c) => c.classList.contains("is-open"))?.dataset.placeCard;
+        // keep the card and the map in step: if the open place is not on this map, open the first one that is
+        if (shown && cur && !hasPin(shown, cur)) {
+          const first = keys.find((k) => hasPin(shown, k) && k === "stockholm") || keys.find((k) => hasPin(shown, k));
+          if (first) show(first);
+        }
+      })
+    );
     ui.addEventListener("click", (e) => {
       const t = e.target.closest("[data-place]");
       if (t) show(t.dataset.place, { user: true });
     });
     const fromHash = decodeURIComponent(location.hash).replace("#place-", "");
-    show(cards.some((c) => c.dataset.placeCard === fromHash) ? fromHash : cards[0]?.dataset.placeCard);
+    show(keys.includes(fromHash) ? fromHash : keys.includes("stockholm") ? "stockholm" : keys[0]);
+    addEventListener("hashchange", () => {
+      const k = decodeURIComponent(location.hash).replace("#place-", "");
+      if (keys.includes(k)) show(k, { user: true });
+    });
   });
 
   /* ───── photo viewer ───── */
@@ -289,43 +222,46 @@
     dlg.addEventListener("close", () => { document.body.style.overflow = ""; opener?.focus(); });
   }
 
-  /* ───── the letter ───── */
-  const form = $("[data-letter]");
+  /* ───── the message composer: tick what fits, write a few lines, your email app does the rest ───── */
+  const form = $("[data-compose]");
   if (form) {
     const field = (n) => form.querySelector(`[name="${n}"]`);
-    const out = $("[data-letter-name]", form);
-    const err = $("[data-letter-error]", form);
+    const err = $(".cp-error", form);
+    const hello = "just saying hello";
+    const list = (arr) => (arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1]);
     const compose = () => {
       const name = field("name").value.trim();
       const org = field("org").value.trim();
-      const role = field("role").value;
-      const topic = field("topic").value;
       const msg = field("msg").value.trim();
-      const who = name || "[your name]";
+      const picked = $$('input[name="topic"]:checked', form).map((i) => i.value);
+      const topics = picked.filter((t) => t !== hello);
+      const sayHello = picked.includes(hello);
+      let about = "";
+      if (topics.length) about = ` I’m writing about ${list(topics)}${sayHello ? ", and to say hello" : ""}.`;
+      else if (sayHello) about = " I’m writing to say hello.";
       return {
         name, msg,
-        subject: `${name ? "Hello from " + name : "Hello"}: ${topic}`,
-        body: `Dear Firoz,\n\nI'm ${who}${org ? " from " + org : ""}, writing as ${role} about ${topic}.\n\n${msg}\n\nBest regards,\n${who}`,
+        subject: `Hello from ${name || "a visitor"}${topics.length ? ": " + list(topics) : ""}`,
+        body: `Hi Firoz,\n\nI’m ${name || "[your name]"}${org ? " from " + org : ""}.${about}\n\n${msg}\n\n${name || "[your name]"}`,
       };
     };
-    form.addEventListener("input", () => {
-      out.textContent = field("name").value.trim() || "your name";
-      err.hidden = true;
-    });
-    const problem = (c) => (!c.name ? ["Please add your name so I know who to reply to.", "name"] : !c.msg ? ["Please write a few lines in the message.", "msg"] : null);
+    const problem = (c) => (!c.name ? ["Please add your name so I know who to reply to.", "name"] : !c.msg ? ["Please write a few lines.", "msg"] : null);
+    const complain = (p) => { err.textContent = p[0]; err.hidden = false; field(p[1]).focus(); };
+    form.addEventListener("input", () => { err.hidden = true; });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const c = compose();
       const p = problem(c);
-      if (p) { err.textContent = p[0]; err.hidden = false; field(p[1]).focus(); return; }
+      if (p) return complain(p);
+      announce("Opening your email app");
       location.href = `mailto:${form.dataset.user}@${form.dataset.host}?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent(c.body)}`;
     });
-    const copyBtn = $("[data-copy-letter]", form);
-    copyBtn.addEventListener("click", async () => {
+    const copyBtn = $("[data-copy-compose]", form);
+    copyBtn?.addEventListener("click", async () => {
       const c = compose();
       const p = problem(c);
-      if (p) { err.textContent = p[0]; err.hidden = false; field(p[1]).focus(); return; }
-      if (await copy(`Subject: ${c.subject}\n\n${c.body}`)) { flash(copyBtn); announce("Message copied"); }
+      if (p) return complain(p);
+      if (await copy(`To: ${form.dataset.user}@${form.dataset.host}\nSubject: ${c.subject}\n\n${c.body}`)) { flash(copyBtn); announce("Message copied"); }
     });
   }
 })();

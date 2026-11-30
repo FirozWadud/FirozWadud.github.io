@@ -1,52 +1,272 @@
 // Projects. A project with page: true gets its own case-study page.
-// Others appear as compact cards on the Work page. To promote one, add the fields below and set page: true.
+// Others appear as short entries on the Work page. To promote one, add the fields below and set page: true.
+//
+// How a case-study page is built, top to bottom:
+//   head      title, tagline, chips, and the annotated photo (hero.marks names a drawing in lib/art.mjs)
+//   facts     the small ruled card, plus the outcomes (red ticks)
+//   plates    drawings and figures with one sentence each:  { id, title, text, art }  or  { id, title, log: [...] }
+//   sections  the long version, folded away under "The full story"
+//   gallery   photos as taped prints
+//   links     press and code
 //
 // Content blocks inside a section: { p }, { ul }, { cards:[{title,text}] }, { stats:[{n,label}] },
 // { table:{head,rows} }, { figure:{img,alt,caption} }, { steps:[{title,text}] }, { note }, { cols:[{title,ul}] }
 // Inline markup in text: **bold**, *italic*, [label](url)
-
-export const filters = [
-  { key: "all", label: "All" },
-  { key: "robotics", label: "Robotics" },
-  { key: "vision", label: "Vision and ML" },
-  { key: "edge", label: "Edge, embedded and IoT" },
-  { key: "space", label: "Space" },
-  { key: "competition", label: "Competitions" },
-];
+// Write the way you talk. No em dashes.
 
 export const projects = [
+  // ───────────────────────────── Dichari ─────────────────────────────
+  {
+    slug: "dichari",
+    page: true,
+    featured: true,
+    title: "Dichari",
+    kicker: "Rescue robots, European Robotics League Emergency",
+    tagline: "A rover and a drone that map a building and bring first-aid kits to survivors.",
+    summary: "A rover and a drone that map a disaster scene together and deliver first-aid kits.",
+    date: "2022",
+    note: "first Bangladeshi team in the final",
+    result: ["4th of 5", "invited teams at the final in Poland, and the Perseverance Award"],
+    role: "Mapping, autonomous flight, payload release",
+    years: "2022",
+    tags: ["robotics", "vision", "competition"],
+    chips: ["LiDAR", "Point clouds", "SLAM", "Object tracking", "UAV"],
+    hero: { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", focus: "50% 40%", marks: "dichari-rover" },
+    card: { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", focus: "50% 40%" },
+    facts: [
+      ["my part", "Mapping, autonomous flight, payload release, and the plan for what each robot does."],
+      ["event", "European Robotics League (ERL) Emergency, final in Poznań, Poland, 20 to 24 June 2022"],
+      ["team", "BRAC University students. Advisor: Abdulla Hil Kafi. Co-advisor: Dr Md. Khalilur Rhaman."],
+      ["code", "[BRACU-DICHARI on GitHub](https://github.com/BRACU-DICHARI)"],
+    ],
+    outcomes: [
+      { n: "1st", label: "Bangladeshi team to take part in the final" },
+      { n: "4th of 5", label: "invited teams, after a weak first round" },
+      { n: "Award", label: "Perseverance Award" },
+    ],
+    plates: [
+      {
+        id: "mission",
+        title: "Two robots, one mission",
+        art: "mission",
+        text: "The drone maps the building from above. The rover goes in. Each mannequin gets a first-aid kit.",
+      },
+      {
+        id: "how-it-went",
+        title: "How it went",
+        log: [
+          { mark: "cross", label: "Trial 1", text: "A rough start. The weather, and a few wrong assumptions." },
+          { mark: "arrow", label: "In between", text: "Stop, fix what we can, adjust." },
+          { mark: "tick", label: "Last trial", text: "Every task done, by hand and on its own. The best score of the week." },
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "challenge", title: "The challenge",
+        blocks: [
+          { p: "ERL Emergency asks international teams to survey a disaster scene, collect data, search for specific objects and identify hazards, all against the clock. Dichari had to get through two rounds of qualification first: a written application with a system description and team CVs, then a video showing the rover and the drone completing small tasks set by the organisers." },
+          {
+            cards: [
+              { title: "Mission A: deliver kits", text: "Find two mannequins, one outdoors and one indoors, and deliver a commercial first-aid kit (under 30 × 30 × 30 cm and 0.5 kg) to each." },
+              { title: "Mission B: map the building", text: "Inspect and map a single-storey building before entering: find damage to the building and surroundings, and a suitable entrance. Robots must detect and avoid obstacles by themselves." },
+            ],
+          },
+          { p: "Teams could work autonomously, semi-autonomously or by teleoperation. Each team had five trials over three days, 33 tasks in all, and the average of the trials counted." },
+        ],
+      },
+      {
+        id: "system", title: "The system",
+        blocks: [
+          { p: "A **rover** that crosses rough ground, maps its surroundings and detects obstacles, and a **drone** that surveys the scene from above and delivers payloads to survivors. Together they cover more than either could alone." },
+          {
+            cols: [
+              { title: "Rover (UGV)", ul: ["Autonomous navigation", "Object detection and avoidance", "Simultaneous localisation and mapping (SLAM)", "Pick and drop, rescue mission"] },
+              { title: "Drone (UAV)", ul: ["Autonomous navigation and SLAM", "Object detection and avoidance", "Pick and drop, up to 1 kg of payload", "Autonomous flights that cover a set area and return to the launch point, avoiding obstacles in windy weather"] },
+            ],
+          },
+          { p: "My part was the technical side: indoor, outdoor and aerial mapping, the payload release mechanism, and the autonomous flights, using LiDAR, point clouds and object tracking." },
+        ],
+      },
+      {
+        id: "result", title: "How it went",
+        blocks: [
+          { p: "The first round went badly. The weather did not help, and a few things we had assumed turned out to be wrong. The team stopped, fixed what it could, and kept adjusting between trials. By the last trial the rover completed every task both manually and autonomously, the best-scoring trial of the week." },
+          { p: "Dichari finished **4th of five invited teams**, was the first Bangladeshi team to compete at the final stage, and won the **Perseverance Award**. Other finalists included teams from Poznań University of Technology and Łódź University of Technology." },
+        ],
+      },
+      {
+        id: "learned", title: "What we took away",
+        blocks: [
+          { p: "After the competition the team wrote down what it learned, for the next group. Three lists that I still agree with:" },
+          {
+            cols: [
+              { title: "What we learned", ul: ["How state-of-the-art equipment is used in practice", "Where we stood in robotics at international level", "Coordination, following instructions and punctuality matter", "Stay patient when conditions turn against you", "Our own strengths and limits"] },
+              { title: "What we would improve", ul: ["The mechanical structure", "Newer approaches to autonomous traversal", "Plan around when components can actually be bought", "Research work and competitions have to run side by side"] },
+              { title: "For the next team", ul: ["A learning mindset beats a competitive one", "Split the workload into small pieces", "Keep a Gantt chart and finish on time", "Respect every opinion in the team", "Make room for everyone to flourish"] },
+            ],
+          },
+        ],
+      },
+    ],
+    gallery: [
+      { img: "dichari-poznan-2022", alt: "The Dichari team and the other finalists standing in a field in front of a hangar in Poznań, with their robots in front", caption: "All the finalists in Poznań, June 2022.", wide: true, focus: "30% 50%" },
+      { img: "dichari-drone-prep", alt: "Team members kneeling under a blue tent preparing a drone with a radio controller", caption: "Preparing the drone before a trial." },
+      { img: "dichari-team", alt: "The Dichari team in matching shirts holding a Bangladeshi flag in front of a hangar", caption: "The team in Poznań." },
+      { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", caption: "The rover." },
+    ],
+    links: [
+      { label: "BracU Dichari: first Bangladeshi team to qualify for the European Robotics League", href: "https://www.tbsnews.net/bangladesh/education/bracu-dichari-first-bangladeshi-team-qualify-european-robotics-league-erl", note: "The Business Standard" },
+      { label: "Team BRAC University makes it to the top 5 of the European Robotics League", href: "https://www.thedailystar.net/tech-startup/news/team-brac-university-makes-it-the-top-5-the-european-robotics-league-3019991", note: "The Daily Star" },
+      { label: "BracU Dichari: A Bangladeshi robotics team on the world stage", href: "https://www.tbsnews.net/features/pursuit/bracu-dichari-bangladeshi-robotics-team-world-stage-479498", note: "The Business Standard, August 2022" },
+      { label: "BRACU-DICHARI on GitHub", href: "https://github.com/BRACU-DICHARI", note: "Code and documentation" },
+    ],
+  },
+
+  // ───────────────────────────── Greenhouse robot ─────────────────────────────
+  {
+    slug: "greenhouse-robot",
+    page: true,
+    featured: true,
+    title: "Greenhouse harvesting robot",
+    kicker: "B.Sc. thesis, ROS and deep learning",
+    tagline: "A tracked robot with a six-joint arm that finds ripe tomatoes and reaches out to pick them.",
+    summary: "My B.Sc. thesis with three teammates: a tracked robot that sees ripe tomatoes and picks them.",
+    date: "2021 to 2022",
+    note: "my B.Sc. thesis, with three teammates",
+    result: ["0.85 mAP", "for the best detector on a Jetson Nano (YOLOR), at 2.5 frames per second"],
+    role: "Thesis team member (four students)",
+    years: "2021 to 2022",
+    tags: ["robotics", "vision", "edge"],
+    chips: ["ROS", "Gazebo", "A* path planning", "Inverse kinematics", "YOLO", "DeepSORT", "Jetson Nano"],
+    hero: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%", marks: "greenhouse-robot" },
+    card: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%" },
+    facts: [
+      ["what", "B.Sc. thesis, Computer Science and Engineering, BRAC University"],
+      ["team", "Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam"],
+      ["supervisors", "Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)"],
+      ["built from", "Parts you can buy in a local market: an Arduino, a Raspberry Pi, a Jetson Nano and linear actuators"],
+    ],
+    outcomes: [
+      { n: "6-DOF", label: "arm, driven by inverse kinematics" },
+      { n: "0.85 mAP", label: "best detector on a Jetson Nano (YOLOR), at 2.5 FPS" },
+      { n: "14,346", label: "tomatoes in our own night-time dataset, after augmentation" },
+    ],
+    plates: [
+      {
+        id: "see-follow-reach",
+        title: "See, follow, reach",
+        art: "pipeline",
+        text: "A camera finds a ripe tomato. Tracking keeps hold of it. Inverse kinematics turns its position into joint angles for the arm.",
+      },
+      {
+        id: "accuracy-or-speed",
+        title: "Accuracy or speed?",
+        art: "tradeoff",
+        text: "Four detectors on the robot's own Jetson Nano. YOLOR was the most accurate, at 2.5 frames per second.",
+      },
+    ],
+    sections: [
+      {
+        id: "idea", title: "The idea",
+        blocks: [
+          { p: "Climate change and the loss of fertile land push farming into greenhouses. We wanted a robot that could live there: monitor the soil and the air, count the fruit, and pick it when it is ripe. We also wanted it to be cheap enough to matter, so every part is something you can buy in a local market: an Arduino, a Raspberry Pi, an NVIDIA Jetson Nano, feedback linear actuators and motor drivers." },
+        ],
+      },
+      {
+        id: "robot", title: "The robot",
+        blocks: [
+          {
+            cards: [
+              { title: "Moves", text: "A tracked base for mud and soil. The greenhouse is cut into a grid and an A* search finds the shortest path between plant beds, with ROS and Gazebo tying it together." },
+              { title: "Reaches", text: "A six-degree-of-freedom arm built on feedback linear actuators. An Arduino reads the actuators' analog position, and we map those readings to joint angles in radians." },
+              { title: "Solves", text: "Inverse kinematics (pseudo-inverse of the Jacobian) turns a target point in space into joint angles, so the gripper reaches the fruit." },
+              { title: "Sees", text: "Cameras and a detection-and-tracking pipeline pick out ripe and unripe tomatoes, keep following each one, and check leaves for disease." },
+            ],
+          },
+          { p: "Everything runs on ROS, with a Python GUI for manual and automatic control. A **Raspberry Pi** or **Jetson Nano** runs the high-level software, and three motor drivers move the arm." },
+        ],
+      },
+      {
+        id: "vision", title: "Teaching it to see tomatoes",
+        blocks: [
+          { p: "No public dataset matched our greenhouse, so we collected our own: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. We cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. We combined these with public tomato sets and trained several detectors by transfer learning." },
+          { p: "For disease, we compared OpenAI's CLIP with ResNet-34 as classifiers on eight tomato leaf classes (9,978 images from a public plant-disease set). Detected fruit is then followed from frame to frame with DeepSORT." },
+          {
+            table: {
+              head: ["Detector on a Jetson Nano", "mAP", "Frames per second"],
+              rows: [["YOLOv5n", "0.65", "4"], ["YOLOv5s", "0.74", "3"], ["Detectron2", "0.78", "2.7"], ["YOLOR", "0.85", "2.5"]],
+              caption: "Accuracy against speed on the robot's own computer. The thesis picked the Jetson Nano for its speed, size and flexibility, and YOLOR with DeepSORT as the best fit. For comparison, YOLOv5n runs at 23 FPS on a GTX 1650 GPU and 0.7 FPS on a Raspberry Pi 4.",
+            },
+          },
+        ],
+      },
+      {
+        id: "lessons", title: "What it taught us",
+        blocks: [
+          {
+            ul: [
+              "**ROS gets heavy as it grows.** With many nodes and topics, the stream of data from the controlling laptop to the robot's computer was slow. Sending data only when new data was produced, instead of continuously, fixed the latency.",
+              "**Inference speed is the real budget.** Small boards run these models at a few frames per second, which shapes everything else: how fast the robot can move and how it tracks.",
+              "**Kinematics is the hard part of picking.** Finding the 3D position of the end effector was one of the hardest parts, and converting actuator readings into joint angles needed care.",
+            ],
+          },
+        ],
+      },
+    ],
+    gallery: [
+      { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", caption: "The finished robot.", focus: "55% 40%" },
+      { img: "greenhouse-electronics", alt: "The robot's control box opened to show an Arduino, a Raspberry Pi and motor drivers glowing under red lights", caption: "Inside the control box: a Raspberry Pi, an Arduino and three motor drivers." },
+      { img: "greenhouse-rviz", alt: "The robot's arm and wheels shown as a 3D model with joint frames in the RViz visualiser", caption: "The arm in the RViz visualiser." },
+      { img: "greenhouse-astar", alt: "A grid map where a path found by the A star algorithm routes around black obstacle cells", caption: "A* finding a path around obstacles on the greenhouse grid." },
+      { img: "greenhouse-team", alt: "Four students from the thesis team crowding into a selfie in a university room", caption: "The thesis team." },
+    ],
+    links: [],
+  },
+
   // ───────────────────────────── Mongol-Tori ─────────────────────────────
   {
     slug: "mongol-tori",
     page: true,
-    featured: true,
+    featured: false,
     title: "Mongol-Tori",
-    kicker: "Mars rover · University Rover Challenge",
-    tagline: "A Mars rover built by students from three disciplines. I led the team through two seasons, with autonomous driving and a soil-science lab as the big upgrades.",
-    summary: "A student-built Mars rover that drives to waypoints on its own, avoids obstacles and runs a soil lab on board. I led the team in 2020 and 2021.",
-    role: "Team lead, 2020 and 2021 seasons",
+    kicker: "Mars rover, University Rover Challenge",
+    tagline: "BRAC University's Mars rover, built by students from three disciplines. I worked on its electronics, power system and autonomous navigation.",
+    summary: "A student-built Mars rover that drives to waypoints on its own, avoids obstacles and runs a soil lab on board.",
+    date: "2019 to 2021",
+    note: "the team I now mentor",
+    result: ["3rd and 4th", "at the virtual University Rover Challenge, 2020 and 2021 seasons"],
+    role: "Electronics, power and autonomous navigation",
     years: "2019 to 2021, mentor since 2022",
     tags: ["robotics", "vision", "edge", "space", "competition"],
-    chips: ["Team lead", "Pixhawk · ArduRover", "RPLidar", "OpenCV", "ROS", "Jetson Nano"],
-    hero: { img: "mongoltori-rover-field", alt: "The Mongol-Tori rover on red soil with its robotic arm raised", focus: "50% 55%", ogFocus: "64% 50%", ratio: "4/3" },
+    chips: ["Pixhawk and ArduRover", "RPLidar", "OpenCV", "ROS", "Jetson Nano"],
+    hero: { img: "mongoltori-rover-field", alt: "The Mongol-Tori rover on red soil with its robotic arm raised", focus: "50% 55%", marks: "mongoltori-rover-field" },
     card: { img: "mongoltori-rover-field", alt: "The Mongol-Tori rover on red soil with its robotic arm raised", focus: "50% 55%" },
     facts: [
-      ["My role", "Team lead. Hands-on with the electronics, the power system and autonomous navigation."],
-      ["Team", "Students from mechanical, electronics and computer science at BRAC University"],
-      ["Advisors", "Dr Md. Khalilur Rhaman and Abdulla Hil Kafi"],
-      ["Competitions", "University Rover Challenge (USA), Indian Rover Challenge"],
+      ["my part", "Electronics, the power system and autonomous navigation."],
+      ["team", "Students from mechanical, electronics and computer science at BRAC University"],
+      ["advisors", "Dr Md. Khalilur Rhaman and Abdulla Hil Kafi"],
+      ["competitions", "University Rover Challenge (USA), Indian Rover Challenge"],
     ],
     outcomes: [
-      { n: "22nd", label: "University Rover Challenge 2019, Utah (before I led the team)" },
+      { n: "22nd", label: "University Rover Challenge 2019, Utah" },
       { n: "5th", label: "Indian Rover Challenge 2020" },
-      { n: "3rd & 4th", label: "Virtual University Rover Challenge, 2020 and 2021 seasons" },
+      { n: "3rd & 4th", label: "virtual University Rover Challenge, 2020 and 2021 seasons" },
+    ],
+    plates: [
+      {
+        id: "driving-itself",
+        title: "Driving itself",
+        art: "autonomy",
+        text: "GPS holds the path between waypoints, LiDAR steers around the boulder, and the camera reads the tag on the post.",
+      },
     ],
     sections: [
       {
         id: "challenge", title: "The challenge",
         blocks: [
           { p: "The University Rover Challenge, run by the Mars Society at the Mars Desert Research Station in Utah, asks student teams to build a rover that would help early explorers on Mars. Four tasks decide the score: **retrieve and deliver** heavy objects over rough ground, **service equipment** with a robotic arm, **drive autonomously** to waypoints and tagged posts, and do **science** on soil samples." },
-          { p: "Mongol-Tori is BRAC University's entry, a team that started in 2016. For the 2020 season, which I led, we kept the four-wheel layout that had worked and put most of our effort into two things: making the rover drive itself, and rebuilding the science module. In 2020 and 2021 the University Rover Challenge ran online instead of in the desert." },
+          { p: "Mongol-Tori is BRAC University's entry, a team that started in 2016. For the 2020 season we kept the four-wheel layout that had worked and put most of our effort into two things: making the rover drive itself, and rebuilding the science module. In 2020 and 2021 the University Rover Challenge ran online instead of in the desert." },
         ],
       },
       {
@@ -126,7 +346,7 @@ export const projects = [
       },
       {
         id: "since", title: "Since then",
-        blocks: [{ p: "I have mentored the team since 2022. The routine we settled on (simulate each subsystem, test the whole system early, rehearse every task against the clock) is still how I like to run a project." }],
+        blocks: [{ p: "I have mentored the team since 2022. The routine we settled on (simulate each subsystem, test the whole system early, rehearse every task against the clock) is still how I like to work on a project." }],
       },
     ],
     gallery: [
@@ -143,184 +363,12 @@ export const projects = [
     ],
   },
 
-  // ───────────────────────────── Dichari ─────────────────────────────
-  {
-    slug: "dichari",
-    page: true,
-    featured: true,
-    title: "Dichari",
-    kicker: "Rescue robots · European Robotics League Emergency",
-    tagline: "Two robots, one rescue mission: a tracked rover and a drone that map a building, find survivors and deliver first-aid kits. I was the technical team lead.",
-    summary: "A rover and a drone that work together to map a building and deliver first-aid kits. The first Bangladeshi team at the ERL Emergency final: 4th of five, with the Perseverance Award.",
-    role: "Technical team lead",
-    years: "2022",
-    tags: ["robotics", "vision", "competition"],
-    chips: ["Technical lead", "LiDAR", "Point clouds", "SLAM", "Object tracking", "UAV"],
-    hero: { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", focus: "50% 40%", ratio: "4/3" },
-    card: { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", focus: "50% 40%" },
-    facts: [
-      ["My role", "Technical team lead: mapping, autonomous flight, payload release, and the plan for what each robot does."],
-      ["Event", "European Robotics League (ERL) Emergency, final stage in Poznań, Poland, 20 to 24 June 2022"],
-      ["Team", "BRAC University students. Advisor: Abdulla Hil Kafi. Co-advisor: Dr Md. Khalilur Rhaman."],
-      ["GitHub", "[BRACU-DICHARI](https://github.com/BRACU-DICHARI)"],
-    ],
-    outcomes: [
-      { n: "1st", label: "Bangladeshi team to take part in the final stage" },
-      { n: "4th of 5", label: "Invited teams, after a weak first round" },
-      { n: "Award", label: "Perseverance Award" },
-    ],
-    sections: [
-      {
-        id: "challenge", title: "The challenge",
-        blocks: [
-          { p: "ERL Emergency asks international teams to survey a disaster scene, collect data, search for specific objects and identify hazards, all against the clock. Dichari had to get through two rounds of qualification first: a written application with a system description and team CVs, then a video showing the rover and the drone completing small tasks set by the organisers." },
-          {
-            cards: [
-              { title: "Mission A: deliver kits", text: "Find two mannequins, one outdoors and one indoors, and deliver a commercial first-aid kit (under 30 × 30 × 30 cm and 0.5 kg) to each." },
-              { title: "Mission B: map the building", text: "Inspect and map a single-storey building before entering: find damage to the building and surroundings, and a suitable entrance. Robots must detect and avoid obstacles by themselves." },
-            ],
-          },
-          { p: "Teams could work autonomously, semi-autonomously or by teleoperation. Each team had five trials over three days, 33 tasks in all, and the average of the trials counted." },
-        ],
-      },
-      {
-        id: "system", title: "The system",
-        blocks: [
-          { p: "A **rover** that crosses rough ground, maps its surroundings and detects obstacles, and a **drone** that surveys the scene from above and delivers payloads to survivors. Together they cover more than either could alone." },
-          {
-            cols: [
-              { title: "Rover (UGV)", ul: ["Autonomous navigation", "Object detection and avoidance", "Simultaneous localisation and mapping (SLAM)", "Pick and drop, rescue mission"] },
-              { title: "Drone (UAV)", ul: ["Autonomous navigation and SLAM", "Object detection and avoidance", "Pick and drop, up to 1 kg of payload", "Autonomous flights that cover a set area and return to the launch point, avoiding obstacles in windy weather"] },
-            ],
-          },
-          { p: "My part was the technical side: indoor, outdoor and aerial mapping, the payload release mechanism, and the autonomous flights, using LiDAR, point clouds and object tracking." },
-        ],
-      },
-      {
-        id: "result", title: "How it went",
-        blocks: [
-          { p: "The first round went badly. The weather did not help, and a few things we had assumed turned out to be wrong. The team stopped, fixed what it could, and kept adjusting between trials. By the last trial the rover completed every task both manually and autonomously, the best-scoring trial of the week." },
-          { p: "Dichari finished **4th of five invited teams**, was the first Bangladeshi team to compete at the final stage, and won the **Perseverance Award**. Other finalists included teams from Poznań University of Technology and Łódź University of Technology." },
-        ],
-      },
-      {
-        id: "learned", title: "What we took away",
-        blocks: [
-          { p: "After the competition the team wrote down what it learned, for the next group. Three lists that I still agree with:" },
-          {
-            cols: [
-              { title: "What we learned", ul: ["How state-of-the-art equipment is used in practice", "Where we stood in robotics at international level", "Coordination, following instructions and punctuality matter", "Stay patient when conditions turn against you", "Our own strengths and limits"] },
-              { title: "What we would improve", ul: ["The mechanical structure", "Newer approaches to autonomous traversal", "Plan around when components can actually be bought", "Research work and competitions have to run side by side"] },
-              { title: "For the next team", ul: ["A learning mindset beats a competitive one", "Split the workload into small pieces", "Keep a Gantt chart and finish on time", "Respect every opinion in the team", "Make room for everyone to flourish"] },
-            ],
-          },
-        ],
-      },
-    ],
-    gallery: [
-      { img: "dichari-poznan-2022", alt: "The Dichari team and the other finalists standing in a field in front of a hangar in Poznań, with their robots in front", caption: "All the finalists in Poznań, June 2022.", wide: true, focus: "30% 50%" },
-      { img: "dichari-drone-prep", alt: "Team members kneeling under a blue tent preparing a drone with a radio controller", caption: "Preparing the drone before a trial." },
-      { img: "dichari-team", alt: "The Dichari team in matching shirts holding a Bangladeshi flag in front of a hangar", caption: "The team in Poznań." },
-      { img: "dichari-rover", alt: "The Dichari tracked rescue rover with a mast and beacon on a grassy dune", caption: "The rover." },
-    ],
-    links: [
-      { label: "BracU Dichari: first Bangladeshi team to qualify for the European Robotics League", href: "https://www.tbsnews.net/bangladesh/education/bracu-dichari-first-bangladeshi-team-qualify-european-robotics-league-erl", note: "The Business Standard" },
-      { label: "Team BRAC University makes it to the top 5 of the European Robotics League", href: "https://www.thedailystar.net/tech-startup/news/team-brac-university-makes-it-the-top-5-the-european-robotics-league-3019991", note: "The Daily Star" },
-      { label: "BracU Dichari: A Bangladeshi robotics team on the world stage", href: "https://www.tbsnews.net/features/pursuit/bracu-dichari-bangladeshi-robotics-team-world-stage-479498", note: "The Business Standard, August 2022" },
-      { label: "BRACU-DICHARI on GitHub", href: "https://github.com/BRACU-DICHARI", note: "Code and documentation" },
-    ],
-  },
-
-  // ───────────────────────────── Greenhouse robot ─────────────────────────────
-  {
-    slug: "greenhouse-robot",
-    page: true,
-    featured: true,
-    title: "Greenhouse harvesting robot",
-    kicker: "B.Sc. thesis · ROS · deep learning",
-    tagline: "A tracked robot with a six-joint arm that finds ripe tomatoes, tracks them and reaches out to pick them. Built from parts you can buy locally.",
-    summary: "My B.Sc. thesis with three teammates: a tracked robot with a 6-DOF arm that uses ROS, inverse kinematics and deep learning to find and reach ripe tomatoes.",
-    role: "Thesis team member (four students)",
-    years: "2021 to 2022",
-    tags: ["robotics", "vision", "edge"],
-    chips: ["ROS · Gazebo", "A* path planning", "Inverse kinematics", "YOLO · DeepSORT", "Jetson Nano"],
-    hero: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%", ratio: "4/3" },
-    card: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%" },
-    facts: [
-      ["What", "B.Sc. thesis, Computer Science and Engineering, BRAC University"],
-      ["Team", "Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam"],
-      ["Supervisors", "Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)"],
-      ["Title", "Greenhouse monitoring and harvesting mobile robot with 6DOF manipulator utilizing ROS, inverse kinematics and deep learning models"],
-    ],
-    outcomes: [
-      { n: "6-DOF", label: "Arm driven by inverse kinematics" },
-      { n: "0.85 mAP", label: "Best detector on a Jetson Nano (YOLOR), at 2.5 FPS" },
-      { n: "14,346", label: "Tomato instances in our own night-time dataset after augmentation" },
-    ],
-    sections: [
-      {
-        id: "idea", title: "The idea",
-        blocks: [
-          { p: "Climate change and the loss of fertile land push farming into greenhouses. We wanted a robot that could live there: monitor the soil and the air, count the fruit, and pick it when it is ripe. We also wanted it to be cheap enough to matter, so every part is something you can buy in a local market: an Arduino, a Raspberry Pi, an NVIDIA Jetson Nano, feedback linear actuators and motor drivers." },
-        ],
-      },
-      {
-        id: "robot", title: "The robot",
-        blocks: [
-          {
-            cards: [
-              { title: "Moves", text: "A tracked base for mud and soil. The greenhouse is cut into a grid and an A* search finds the shortest path between plant beds, with ROS and Gazebo tying it together." },
-              { title: "Reaches", text: "A six-degree-of-freedom arm built on feedback linear actuators. An Arduino reads the actuators' analog position, and we map those readings to joint angles in radians." },
-              { title: "Solves", text: "Inverse kinematics (pseudo-inverse of the Jacobian) turns a target point in space into joint angles, so the gripper reaches the fruit." },
-              { title: "Sees", text: "Cameras and a detection-and-tracking pipeline pick out ripe and unripe tomatoes, keep following each one, and check leaves for disease." },
-            ],
-          },
-          { p: "Everything runs on ROS, with a Python GUI for manual and automatic control. A **Raspberry Pi** or **Jetson Nano** runs the high-level software, and three motor drivers move the arm." },
-        ],
-      },
-      {
-        id: "vision", title: "Teaching it to see tomatoes",
-        blocks: [
-          { p: "No public dataset matched our greenhouse, so we collected our own: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. We cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. We combined these with public tomato sets and trained several detectors by transfer learning." },
-          { p: "For disease, we compared OpenAI's CLIP with ResNet-34 as classifiers on eight tomato leaf classes (9,978 images from a public plant-disease set). Detected fruit is then followed from frame to frame with DeepSORT." },
-          {
-            table: {
-              head: ["Detector on a Jetson Nano", "mAP", "Frames per second"],
-              rows: [["YOLOv5n", "0.65", "4"], ["YOLOv5s", "0.74", "3"], ["Detectron2", "0.78", "2.7"], ["YOLOR", "0.85", "2.5"]],
-              caption: "Accuracy against speed on the robot's own computer. The thesis picked the Jetson Nano for its speed, size and flexibility, and YOLOR with DeepSORT as the best fit. For comparison, YOLOv5n runs at 23 FPS on a GTX 1650 GPU and 0.7 FPS on a Raspberry Pi 4.",
-            },
-          },
-        ],
-      },
-      {
-        id: "lessons", title: "What it taught us",
-        blocks: [
-          {
-            ul: [
-              "**ROS gets heavy as it grows.** With many nodes and topics, the stream of data from the controlling laptop to the robot's computer was slow. Sending data only when new data was produced, instead of continuously, fixed the latency.",
-              "**Inference speed is the real budget.** Small boards run these models at a few frames per second, which shapes everything else: how fast the robot can move and how it tracks.",
-              "**Kinematics is the hard part of picking.** Finding the 3D position of the end effector was one of the hardest parts, and converting actuator readings into joint angles needed care.",
-            ],
-          },
-        ],
-      },
-    ],
-    gallery: [
-      { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", caption: "The finished robot.", focus: "55% 40%" },
-      { img: "greenhouse-electronics", alt: "The robot's control box opened to show an Arduino, a Raspberry Pi and motor drivers glowing under red lights", caption: "Inside the control box: a Raspberry Pi, an Arduino and three motor drivers." },
-      { img: "greenhouse-rviz", alt: "The robot's arm and wheels shown as a 3D model with joint frames in the RViz visualiser", caption: "The arm in the RViz visualiser." },
-      { img: "greenhouse-astar", alt: "A grid map where a path found by the A star algorithm routes around black obstacle cells", caption: "A* finding a path around obstacles on the greenhouse grid." },
-      { img: "greenhouse-team", alt: "Four students from the thesis team crowding into a selfie in a university room", caption: "The thesis team." },
-    ],
-    links: [],
-  },
-
-  // ───────────────────────────── Compact entries ─────────────────────────────
+  // ───────────────────────────── Short entries ─────────────────────────────
   {
     slug: "cubesat-edge-ai", page: false, featured: false,
     title: "A CubeSat image classifier",
-    kicker: "BRAC University space-systems lab · 2024 to 2025",
-    summary: "Real-time onboard image classification for a 1U CubeSat. I pruned and quantized a TensorFlow Lite CNN until it fit the power and memory limits of an Edge TPU.",
+    kicker: "BRAC University space-systems lab, 2024 to 2025",
+    summary: "Real-time image classification on board a 1U CubeSat. A TensorFlow Lite CNN, pruned and quantized to fit an Edge TPU.",
     role: "Research assistant",
     tags: ["edge", "vision", "space"],
     chips: ["Edge TPU", "TensorFlow Lite", "Pruning", "Quantization"],
@@ -328,56 +376,59 @@ export const projects = [
   {
     slug: "tvc-flight-computer", page: false, featured: false,
     title: "Flight computer for thrust vector control",
-    kicker: "BRAC University space-systems lab · 2024 to 2025",
-    summary: "Designed the filtering and control algorithms for the flight computer of a thrust vector control system.",
+    kicker: "BRAC University space-systems lab, 2024 to 2025",
+    summary: "The filtering and control algorithms for the flight computer of a thrust vector control system.",
     role: "Research assistant",
     tags: ["edge", "robotics", "space"],
     chips: ["Control", "Filtering", "Embedded"],
   },
   {
-    slug: "iot-slums", page: false, featured: false,
-    title: "IoT devices for slum communities",
-    kicker: "United Purpose, Dhaka · Nov 2021 to Mar 2022",
-    summary: "Developed IoT devices that anticipate fire and waterlogging risk in densely populated slum areas of Bangladesh.",
-    role: "Student researcher",
-    tags: ["edge"],
-    chips: ["IoT", "Embedded", "Sensors"],
-  },
-  {
     slug: "face-recognition", page: false, featured: false,
     title: "Live face recognition on IP cameras",
-    kicker: "Lynkeus Co. Ltd., Dhaka · Jan to Jun 2023",
-    summary: "A face tracking and recognition system for live camera video: detection, alignment, embeddings, and matching against several enrolled images per person. I chose the deployed model and metric by benchmarking, and kept it real time with a multithreaded frame buffer, FPS profiling, ONNX inference and brightness correction for poor light.",
+    kicker: "Lynkeus, Dhaka, January to June 2023",
+    summary: "Face tracking and recognition on live video. I picked the model and metric by benchmarking, then kept it real time with a multithreaded frame buffer and ONNX inference.",
     role: "Junior computer vision engineer",
     tags: ["vision", "edge"],
     chips: ["Face recognition", "ONNX", "Real time", "Benchmarking"],
   },
   {
-    slug: "jaxa-kibo", page: false, featured: false,
-    title: "JAXA Kibo Robot Programming Challenge",
-    kicker: "BracU Scrutineer · 2021 to 2022",
-    summary: "Led the team in programming the free-flying robots Astrobee and Int-Ball of the International Space Station. 4th in the local round.",
-    role: "Team lead",
-    tags: ["robotics", "space", "competition"],
-    chips: ["Astrobee", "Int-Ball", "ISS"],
-  },
-  {
-    slug: "enigma-dashboard", page: false, featured: false,
-    title: "Emissions dashboard",
-    kicker: "Enigma Systems · 2021 to 2022",
-    summary: "A web dashboard that maps CO2 and NO2 emissions by county, totals them by region, and charts them in a graph searchable by region name and date.",
-    role: "Programmer",
-    tags: [],
-    chips: ["Web", "Data"],
-  },
-  {
     slug: "digital-twin-landing", page: false, featured: false,
     title: "Digital twin for UAV precision landing",
-    kicker: "IEEE RAST 2023 · Istanbul",
-    summary: "A digital twin of a drone, plus an error-calculation and optimisation algorithm, for landing precisely where it is needed. Published as a conference paper.",
+    kicker: "IEEE RAST 2023, Istanbul",
+    summary: "A digital twin of a drone, and an algorithm that corrects its landing errors. A conference paper.",
     role: "Co-author",
     tags: ["robotics", "space"],
     chips: ["UAV", "Digital twin", "ROS"],
     href: "research/#paper-rast",
   },
+  {
+    slug: "jaxa-kibo", page: false, featured: false,
+    title: "JAXA Kibo Robot Programming Challenge",
+    kicker: "BracU Scrutineer, 2021 to 2022",
+    summary: "Programming the free-flying robots Astrobee and Int-Ball of the International Space Station. 4th in the local round.",
+    role: "Robot programming",
+    tags: ["robotics", "space", "competition"],
+    chips: ["Astrobee", "Int-Ball", "ISS"],
+  },
+  {
+    slug: "iot-slums", page: false, featured: false,
+    title: "IoT devices for slum communities",
+    kicker: "United Purpose, Dhaka, November 2021 to March 2022",
+    summary: "IoT devices that warn of fire and waterlogging risk in densely populated slum areas.",
+    role: "Student researcher",
+    tags: ["edge"],
+    chips: ["IoT", "Embedded", "Sensors"],
+  },
+  {
+    slug: "enigma-dashboard", page: false, featured: false,
+    title: "Emissions dashboard",
+    kicker: "Enigma Systems, 2021 to 2022",
+    summary: "A web dashboard of CO2 and NO2 emissions by county, searchable by region and date.",
+    role: "Programmer",
+    tags: [],
+    chips: ["Web", "Data"],
+  },
 ];
+
+// The two that get the big treatment on the Work page, then the rest.
+export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));

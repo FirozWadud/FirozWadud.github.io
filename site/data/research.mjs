@@ -14,8 +14,8 @@ export const papers = [
     year: 2023,
     doi: "10.1109/RAST57548.2023.10197983",
     link: { label: "doi.org/10.1109/RAST57548.2023.10197983", href: "https://doi.org/10.1109/RAST57548.2023.10197983" },
-    plain:
-      "Drones often miss their landing spot because of sensing errors, control limits, wind and operator mistakes. We build a digital twin of the drone, a virtual copy that can be tested safely, and add an error-calculation and optimisation algorithm that helps the real drone land exactly where it should.",
+    doodle: "docLanding",
+    plain: "Drones miss their landing spot. We built a virtual copy of the drone, a digital twin, and an algorithm that corrects the error, so the real one lands where it should.",
     keywords: ["UAV", "Digital twin", "Precision landing", "ROS"],
   },
   {
@@ -29,8 +29,8 @@ export const papers = [
     year: 2023,
     code: "IAC-23-B1.3.1.x79710",
     link: { label: "IAF directory entry", href: "https://iafastro.directory/iac/paper/id/79710/summary/" },
-    plain:
-      "A drone that changes shape to move through the sky, over the ground and underwater, collecting data on water quality and marine debris. The data goes to an offshore station and is then uplinked to a nanosatellite for transmission to the ground.",
+    doodle: "oceanDrone",
+    plain: "A drone that changes shape to move through air, over ground and under water, collecting data on water quality and marine debris. The data goes up to a nanosatellite.",
     keywords: ["Multi-terrain drone", "Ocean monitoring", "Marine debris", "Satellite communication"],
   },
   {
@@ -43,8 +43,8 @@ export const papers = [
     place: "Baku, Azerbaijan, 2 to 6 October 2023",
     year: 2023,
     code: "IAC-23-A3.IP.45.x79689",
-    plain:
-      "How should a rover choose its path on rough ground? We analyse the surface to build detailed terrain maps, use an optimised deep-learning method to pick the path, and add vertical LiDAR for obstacles and elevation changes. Tested on varied terrain, including ground that resembles Mars, with few jerks and oscillations.",
+    doodle: "terrainDoodle",
+    plain: "How should a rover pick its path on rough ground? We map the terrain, choose the path with a deep-learning method, and add a vertical LiDAR for obstacles and slopes.",
     keywords: ["Autonomous navigation", "Terrain maps", "Surface classification", "LiDAR", "CNN"],
   },
 ];
@@ -56,13 +56,15 @@ export const thesis = {
   date: "January 2022",
   short: "B.Sc. thesis, BRAC University",
   supervisors: "Supervised by Dr Md. Khalilur Rhaman, co-supervised by Dr Md. Golam Rabiul Alam",
-  plain: "A tracked robot with a six-joint arm that uses ROS, A* path planning, inverse kinematics and deep-learning detection and tracking to find and reach ripe tomatoes in a greenhouse.",
+  doodle: "thesisDoodle",
+  plain: "A tracked robot with a six-joint arm that finds ripe tomatoes in a greenhouse and reaches out to pick them.",
   caseStudy: "projects/greenhouse-robot/",
 };
 
+// Questions I want to work on next. Shown as open boxes on the Research page.
 export const interests = [
-  { title: "Computer vision", text: "Detection, tracking and mapping that keep working outside the lab: poor light, rough ground, small hardware." },
-  { title: "Edge AI", text: "Pruning, quantizing and benchmarking models until they fit the power and memory limits of the hardware, as with the CubeSat classifier." },
-  { title: "Vision-language models", text: "An area I want to go deeper into: combining language and vision for robots." },
+  { title: "Computer vision that works outside the lab", text: "Poor light, rough ground, small hardware." },
+  { title: "Edge AI", text: "Models that fit the power and memory of the board." },
+  { title: "Vision-language models for robots", text: "Language and vision together. The next thing I want to learn properly." },
   { title: "Agricultural robotics", text: "Low-cost robots for greenhouses and farms, starting from my thesis." },
 ];

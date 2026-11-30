@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { SITE_DIR, ROOT, PREVIEW } from "./lib/html.mjs";
-import { FAVICON } from "./lib/icons.mjs";
+import { favicon } from "./lib/art.mjs";
 import { shell, versions, isoDate } from "./lib/layout.mjs";
 import { site } from "./data/site.mjs";
 import home from "./pages/home.mjs";
@@ -45,14 +45,20 @@ write("assets/css/site.css", css);
 write("assets/js/site.js", js);
 
 // 4. fonts (SIL Open Font License; both are self-hosted so no visitor data goes to a font service)
-const fontSrc = (pkg, f) => path.join(SITE_DIR, "node_modules/@fontsource-variable", pkg, "files", f);
+//    Bricolage Grotesque for the printed text, Dekko for the handwriting. The latin-ext files carry letters such as ń and ł (Poznań, Łódź).
+fs.rmSync(path.join(OUT, "assets/fonts"), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "assets/fonts"), { recursive: true });
-fs.copyFileSync(fontSrc("inter", "inter-latin-wght-normal.woff2"), path.join(OUT, "assets/fonts/inter-latin-wght-normal.woff2"));
-fs.copyFileSync(fontSrc("fraunces", "fraunces-latin-opsz-normal.woff2"), path.join(OUT, "assets/fonts/fraunces-latin-opsz-normal.woff2"));
-write("assets/fonts/LICENSE.txt", "Inter (c) The Inter Project Authors and Fraunces (c) The Fraunces Project Authors.\nBoth are licensed under the SIL Open Font License 1.1: https://openfontlicense.org\n");
+const fontFiles = [
+  ["@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-standard-normal.woff2"],
+  ["@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-ext-standard-normal.woff2"],
+  ["@fontsource/dekko", "dekko-latin-400-normal.woff2"],
+  ["@fontsource/dekko", "dekko-latin-ext-400-normal.woff2"],
+];
+for (const [pkg, f] of fontFiles) fs.copyFileSync(path.join(SITE_DIR, "node_modules", pkg, "files", f), path.join(OUT, "assets/fonts", f));
+write("assets/fonts/LICENSE.txt", "Bricolage Grotesque (c) The Bricolage Grotesque Project Authors and Dekko (c) The Dekko Project Authors.\nBoth are licensed under the SIL Open Font License 1.1: https://openfontlicense.org\n");
 
 // 5. static files and the favicon
-write("favicon.svg", FAVICON);
+write("favicon.svg", favicon());
 const staticDir = path.join(SITE_DIR, "static");
 if (fs.existsSync(staticDir)) for (const f of fs.readdirSync(staticDir)) fs.copyFileSync(path.join(staticDir, f), path.join(OUT, f));
 

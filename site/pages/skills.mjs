@@ -1,63 +1,56 @@
-import { site, skills, languages, schools, themes, courses } from "../data/site.mjs";
-import { projects } from "../data/projects.mjs";
-import { linker, icon, esc } from "../lib/html.mjs";
-import { pageHead, chips, filterBar } from "../lib/layout.mjs";
+import { site, skills, matrixCols, programming, languages, schools, courses } from "../data/site.mjs";
+import { linker, esc } from "../lib/html.mjs";
+import { hand, tick, chips } from "../lib/parts.mjs";
 
 export default function skillsPage() {
   const L = linker(1);
-  const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
-  const skillCard = (s) => `
-<article class="card skill reveal" id="skill-${s.key}">
-  <h3>${esc(s.title)}</h3>
-  <p>${esc(s.blurb)}</p>
-  ${chips(s.items)}
-  ${
-    s.usedIn.length
-      ? `<p class="used">Used in: ${s.usedIn.map((slug) => `<a href="${L("projects/" + slug + "/")}">${esc(bySlug[slug].title)}</a>`).join(", ")}</p>`
-      : ""
-  }
-</article>`;
+  // The matrix: each skill group, and the projects that show it. A tick means the project text shows it.
+  const row = (s, r) => `
+<li class="mx-row" id="skill-${s.key}">
+  <div class="mx-name"><h3>${esc(s.title)}</h3>${chips(s.items)}</div>
+  <ul class="mx-cells">
+    ${matrixCols
+      .map((c, i) =>
+        s.usedIn.includes(c.slug)
+          ? `<li class="on">${tick(r + i)}<span class="cn"><span class="sr-only">Used in </span>${esc(c.label)}</span></li>`
+          : `<li><span class="sr-only">Not used in ${esc(c.label)}</span></li>`
+      )
+      .join("")}
+  </ul>
+</li>`;
 
-  const themeLabel = Object.fromEntries(themes.map((t) => [t.key, t.label]));
-  const courseItem = (c) => `<li class="course${c.now ? " is-now" : ""}" data-filter-item data-tags="${c.themes.join(" ")}">
-    <span class="course-title">${c.link ? `<a href="${L(c.link)}">${esc(c.title)}</a>` : esc(c.title)}</span>
-    ${c.detail ? `<span class="course-detail">${esc(c.detail)}</span>` : ""}
-    ${c.now ? '<span class="badge">This year</span>' : ""}
+  const matrix = `
+<section class="nb-matrix" id="matrix">
+  <div class="mx-head" aria-hidden="true"><span></span><ul>${matrixCols.map((c) => `<li class="hand">${esc(c.label)}</li>`).join("")}</ul></div>
+  <ul class="mx-rows">${skills.map(row).join("")}</ul>
+  <p class="mx-foot"><span class="hand">and in everything above</span> ${programming.map(esc).join(", ")}.</p>
+  <p class="nb-langs">${languages.map((l) => `<span><strong>${esc(l.name)}</strong> ${esc(l.level)}</span>`).join("")}</p>
+</section>`;
+
+  const courseItem = (c) => `<li class="${c.now ? "is-now" : ""}">
+    <span class="c-title">${c.link ? `<a href="${L(c.link)}">${esc(c.title)}</a>` : esc(c.title)}</span>
+    ${c.detail ? `<span class="c-detail">${esc(c.detail)}</span>` : ""}
+    ${c.now ? '<span class="c-now">this year</span>' : ""}
   </li>`;
-  const schoolCol = (key) => {
+
+  const school = (key) => {
     const s = schools[key];
-    return `<section class="school reveal" data-filter-section aria-labelledby="school-${key}">
-    <header><p class="school-place">${esc(s.place)}</p><h3 id="school-${key}">${esc(s.name)}</h3><p class="school-span">${esc(s.span)}</p><p class="school-note">${esc(s.note)}</p></header>
-    <ul class="course-list">${courses.filter((c) => c.school === key).map(courseItem).join("")}</ul>
-  </section>`;
+    return `<details class="nb-fold"${key === "KTH" ? " open" : ""}>
+    <summary><span class="fold-title">${esc(s.name)}</span><span class="fold-sub hand">${esc(s.place)}, ${esc(s.span)}</span><span class="fold-plus" aria-hidden="true"></span></summary>
+    <div class="nb-prose"><p class="school-note">${esc(s.note)}</p><ul class="nb-courses">${courses.filter((c) => c.school === key).map(courseItem).join("")}</ul></div>
+  </details>`;
   };
 
   const main = `
-${pageHead({
-  eyebrow: "Skills",
-  title: "What I know, and where I’ve used it",
-  lead: "Tools and methods, each linked to the projects where I used them. Further down, my coursework shows the foundation underneath.",
-})}
-<section class="section">
-  <div class="wrap">
-    <div class="skill-grid">${skills.map(skillCard).join("\n")}</div>
-    <p class="langs reveal"><strong>Languages</strong>${languages.map((l) => `<span>${esc(l.name)}, ${esc(l.level)}</span>`).join("")}</p>
-  </div>
+<section class="nb-pagehead">
+  <h1>What I know, and where I used it</h1>
+  ${hand("a tick means a project shows it")}
 </section>
-<section class="section tinted" id="courses">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="eyebrow">Coursework</p>
-      <h2>The foundation, at a glance</h2>
-      <p class="lead">A selection from three universities, oldest first. Pick a theme to see what belongs to it.</p>
-    </header>
-    ${filterBar({ label: "Filter courses by theme", items: [{ key: "all", label: "All" }, ...themes], target: "#course-grid", noun: "courses" })}
-    <div class="school-grid" id="course-grid">
-      ${["BRAC", "BME", "KTH"].map(schoolCol).join("\n")}
-    </div>
-    <p class="fine">A selection, not the full transcript.</p>
-  </div>
+${matrix}
+<section class="nb-sec" id="courses">
+  <div class="nb-head"><h2>Coursework</h2>${hand("a selection, not the full transcript")}</div>
+  <div class="folds">${["KTH", "BME", "BRAC"].map(school).join("\n")}</div>
 </section>`;
 
   return {
@@ -66,7 +59,7 @@ ${pageHead({
     key: "skills",
     title: `Skills · ${site.name}`,
     description:
-      "Skills of Md Firoz Wadud: computer vision, machine and deep learning, robotics and autonomy, edge AI and IoT, with the projects that prove them and a coursework overview from BRAC, BME and KTH.",
+      "Skills of Md Firoz Wadud: computer vision, machine and deep learning, robotics and autonomy, edge AI and IoT, with the projects that show them and a coursework overview from KTH, BME and BRAC.",
     main,
   };
 }

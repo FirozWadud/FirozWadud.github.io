@@ -1,25 +1,27 @@
-/* ───────── motion: all of it switches off for people who ask for less ───────── */
-html.js-reveal .reveal{opacity:0;transform:translateY(18px)}
-html.js-reveal .reveal.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,border-color .35s ease,color .35s ease,fill .35s ease !important}
+/* Motion. One moment on the home page: the rover's three notes are written in, one after another.
+   Everything else only moves when you do something: open a fold, pick a place, tick a box. */
 
-/* smooth page-to-page transitions (Chromium); the header stays put and the project photo grows into the case study */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-}
+/* The notes are hidden only after the script says it will write them in. Without script they are just there. */
+.nb-rover.motion .note{clip-path:inset(-10px 100% -10px -10px)}
+.nb-rover.motion.is-in .note{clip-path:inset(-10px -10px -10px -10px);transition:clip-path 1s cubic-bezier(.5,.1,.3,1)}
+.nb-rover.motion.is-in .note[data-n="0"]{transition-delay:.35s}
+.nb-rover.motion.is-in .note[data-n="1"]{transition-delay:1.5s}
+.nb-rover.motion.is-in .note[data-n="2"]{transition-delay:2.65s}
+.nb-rover.motion.is-in .note[data-n="3"]{transition-delay:3.8s}
+
+/* opening a fold or picking a place */
+@keyframes fold-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nb-fold[open]>.nb-prose{animation:fold-in .26s ease-out}
+.nb-journey.is-ready .nb-place.is-open{animation:fold-in .3s ease-out}
+
+/* the photo viewer */
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+dialog.lightbox[open]{animation:lb-in .18s ease-out}
+
+/* light and dark swap smoothly, only while the button is pressed */
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease!important}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
-  html.js-reveal .reveal{opacity:1;transform:none}
-}
-
-@media print{
-  .site-header,.menu,.rail,.skip,.filterbar,.cta-band,.lightbox,.to-top,.icon-btn{display:none !important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .reveal{opacity:1 !important;transform:none !important}
-  .card,.tile,.col{box-shadow:none;border-color:#999;break-inside:avoid}
-  a{color:#000}
-  .site-footer{background:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }

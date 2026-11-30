@@ -5,8 +5,8 @@ import path from "node:path";
 import { geoNaturalEarth1, geoConicConformal, geoPath, geoGraticule } from "d3-geo";
 import { feature, mesh, merge } from "topojson-client";
 import { presimplify, simplify, quantile } from "topojson-simplify";
-import { SITE_DIR } from "./html.mjs";
-import { places, visitedCountries } from "../data/site.mjs";
+import { SITE_DIR, esc } from "./html.mjs";
+import { places, visitedCountries, mapLabels, shortName } from "../data/site.mjs";
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(SITE_DIR, "node_modules/world-atlas", f), "utf8"));
 const topo110 = read("countries-110m.json");
@@ -54,7 +54,7 @@ function make({ topo, projection, box, pins, arcs = false, borderLines = false, 
   }
 
   const svg = `<svg class="map-svg" viewBox="${r1(x0)} ${r1(y0)} ${r1(W)} ${r1(H)}" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid meet">
-<path class="map-land" d="${land}"/><g class="map-visited">${visited}</g>${borderLines ? `<path class="map-borders" d="${borders}"/>` : ""}${arcs ? `<g class="map-arcs">${arcPaths}</g>` : ""}</svg>`;
+<g filter="url(#pencil)"><path class="map-land" d="${land}"/><g class="map-visited">${visited}</g>${borderLines ? `<path class="map-borders" d="${borders}"/>` : ""}${arcs ? `<g class="map-arcs">${arcPaths}</g>` : ""}</g></svg>`;
 
   const placed = pins
     .map((p) => {
@@ -99,4 +99,26 @@ function buildEurope() {
     pins: places.filter(inside),
     label: "Map of Europe with Budapest, Poznań, Ankara and Stockholm marked by pins",
   });
+}
+
+// The map as the page shows it: the pencil outline, red-circle pins and handwritten labels.
+// buttons: true makes each pin a real button (journey page); false keeps the pins as decoration (home page, where the whole map is one link).
+export function mapBlock(m, view, { buttons = false } = {}) {
+  const labels = mapLabels[view] || {};
+  const pins = m.pins
+    .map((p) => {
+      const at = `left:${p.left}%;top:${p.top}%`;
+      return buttons
+        ? `<button type="button" class="nb-pin" data-place="${p.key}" style="${at}" aria-label="${esc(p.name)}, ${esc(p.country)}"></button>`
+        : `<span class="nb-pin" style="${at}" aria-hidden="true"></span>`;
+    })
+    .join("");
+  const names = m.pins
+    .map((p) => {
+      const [dx, dy, side] = labels[p.key] || [12, -6, "l"];
+      const tx = side === "r" ? `calc(${dx}px - 100%)` : `${dx}px`;
+      return `<span class="nb-plabel" data-for="${p.key}" aria-hidden="true" style="left:${p.left}%;top:${p.top}%;transform:translate(${tx},${dy}px)">${esc(shortName(p))}</span>`;
+    })
+    .join("");
+  return `<div class="nb-map" style="aspect-ratio:${m.ratio}">${m.svg}${pins}${names}</div>`;
 }

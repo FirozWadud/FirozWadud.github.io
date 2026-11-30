@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Makes the 1200 x 630 preview cards that appear when a page is shared (assets/img/og-*.jpg)
-and the home-screen icon (static/apple-touch-icon.png).
+and the home-screen icon (apple-touch-icon.png).
 
-Run from the site folder after `npm install`:   python3 tools/social.py
+Run from the site folder after `npm install` and one `npm run build` (the icon is drawn from favicon.svg):
+    python3 tools/social.py
+
 Needs: pip install playwright pillow, and Chrome or Chromium. It reads the same data files as the site, so a new
 case study (page: true in data/projects.mjs) gets its card automatically. Cards for pages that have none simply
-fall back to og-home.jpg, so this step is optional.
+fall back to og-home.jpg, so this step is optional. The cards are drawn in the notebook style of the site:
+graph paper, a red margin line, the name on a yellow marker swipe and the photo as a taped print.
 """
-import json, os, pathlib, subprocess, sys, tempfile
+import json, os, pathlib, re, subprocess, tempfile
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
 IMG = ROOT / "assets" / "img"
-FONTS = SITE / "node_modules" / "@fontsource-variable"
+FONTS = SITE / "node_modules"
+BRIC = FONTS / "@fontsource-variable" / "bricolage-grotesque" / "files"
+DEKKO = FONTS / "@fontsource" / "dekko" / "files"
 CHROME = next((p for p in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if os.path.exists(p)), None)
 
 dump = subprocess.check_output(
@@ -36,69 +41,88 @@ def photo(name, cap=1600):
 
 
 CSS = f"""
-@font-face{{font-family:Inter;src:url("file://{FONTS}/inter/files/inter-latin-wght-normal.woff2");font-weight:100 900}}
-@font-face{{font-family:Fraunces;src:url("file://{FONTS}/fraunces/files/fraunces-latin-opsz-normal.woff2");font-weight:100 900}}
+@font-face{{font-family:Bricolage;src:url("file://{BRIC}/bricolage-grotesque-latin-standard-normal.woff2");font-weight:200 800;font-stretch:75% 100%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}}
+@font-face{{font-family:Bricolage;src:url("file://{BRIC}/bricolage-grotesque-latin-ext-standard-normal.woff2");font-weight:200 800;font-stretch:75% 100%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF}}
+@font-face{{font-family:Dekko;src:url("file://{DEKKO}/dekko-latin-400-normal.woff2");font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}}
+@font-face{{font-family:Dekko;src:url("file://{DEKKO}/dekko-latin-ext-400-normal.woff2");font-weight:400;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF}}
 *{{box-sizing:border-box;margin:0}}
 html,body{{width:1200px;height:630px;overflow:hidden}}
-body{{position:relative;background:#F7F3E9;color:#17261D;font:400 26px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
-.grid{{position:absolute;inset:0;background-image:linear-gradient(rgba(29,90,65,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(29,90,65,.075) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(60% 110% at 85% 0%,#000,transparent 75%);mask-image:radial-gradient(60% 110% at 85% 0%,#000,transparent 75%)}}
-.sun{{position:absolute;right:34px;top:34px;width:300px;height:300px;border-radius:50%;background:#F0B63A}}
-.ring{{position:absolute;left:728px;top:86px;width:410px;height:500px;border:3px solid #1D5A41;border-radius:999px 999px 30px 30px}}
-.arch{{position:absolute;left:706px;top:62px;width:410px;height:500px;border-radius:999px 999px 30px 30px;overflow:hidden;background:#E1ECDB;box-shadow:0 26px 50px -22px rgba(23,38,29,.45)}}
-.arch img{{width:100%;height:100%;object-fit:cover}}
-.copy{{position:absolute;left:72px;top:0;width:590px;height:630px;display:flex;flex-direction:column;justify-content:center;padding:70px 0 70px}}
-.brand{{position:absolute;left:72px;top:54px;display:flex;align-items:center;gap:14px;font:600 25px Fraunces,Georgia,serif}}
-.brand svg{{width:40px;height:40px}}
-.eyebrow{{display:flex;align-items:center;gap:14px;font:700 16px/1.5 Inter;letter-spacing:.13em;text-transform:uppercase;color:#1D5A41;margin-bottom:22px}}
-.eyebrow::before{{content:"";width:34px;height:4px;border-radius:2px;background:#F0B63A;flex:none}}
-h1{{font:600 84px/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;font-variation-settings:"opsz" 144;margin-bottom:24px}}
-h1.mid{{font-size:70px}}
-h1.small{{font-size:58px}}
-.lead{{font:400 29px/1.38 Inter;color:#364A3E}}
-.hl{{background:linear-gradient(transparent 62%,var(--c) 62%);padding:0 .04em}}
-.url{{position:absolute;left:72px;bottom:46px;font:500 21px Inter;color:#56695D;letter-spacing:.01em}}
+body{{position:relative;background:#F6F7F3;color:#22262D;font:400 26px/1.4 Bricolage,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
+.paper{{position:absolute;inset:0;background-image:linear-gradient(#CFD8DD 1.5px,transparent 1.5px),linear-gradient(90deg,#CFD8DD 1.5px,transparent 1.5px),linear-gradient(#E2E8EB 1px,transparent 1px),linear-gradient(90deg,#E2E8EB 1px,transparent 1px);background-size:112px 112px,112px 112px,28px 28px,28px 28px;background-position:20px 14px}}
+.margin{{position:absolute;left:62px;top:0;bottom:0;width:3px;background:#CF3B2E;opacity:.75}}
+.name{{position:absolute;left:104px;top:50px;font:800 34px/1 Bricolage;font-stretch:90%;letter-spacing:-.012em}}
+.name::before{{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:46%;background:#FFE14D;transform:rotate(-1.4deg);z-index:-1}}
+.name span{{position:relative}}
+.copy{{position:absolute;left:104px;top:112px;bottom:96px;width:540px;display:flex;flex-direction:column;justify-content:center}}
+.kicker{{font:400 31px/1.15 Dekko,cursive;color:#1C3FAE;margin-bottom:14px}}
+h1{{font:800 112px/.96 Bricolage;font-stretch:88%;letter-spacing:-.02em;margin-bottom:26px}}
+h1.mid{{font-size:88px}}
+h1.small{{font-size:72px;line-height:1}}
+h1.home{{font-size:70px;line-height:1.02}}
+.lead{{font:400 29px/1.34 Bricolage;color:#4B5361}}
+.url{{position:absolute;left:104px;bottom:44px;font:500 22px Bricolage;color:#4B5361}}
+.print{{position:absolute;background:#fff;padding:14px;box-shadow:0 2px 0 rgba(34,38,45,.08),0 26px 40px -22px rgba(34,38,45,.6)}}
+.print.land{{left:700px;top:112px;width:460px;transform:rotate(2deg)}}
+.print.port{{left:760px;top:70px;width:380px;transform:rotate(-2deg)}}
+.print img{{display:block;width:100%;object-fit:cover}}
+.print.land img{{height:345px}}
+.print.port img{{height:470px}}
+.pc{{position:absolute;width:44px;height:44px;background:#2A2D34}}
+.pc.tl{{top:-10px;left:-10px;clip-path:polygon(0 0,100% 0,0 100%)}}
+.pc.tr{{top:-10px;right:-10px;clip-path:polygon(0 0,100% 0,100% 100%)}}
+.pc.bl{{bottom:-10px;left:-10px;clip-path:polygon(0 0,0 100%,100% 100%)}}
+.pc.br{{bottom:-10px;right:-10px;clip-path:polygon(100% 0,100% 100%,0 100%)}}
 """
 
-MARK = '<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D5A41"/><g fill="none" stroke="#F6F2E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.75)"><path d="M6 28V14a10 10 0 0 1 20 0v14M3 28h26"/><path d="M16 28V19"/><path d="M16 22c-4.5 0-7-2.2-7-6 4.2 0 7 2.2 7 6Z"/><path d="M16 19c0-3.4 2.4-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></g></svg>'
+CORNERS = '<i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i>'
 
 
-def card(eyebrow, title_html, lead, img_url, url, size="", img_pos="50% 50%", brand_suffix=""):
+def card(kicker, title_html, lead, img_url, url, size="", img_pos="50% 50%", portrait=False, name_suffix=""):
     return f"""<!doctype html><meta charset="utf-8"><style>{CSS}</style>
-<div class="grid"></div><div class="sun"></div><div class="ring"></div>
-<div class="arch"><img src="{img_url}" style="object-position:{img_pos}"></div>
-<div class="brand">{MARK}<span>{site['name']}{brand_suffix}</span></div>
-<div class="copy"><p class="eyebrow">{eyebrow}</p><h1 class="{size}">{title_html}</h1><p class="lead">{lead}</p></div>
-<div class="url">{url}</div>"""
+<div class="paper"></div><div class="margin"></div>
+<p class="name"><span>{site['name']}{name_suffix}</span></p>
+<div class="copy"><p class="kicker">{kicker}</p><h1 class="{size}">{title_html}</h1><p class="lead">{lead}</p></div>
+<div class="print {'port' if portrait else 'land'}">{CORNERS}<img src="{img_url}" style="object-position:{img_pos}"></div>
+<p class="url">{url}</p>"""
 
 
-def first_sentence(text, limit=125):
+def first_sentence(text, limit=105):
     s = text.split(". ")[0].rstrip(".") + "."
     return s if len(s) <= limit else s[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
 cards = {
     "og-home": card(
-        "Computer vision · deep learning · autonomous systems",
-        "Md Firoz<br>Wadud",
-        'I build things that <span class="hl" style="--c:#CFE3CB">see</span>, <span class="hl" style="--c:#FBE3A6">move</span> and <span class="hl" style="--c:#F7D2C7">learn</span>.',
+        "AI and robotics student, KTH Stockholm",
+        "I build things that see, move and learn.",
+        "Computer vision, deep learning and autonomous systems.",
         photo("portrait", 960),
         "firozwadud.github.io",
+        size="home",
         img_pos=site["portrait"]["focus"],
+        portrait=True,
     )
 }
 for p in data["projects"]:
     title = p["title"]
-    size = "" if len(title) <= 12 else "small" if len(title) > 20 else "mid"
+    size = "" if len(title) <= 9 else "mid" if len(title) <= 14 else "small"
     cards[f"og-{p['slug']}"] = card(
-        p["kicker"].replace(" · ", " · "),
+        p["kicker"],
         title,
         first_sentence(p["tagline"]),
         photo(p["hero"]["img"], 1600),
         f"firozwadud.github.io/projects/{p['slug']}/",
         size=size,
         img_pos=p["hero"].get("ogFocus") or p["hero"].get("focus", "50% 50%"),
-        brand_suffix=" · Work",
     )
+
+# the home-screen icon: the favicon's hand-inked F, full bleed (iOS rounds the corners itself)
+fav = ROOT / "favicon.svg"
+if not fav.exists():
+    raise SystemExit("favicon.svg is missing: run `npm run build` once first.")
+svg = fav.read_text(encoding="utf-8")
+svg = re.sub(r'<g class="m"[^>]*>.*?</g>', '<rect width="64" height="64" fill="#FFE14D"/>', svg, count=1, flags=re.S)
+svg = svg.replace("<svg ", '<svg width="180" height="180" ', 1)
 
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     browser = pw.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--allow-file-access-from-files"]) if CHROME else pw.chromium.launch()
@@ -115,17 +139,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         Image.open(png).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
         print(f"{name}.jpg  {out.stat().st_size // 1024} KB")
 
-    # home-screen icon: full-bleed square (iOS rounds the corners itself)
     icon = pathlib.Path(tmp) / "icon.html"
-    icon.write_text(
-        '<!doctype html><style>html,body{margin:0;width:180px;height:180px}</style><svg width="180" height="180" viewBox="0 0 32 32">'
-        '<rect width="32" height="32" fill="#1D5A41"/><g fill="none" stroke="#F6F2E8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.7 2.7) scale(.83)">'
-        '<path d="M6 28V14a10 10 0 0 1 20 0v14M3 28h26"/><path d="M16 28V19"/><path d="M16 22c-4.5 0-7-2.2-7-6 4.2 0 7 2.2 7 6Z"/><path d="M16 19c0-3.4 2.4-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></g></svg>',
-        encoding="utf-8",
-    )
+    icon.write_text(f"<!doctype html><style>html,body{{margin:0;width:180px;height:180px;background:#FFE14D}}</style>{svg}", encoding="utf-8")
     ip = browser.new_page(viewport={"width": 180, "height": 180})
     ip.goto(f"file://{icon}")
     (SITE / "static").mkdir(exist_ok=True)
     ip.screenshot(path=str(SITE / "static" / "apple-touch-icon.png"))
-    print("static/apple-touch-icon.png")
+    ip.screenshot(path=str(ROOT / "apple-touch-icon.png"))
+    print("apple-touch-icon.png")
     browser.close()

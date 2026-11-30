@@ -1,7 +1,8 @@
 import { site } from "../data/site.mjs";
 import { papers, thesis, interests, me } from "../data/research.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
-import { pageHead, chips, emailLink } from "../lib/layout.mjs";
+import { emailLink } from "../lib/layout.mjs";
+import { hand, drawing, chips, mark } from "../lib/parts.mjs";
 
 const norm = (s) => s.toLowerCase().replace(/[.\s]/g, "");
 
@@ -19,62 +20,50 @@ function citation(p) {
 
 export default function research() {
   const L = linker(1);
-  const authorList = (arr) =>
-    arr.map((a) => (norm(a) === norm(me) ? `<strong class="me">${esc(a)}</strong>` : esc(a))).join(", ");
+  const authorList = (arr) => arr.map((a) => (norm(a) === norm(me) ? `<strong class="me">${esc(a)}</strong>` : esc(a))).join(", ");
 
-  const paperCard = (p) => `
-<article class="card paper reveal" id="paper-${p.id}">
-  <div class="paper-meta">
-    <p class="kicker">${esc(p.publisher)} · ${p.year}</p>
-    <h3>${esc(p.title)}</h3>
+  const paper = (p) => `
+<article class="nb-paper" id="paper-${p.id}">
+  <div class="doodle">${drawing(p.doodle)}</div>
+  <div class="pp-body">
+    <p class="hand yr">${p.year}, ${esc(p.publisher)}</p>
+    <h2>${esc(p.title)}</h2>
+    <p class="plain">${esc(p.plain)}</p>
     <p class="authors">${authorList(p.authors)}</p>
-    <p class="venue">${esc(p.venue)}<br><span>${esc(p.place)}${p.code ? ` · ${esc(p.code)}` : ""}</span></p>
-  </div>
-  <div class="paper-body">
-    <p class="plain"><span class="plain-tag">In plain English</span>${esc(p.plain)}</p>
+    <p class="venue">${esc(p.venue)}. ${esc(p.place)}${p.code ? ` (${esc(p.code)})` : ""}.</p>
     ${chips(p.keywords)}
-    <p class="paper-actions">
-      ${p.link ? `<a class="btn btn-sm" href="${p.link.href}" target="_blank" rel="noopener">${icon("up-right")}${p.doi ? "Open the paper (DOI)" : "Open the listing"}<span class="sr-only"> (opens in a new tab)</span></a>` : ""}
-      <button class="btn btn-sm btn-ghost" type="button" data-copy-text="${esc(citation(p))}">${icon("copy")}<span>Copy citation</span></button>
+    <p class="pp-actions">
+      ${p.link ? `<a class="nb-btn small" href="${p.link.href}" target="_blank" rel="noopener">${icon("up-right")}${p.doi ? "Open the paper" : "Open the listing"}<span class="sr-only"> (opens in a new tab)</span></a>` : ""}
+      <button class="nb-btn small" type="button" data-copy-text="${esc(citation(p))}">${icon("copy")}<span>Copy citation</span></button>
     </p>
   </div>
 </article>`;
 
   const main = `
-${pageHead({
-  eyebrow: "Research",
-  title: "Papers, a thesis, and what I want to work on",
-  lead: "Three conference papers from 2023 and my B.Sc. thesis. Each has a plain-English summary first, because the abstract is for specialists and this page is for everyone.",
-})}
-<section class="section">
-  <div class="wrap">
-    <h2 class="sec-title">Conference papers</h2>
-    <div class="paper-grid">${papers.map(paperCard).join("\n")}</div>
-    <p class="fine reveal">Want to read one in full? ${emailLink(L, { cls: "text-link", html: "Email me" })} and I’ll point you to the best way to get it.</p>
-  </div>
+<section class="nb-pagehead">
+  <h1>Papers and a thesis</h1>
+  ${hand("each one starts with a plain summary")}
 </section>
-<section class="section tinted" id="thesis">
-  <div class="wrap thesis reveal">
-    <div>
-      <p class="eyebrow">B.Sc. thesis · ${esc(thesis.date)}</p>
+<section class="nb-papers">
+  ${papers.map(paper).join("\n")}
+  <article class="nb-paper" id="thesis">
+    <div class="doodle">${drawing(thesis.doodle)}</div>
+    <div class="pp-body">
+      <p class="hand yr">${esc(thesis.date)}, B.Sc. thesis</p>
       <h2>${esc(thesis.title)}</h2>
+      <p class="plain">${esc(thesis.plain)}</p>
       <p class="authors">${authorList(thesis.authors)}</p>
-      <p class="venue">${esc(thesis.school)}<br><span>${esc(thesis.supervisors)}</span></p>
+      <p class="venue">${esc(thesis.school)}. ${esc(thesis.supervisors)}.</p>
+      <p class="pp-actions"><a class="nb-btn small" href="${L(thesis.caseStudy)}">Read the case study ${icon("arrow")}</a></p>
     </div>
-    <div class="thesis-side">
-      <p>${esc(thesis.plain)}</p>
-      <a class="btn" href="${L(thesis.caseStudy)}">Read the case study ${icon("arrow")}</a>
-    </div>
-  </div>
+  </article>
+  <p class="nb-fine">Want to read one in full? ${emailLink(L, { cls: "nb-textlink", html: "Email me" })} and I’ll point you to the best way to get it.</p>
 </section>
-<section class="section">
-  <div class="wrap">
-    <h2 class="sec-title">Where I want to take it</h2>
-    <p class="lead narrow">The questions I would like to work on next, in a PhD or a research-minded team.</p>
-    <ul class="interest-grid">
-      ${interests.map((i) => `<li class="card reveal"><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></li>`).join("")}
-    </ul>
-  </div>
+<section class="nb-sec" id="next">
+  <div class="nb-head"><h2>What I want to work on next</h2>${hand("still open")}</div>
+  <ul class="nb-open-list">
+    ${interests.map((i, n) => `<li>${mark("bx", n, "nb-box")}<span><strong>${esc(i.title)}.</strong> ${esc(i.text)}</span></li>`).join("")}
+  </ul>
 </section>`;
 
   return {

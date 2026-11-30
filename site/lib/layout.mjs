@@ -1,6 +1,8 @@
-// Page shell (head, header, menu, footer) and the small components every page shares.
-import { site, nav, signposts } from "../data/site.mjs";
-import { esc, icon, linker, img, ICONS, PREVIEW } from "./html.mjs";
+// Page shell: head, the name at the top, the index tabs on the right edge, the footer.
+// There is no logo. The name, set in type with a marker swipe behind it, is the mark.
+import { site, nav } from "../data/site.mjs";
+import { esc, icon, linker } from "./html.mjs";
+import { ICONS } from "./icons.mjs";
 
 export const BUILD_DATE = process.env.BUILD_DATE ? new Date(process.env.BUILD_DATE) : new Date();
 export const prettyDate = (d = BUILD_DATE) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -9,7 +11,8 @@ export const isoDate = (d = BUILD_DATE) => d.toISOString().slice(0, 10);
 // build.mjs fills these with a content hash so a new deploy is never served from a stale cache
 export const versions = { css: "", js: "" };
 
-const FONTS = ["inter-latin-wght-normal.woff2", "fraunces-latin-opsz-normal.woff2"];
+export const FONTS = ["bricolage-grotesque-latin-standard-normal.woff2", "dekko-latin-400-normal.woff2"];
+export const PAPER = { light: "#F6F7F3", dark: "#151A21" };
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
@@ -19,7 +22,7 @@ export const personLd = () => ({
   name: site.name,
   url: site.url + "/",
   image: `${site.url}/assets/img/portrait-960.webp`,
-  jobTitle: "M.Sc. student in autonomous systems and intelligent robotics",
+  jobTitle: "AI and robotics student",
   description: site.description,
   affiliation: { "@type": "CollegeOrUniversity", name: "KTH Royal Institute of Technology" },
   alumniOf: [
@@ -35,62 +38,47 @@ export const personLd = () => ({
 export const emailLink = (L, { cls = "", html, showAddress = false } = {}) =>
   `<a class="${cls}" href="${L("contact/")}" data-email data-user="${site.email.user}" data-host="${site.email.host}"${showAddress ? " data-show" : ""}>${html || "Email"}</a>`;
 
-function header(L, key) {
-  const items = nav
-    .map((n) => `<li><a href="${L(n.href)}"${n.key === key ? ' aria-current="page"' : ""}>${esc(n.label)}</a></li>`)
-    .join("");
-  const menu = signposts
-    .map(
-      (s) => `<li><a href="${L(s.href)}"${s.key === key ? ' aria-current="page"' : ""}>${icon(s.icon)}<span><strong>${esc(s.title)}</strong><small>${esc(s.text)}</small></span>${icon("arrow", "go")}</a></li>`
-    )
-    .join("");
+function header(L) {
   return `
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" data-header>
-  <div class="wrap bar">
-    <a class="brand" href="${L("")}" aria-label="${esc(site.name)}, home">${icon("mark", "brand-mark")}<span class="brand-name">${esc(site.name)}</span></a>
-    <nav class="nav" aria-label="Main"><ul>${items}</ul></nav>
-    <div class="tools">
-      <a class="btn btn-sm btn-ghost cv-link" href="${L(site.cv)}" download>${icon("download")}<span>CV</span></a>
-      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode">${icon("moon", "i-moon")}${icon("sun", "i-sun")}</button>
-      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon("menu", "i-open")}${icon("close", "i-shut")}</button>
-    </div>
-  </div>
-  <div class="menu" id="menu" data-menu hidden>
-    <div class="wrap">
-      <ul class="menu-list">${menu}</ul>
-      <p class="menu-foot"><a class="btn btn-primary" href="${L(site.cv)}" download>${icon("download")}Download my CV</a></p>
-    </div>
+<header class="nb-top">
+  <a class="nb-brand" href="${L("")}" aria-label="${esc(site.name)}, home"><span class="nb-name">Firoz Wadud</span></a>
+  <div class="nb-actions">
+    <a class="nb-btn cv" href="${L(site.cv)}" download>${icon("download")}<span>CV</span></a>
+    <button class="nb-btn nb-theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode">${icon("contrast")}</button>
   </div>
 </header>`;
 }
 
-function footer(L) {
-  const explore = nav.map((n) => `<li><a href="${L(n.href)}">${esc(n.label)}</a></li>`).join("");
-  return `
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="${L("")}">${icon("mark", "brand-mark")}<span class="brand-name">${esc(site.name)}</span></a>
-      <p>${esc(site.headline)}.<br>${esc(site.city)}.</p>
-      <p class="footer-avail"><span class="dot" aria-hidden="true"></span>${esc(site.availability.now)}. ${esc(site.availability.later)}.</p>
-    </div>
-    <nav aria-label="Footer"><h2 class="footer-h">Explore</h2><ul>${explore}</ul></nav>
-    <div><h2 class="footer-h">Elsewhere</h2><ul>
-      <li>${emailLink(L, { html: "Email" })}</li>
-      <li><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-      <li><a href="${site.github}" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-      <li><a href="${L(site.cv)}" download>CV (PDF)</a></li>
-    </ul></div>
-  </div>
-  <div class="wrap footer-base">
-    <p>© ${BUILD_DATE.getUTCFullYear()} ${esc(site.name)}. Last updated ${prettyDate()}. Plain HTML, CSS and a little JavaScript; no trackers, no cookies.</p>
-    <a class="to-top" href="#top">Back to top ${icon("arrow", "up")}</a>
-  </div>
+function tabs(L, key) {
+  return `<nav class="nb-tabs" aria-label="Main">${nav
+    .map((n) => `<a class="nb-tab${n.key === key ? " on" : ""}" href="${L(n.href)}"${n.key === key ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`)
+    .join("")}</nav>`;
+}
+
+// big: the "Say hello" block that closes the home page; otherwise a slim version
+function footer(L, big) {
+  const links = `
+    ${big ? emailLink(L, { cls: "nb-btn primary", showAddress: true, html: `${icon("mail")}<span data-addr>Email me</span>` }) : emailLink(L, { cls: "nb-textlink", html: "Email" })}
+    ${big ? `<a class="nb-btn" href="${L(site.cv)}" download>${icon("download")}Download CV</a>` : `<a class="nb-textlink" href="${L(site.cv)}" download>CV</a>`}
+    <a class="${big ? "nb-btn" : "nb-textlink"}" href="${site.github}" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="${big ? "nb-btn" : "nb-textlink"}" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>`;
+  return big
+    ? `
+<footer class="nb-foot big" id="hello">
+  <h2>Say hello</h2>
+  <p class="nb-lead">Email is the quickest way. My CV has the details a page can’t hold.</p>
+  <div class="row">${links}</div>
+  <small>Last updated ${prettyDate()}. Plain HTML, no trackers, no cookies.</small>
+</footer>`
+    : `
+<footer class="nb-foot">
+  <div class="links">${links}</div>
+  <small>Md Firoz Wadud, ${esc(site.city)}. Last updated ${prettyDate()}. Plain HTML, no trackers, no cookies.</small>
 </footer>`;
 }
 
-export function shell({ depth, key, title, description, path, image = "assets/img/og-home.jpg", ld = [], main, bodyClass = "", root = false }) {
+export function shell({ depth, key, title, description, path, image = "assets/img/og-home.jpg", ld = [], main, root = false, big = false, bodyClass = "" }) {
   const L = linker(depth);
   const canonical = `${site.url}/${path}`;
   const css = `${L("assets/css/site.css")}${versions.css ? "?v=" + versions.css : ""}`;
@@ -106,7 +94,7 @@ ${root ? '<base href="/">' : ""}
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="author" content="${esc(site.name)}">
-<meta name="theme-color" content="#F6F2E8">
+<meta name="theme-color" content="${PAPER.light}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
@@ -118,73 +106,23 @@ ${root ? '<base href="/">' : ""}
 <link rel="apple-touch-icon" href="${L("apple-touch-icon.png")}">
 ${fonts}
 <link rel="stylesheet" href="${css}">
-<script>try{document.documentElement.classList.add("js");if(localStorage.getItem("fw-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{document.documentElement.classList.add("js");if(localStorage.getItem("fw-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="${PAPER.dark}"}}catch(e){}</script>
 ${ld.map(jsonLd).join("\n")}
 </head>
-<body class="${bodyClass}" id="top">
+<body class="nb ${bodyClass}" id="top">
 ${ICONS}
-${header(L, key)}
-<main id="main" tabindex="-1">
+<div class="nb-page">
+${header(L)}
+<div class="nb-body">
+${tabs(L, key)}
+<main class="nb-main" id="main" tabindex="-1">
 ${main}
 </main>
-${footer(L)}
+</div>
+${footer(L, big)}
+</div>
 <script src="${js}" defer></script>
 </body>
 </html>
 `;
 }
-
-// ───────────── shared components ─────────────
-
-export const chips = (arr, cls = "") =>
-  arr && arr.length ? `<ul class="chips${cls ? " " + cls : ""}">${arr.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
-
-export const sectionHead = ({ eyebrow, title, lead, id, level = 2, link }) => `
-<header class="sec-head reveal">
-  ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
-  <h${level}${id ? ` id="${id}"` : ""}>${title}</h${level}>
-  ${lead ? `<p class="lead">${lead}</p>` : ""}
-  ${link ? `<a class="more-link" href="${link.href}">${esc(link.label)}${icon("arrow")}</a>` : ""}
-</header>`;
-
-export const pageHead = ({ eyebrow, title, lead, extra = "" }) => `
-<header class="page-head">
-  <div class="wrap">
-    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
-    <h1>${title}</h1>
-    ${lead ? `<p class="lead">${lead}</p>` : ""}
-    ${extra}
-  </div>
-</header>`;
-
-// Big case-study card. One real link (the title) stretched over the whole card.
-export function caseCard(L, p, { feature = false, eager = false } = {}) {
-  const sizes = feature ? "(min-width: 980px) 640px, 100vw" : "(min-width: 980px) 560px, 100vw";
-  return `<article class="card case-card${feature ? " is-feature" : ""} reveal" data-filter-item data-tags="${p.tags.join(" ")}">
-  <figure class="case-card-media" style="view-transition-name:img-${p.slug}">${img(L, p.card.img, { alt: p.card.alt, sizes, focus: p.card.focus, eager })}</figure>
-  <div class="case-card-body">
-    <p class="kicker">${esc(p.kicker)}</p>
-    <h3><a class="stretched" href="${L("projects/" + p.slug + "/")}">${esc(p.title)}</a></h3>
-    <p>${esc(p.summary)}</p>
-    ${chips(p.chips)}
-    <p class="card-cta">Read the case study ${icon("arrow")}</p>
-  </div>
-</article>`;
-}
-
-export function miniCard(L, p) {
-  const title = p.href ? `<a class="stretched" href="${L(p.href)}">${esc(p.title)}</a>` : esc(p.title);
-  return `<article class="card mini-card reveal${p.href ? " has-link" : ""}" data-filter-item data-tags="${p.tags.join(" ")}">
-  <p class="kicker">${esc(p.kicker)}</p>
-  <h3>${title}</h3>
-  <p>${esc(p.summary)}</p>
-  ${chips(p.chips)}
-  <p class="mini-role">${esc(p.role)}${p.href ? ` ${icon("arrow")}` : ""}</p>
-</article>`;
-}
-
-export const filterBar = ({ label, items, target, noun = "items" }) => `
-<div class="filterbar js-only" role="group" aria-label="${esc(label)}" data-filter-bar data-filter-target="${target}" data-noun="${esc(noun)}">
-  ${items.map((f, i) => `<button type="button" class="chip-btn" data-filter="${f.key}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(f.label)}</button>`).join("")}
-  <p class="filter-count" data-filter-count role="status" aria-live="polite"></p>
-</div>`;

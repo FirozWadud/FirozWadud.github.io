@@ -1,66 +1,89 @@
-// Turns the content blocks in projects.mjs into HTML.
-import { esc, inline, img, imgLarge, icon } from "./html.mjs";
+// Turns the content in projects.mjs into HTML: plates (drawings with a line each), the folded full story, photos, links.
+import { esc, inline, icon } from "./html.mjs";
+import { tick, arrow, mark, hand, print, printLink, drawing } from "./parts.mjs";
 
-const list = (items, cls = "ticks") => `<ul class="${cls}">${items.map((t) => `<li>${inline(t)}</li>`).join("")}</ul>`;
+const list = (items) => `<ul class="nb-list">${items.map((t) => `<li>${inline(t)}</li>`).join("")}</ul>`;
 
 export function renderBlock(L, b) {
   if (b.p) return `<p>${inline(b.p)}</p>`;
   if (b.ul) return list(b.ul);
-  if (b.note) return `<aside class="note">${icon("leaf")}<p>${inline(b.note)}</p></aside>`;
+  if (b.note) return `<aside class="nb-aside"><p class="hand">${inline(b.note)}</p></aside>`;
   if (b.cards)
-    return `<div class="mini-grid">${b.cards.map((c) => `<article class="tile"><h3>${esc(c.title)}</h3><p>${inline(c.text)}</p></article>`).join("")}</div>`;
+    return `<div class="nb-cards">${b.cards.map((c) => `<article class="nb-card"><h4>${esc(c.title)}</h4><p>${inline(c.text)}</p></article>`).join("")}</div>`;
   if (b.stats)
-    return `<ul class="stat-row">${b.stats.map((s) => `<li><strong>${esc(s.n)}</strong><span>${esc(s.label)}</span></li>`).join("")}</ul>`;
+    return `<ul class="nb-stats">${b.stats.map((s) => `<li><strong>${esc(s.n)}</strong><span>${esc(s.label)}</span></li>`).join("")}</ul>`;
   if (b.steps)
-    return `<ol class="steps">${b.steps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${inline(s.text)}</p></li>`).join("")}</ol>`;
+    return `<ol class="nb-steps">${b.steps.map((s) => `<li><h4>${esc(s.title)}</h4><p>${inline(s.text)}</p></li>`).join("")}</ol>`;
   if (b.cols)
-    return `<div class="cols">${b.cols.map((c) => `<div class="col"><h3>${esc(c.title)}</h3>${list(c.ul)}</div>`).join("")}</div>`;
+    return `<div class="nb-cols">${b.cols.map((c) => `<div><h4>${esc(c.title)}</h4>${list(c.ul)}</div>`).join("")}</div>`;
   if (b.table) {
     const t = b.table;
-    return `<figure class="table-fig"><div class="table-wrap" tabindex="0" role="region" aria-label="${esc(t.label || "Table")}"><table>
+    return `<figure class="nb-tablefig"><div class="nb-tablewrap" tabindex="0" role="region" aria-label="${esc(t.label || "Table")}"><table class="nb-table">
 <thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
 <tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`).join("")}</tbody>
 </table></div>${t.caption ? `<figcaption>${inline(t.caption)}</figcaption>` : ""}</figure>`;
   }
   if (b.figure) {
     const f = b.figure;
-    return `<figure class="inline-fig">${img(L, f.img, { alt: f.alt, sizes: "(min-width: 900px) 720px, 100vw" })}${f.caption ? `<figcaption>${inline(f.caption)}</figcaption>` : ""}</figure>`;
+    return print(L, f.img, { alt: f.alt, caption: f.caption, sizes: "(min-width: 900px) 640px, 100vw", cls: "inline" });
   }
   throw new Error("Unknown block: " + JSON.stringify(b).slice(0, 80));
 }
 
-export const renderSection = (L, s) => `
-<section class="case-sec reveal" id="${s.id}" data-section>
-  <h2>${esc(s.title)}</h2>
-  ${s.blocks.map((b) => renderBlock(L, b)).join("\n")}
+// ───────────── plates: a drawing (or a short log) with a heading and one sentence ─────────────
+const logMark = { cross: () => mark("xx", 0, "nb-tick cross"), arrow: () => arrow(0, "log-arrow"), tick: () => tick(1) };
+
+export function renderPlates(plates) {
+  return plates
+    .map(
+      (p) => `
+<section class="nb-plate" id="${p.id}">
+  <h2>${esc(p.title)}</h2>
+  ${p.art ? `<div class="nb-art">${drawing(p.art)}</div>` : ""}
+  ${
+    p.log
+      ? `<ol class="nb-log">${p.log
+          .map((r) => `<li><span class="lg-mark">${logMark[r.mark]()}</span><div><p class="hand">${esc(r.label)}</p><p>${inline(r.text)}</p></div></li>`)
+          .join("")}</ol>`
+      : ""
+  }
+  ${p.text ? `<p class="plate-text">${inline(p.text)}</p>` : ""}
+</section>`
+    )
+    .join("\n");
+}
+
+// ───────────── the long version, folded away ─────────────
+export const renderFold = (L, sections) => `
+<section class="nb-full" id="full-story">
+  <div class="nb-head"><h2>The full story</h2>${hand("open what you want to read")}</div>
+  <div class="folds">
+  ${sections
+    .map(
+      (s) => `<details class="nb-fold" id="${s.id}">
+    <summary><span class="fold-title">${esc(s.title)}</span><span class="fold-plus" aria-hidden="true"></span></summary>
+    <div class="nb-prose">${s.blocks.map((b) => renderBlock(L, b)).join("\n")}</div>
+  </details>`
+    )
+    .join("\n")}
+  </div>
 </section>`;
 
 export function renderGallery(L, items, { title = "Photos" } = {}) {
   if (!items?.length) return "";
-  // The grid has two columns. Work out which pictures would sit alone on a row
-  // and let them span both columns, so there are never gaps.
-  const span = [];
-  let col = 0;
-  items.forEach((g, i) => {
-    const next = items[i + 1];
-    if (g.wide || (col === 0 && (!next || next.wide))) {
-      span[i] = true;
-      col = 0;
-    } else {
-      span[i] = false;
-      col = (col + 1) % 2;
-    }
-  });
   return `
-<section class="case-sec gallery-sec reveal" id="photos" data-section>
-  <h2>${esc(title)}</h2>
-  <ul class="gallery" data-gallery>
+<section class="nb-sec nb-gallery-sec" id="photos">
+  <div class="nb-head"><h2>${esc(title)}</h2>${hand("tap one to see it bigger")}</div>
+  <ul class="nb-gallery" data-gallery>
     ${items
       .map(
-        (g, i) => `<li class="${span[i] ? "wide" : ""}"><figure>
-      <a class="lb" href="${imgLarge(L, g.img)}" data-caption="${esc(g.caption || "")}" data-alt="${esc(g.alt)}">${img(L, g.img, { alt: g.alt, sizes: span[i] ? "(min-width: 900px) 740px, 100vw" : "(min-width: 900px) 360px, (min-width: 701px) 50vw, 100vw", focus: g.focus })}<span class="lb-zoom" aria-hidden="true">${icon("up-right")}</span></a>
-      ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
-    </figure></li>`
+        (g, i) => `<li class="${g.wide ? "wide" : ""}${i % 3 === 1 ? " drop" : ""}">${printLink(L, g.img, {
+          alt: g.alt,
+          caption: g.caption,
+          handCaption: true,
+          focus: g.focus,
+          sizes: g.wide ? "(min-width: 900px) 700px, 100vw" : "(min-width: 900px) 340px, (min-width: 701px) 50vw, 100vw",
+        })}</li>`
       )
       .join("\n")}
   </ul>
@@ -70,9 +93,9 @@ export function renderGallery(L, items, { title = "Photos" } = {}) {
 export function renderLinks(links) {
   if (!links?.length) return "";
   return `
-<section class="case-sec reveal" id="links" data-section>
-  <h2>Read and see more</h2>
-  <ul class="link-list">
+<section class="nb-sec" id="links">
+  <div class="nb-head"><h2>Read more</h2></div>
+  <ul class="nb-linklist">
     ${links
       .map(
         (l) => `<li><a href="${l.href}" target="_blank" rel="noopener"><span class="ll-title">${esc(l.label)}</span><span class="ll-note">${esc(l.note || "")}</span>${icon("up-right")}<span class="sr-only"> (opens in a new tab)</span></a></li>`
