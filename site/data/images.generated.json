@@ -166,6 +166,52 @@
    960
   ]
  },
+ "render-donut-chocolate": {
+  "avg": "#ad3f4f",
+  "h": 1080,
+  "w": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "render-donut-pink": {
+  "avg": "#806a9b",
+  "h": 1080,
+  "w": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "render-glass-cup": {
+  "avg": "#36323c",
+  "h": 1080,
+  "w": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "render-robot-dog": {
+  "avg": "#927e6f",
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "render-rover": {
+  "avg": "#434343",
+  "h": 600,
+  "w": 808,
+  "widths": [
+   480,
+   808
+  ]
+ },
  "sketch-colour-figure": {
   "avg": "#aba79a",
   "h": 1800,
@@ -216,6 +262,24 @@
    960,
    1600,
    2000
+  ]
+ },
+ "sketch-portrait": {
+  "avg": "#bbb9b2",
+  "h": 1052,
+  "w": 684,
+  "widths": [
+   480,
+   684
+  ]
+ },
+ "sketch-rooftop": {
+  "avg": "#acaaa5",
+  "h": 548,
+  "w": 870,
+  "widths": [
+   480,
+   870
   ]
  }
 }

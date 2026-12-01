@@ -232,13 +232,24 @@ export const places = [
 // Country names exactly as in the world-atlas data set (used to tint the map)
 export const visitedCountries = ["Bangladesh", "Turkey", "Hungary", "Sweden", "Japan", "United States of America", "Poland", "India"];
 
-// Sketches (About page and Home teaser)
+// Sketches (About page; the first three also appear on the Home page). wide: true gives a picture two columns on the About page.
 export const sketches = [
   { img: "sketch-guitarist", alt: "Pencil drawing of a long-haired man sitting on wide steps playing an acoustic guitar, with trees and buildings fading into the distance", caption: "A guitarist on the steps. Pencil, one-point perspective." },
   { img: "sketch-desk", alt: "Pencil drawing of a person working at a laptop on a folding desk in a bright room, with a stack of books on the floor", caption: "A desk by the window. Pencil." },
   { img: "sketch-colour-figure", alt: "A standing human figure filled with a pattern of colourful leaves, flowers and hearts", caption: "Leaves and flowers. Colour pens on paper." },
   { img: "sketch-corridor", alt: "Pencil drawing of a long corridor in strong one-point perspective with arched openings along its side", caption: "A corridor in one-point perspective." },
   { img: "sketch-pavilion", alt: "Pencil drawing of a two-storey modern house with a flat roof in two-point perspective", caption: "A house in two-point perspective." },
+  { img: "sketch-rooftop", alt: "Pencil drawing of a flat rooftop with a small house, a water tank and tall palm trees behind a low brick wall", caption: "A rooftop with palms and a water tank. Pencil.", wide: true },
+  { img: "sketch-portrait", alt: "Pencil portrait of a young woman with long hair, looking at the viewer", caption: "A portrait of my wife. Pencil." },
+];
+
+// 3D work made for fun (About page, "Back on the screen"). wide: true gives a picture two columns.
+export const renders = [
+  { img: "render-robot-dog", alt: "A red four-legged robot dog standing on a brick-paved street among fallen autumn leaves", caption: "A robot dog on the street.", wide: true },
+  { img: "render-rover", alt: "The Blender viewport showing a four-wheeled rover chassis with spoked wheels and a black frame on a grid floor", caption: "A rover chassis." },
+  { img: "render-donut-chocolate", alt: "A rendered donut with chocolate glaze and colourful sprinkles on a red background", caption: "Chocolate donut." },
+  { img: "render-donut-pink", alt: "A rendered donut with pink glaze and colourful sprinkles on a purple background", caption: "Pink donut." },
+  { img: "render-glass-cup", alt: "A rendered purple-tinted glass cup with a handle, standing on a dark blue square", caption: "A glass cup." },
 ];
 
 // Hand-placed pin labels on the maps: [dx, dy, side]. side "l" puts the text to the right of the pin, "r" to its left.

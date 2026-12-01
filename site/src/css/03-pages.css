@@ -162,12 +162,15 @@
 .nb-awards{display:grid;gap:2px;margin-top:24px;max-width:760px}
 .nb-awards li{display:flex;align-items:flex-start;gap:14px;padding:7px 0;font-size:18px;line-height:28px}
 .nb-awards strong{font-weight:800;margin-right:6px}
-.nb-sketches.five{grid-template-columns:repeat(6,minmax(0,1fr))}
-.nb-sketches.five li{grid-column:span 2}
-.nb-sketches.five li:nth-child(4){grid-column:2 / span 2;margin-top:0}
-.nb-sketches.five li:nth-child(5){grid-column:4 / span 2;margin-top:28px}
-.nb-sketches.five li:nth-child(3n+2){margin-top:0}
-.nb-sketches.five li:nth-child(2){margin-top:28px}
+/* a wall of prints on the About page: three across, a short last row sits in the middle, so adding a picture needs no new CSS */
+.nb-wall{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px 40px;max-width:1100px}
+.nb-wall>li{flex:0 0 calc((100% - 80px) / 3);min-width:0}
+.nb-wall>li.wide{flex-basis:calc((100% - 80px) / 3 * 2 + 40px)}
+.nb-wall>li:nth-child(3n+2){margin-top:28px}
+/* the 3D wall: the rover stands on the dog's baseline, the second donut sits a little lower */
+.nb-wall.renders>li:nth-child(n){margin-top:0}
+.nb-wall.renders>li:nth-child(2){align-self:flex-end}
+.nb-wall.renders>li:nth-child(4){margin-top:28px}
 
 /* ───────── contact: tick what fits, write a few lines ───────── */
 .nb-contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px 64px;margin-top:36px;align-items:start}
@@ -238,9 +241,12 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-ledger li a{grid-template-columns:96px 52px minmax(0,1fr);gap:14px}
   .nb-ledger .sketch{width:96px}
   .nb-sketches,.nb-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
-  .nb-sketches.five{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nb-sketches.five li,.nb-sketches.five li:nth-child(n){grid-column:auto;margin-top:0}
-  .nb-sketches.five li:nth-child(even){margin-top:24px}
+  .nb-wall{gap:36px 24px}
+  .nb-wall>li,.nb-wall>li:nth-child(n){flex-basis:calc((100% - 24px) / 2);margin-top:0;align-self:flex-start}
+  .nb-wall>li:nth-child(even){margin-top:24px}
+  .nb-wall.renders>li:nth-child(n){margin-top:0;align-self:flex-start}
+  .nb-wall.renders>li:nth-child(even):not(.wide){margin-top:24px}
+  .nb-wall.renders>li.wide{flex-basis:100%}
   .nb-gallery li.wide{grid-column:1/-1}
   .nb-case-head{grid-template-columns:minmax(0,1fr)}
   .hero-print{max-width:460px}
@@ -287,8 +293,10 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-next a.next{text-align:left}
   .nb-next a.next strong{justify-content:flex-start}
   .nb-ruled li{grid-template-columns:minmax(0,1fr);gap:0}
-  .nb-sketches,.nb-gallery,.nb-sketches.five{grid-template-columns:minmax(0,1fr);gap:36px}
-  .nb-sketches.five li:nth-child(even),.nb-sketches li:nth-child(3n+2),.nb-gallery li.drop{margin-top:0}
+  .nb-sketches,.nb-gallery{grid-template-columns:minmax(0,1fr);gap:36px}
+  .nb-sketches li:nth-child(3n+2),.nb-gallery li.drop{margin-top:0}
+  .nb-wall{gap:36px}
+  .nb-wall>li,.nb-wall>li.wide,.nb-wall>li:nth-child(n),.nb-wall.renders>li:nth-child(n){flex-basis:100%;margin-top:0}
   .nb-gallery li.wide{grid-column:auto}
   .nb-plabel{font-size:17px;line-height:16px}
   .nb-pin{width:14px;height:14px;margin:-7px 0 0 -7px}

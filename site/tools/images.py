@@ -23,6 +23,7 @@ MANIFEST = HERE / "data" / "images.generated.json"
 WIDTHS = [480, 960, 1600]
 QUALITY = {"portrait": 84}
 DEFAULT_QUALITY = 78
+RENDER_QUALITY = 84      # 3D renders have smooth gradients that band at lower quality (names starting "render-")
 
 
 def average_colour(im: Image.Image) -> str:
@@ -55,7 +56,8 @@ def main() -> int:
             if target.exists() and target.stat().st_mtime >= path.stat().st_mtime:
                 continue
             copy = im if width == w else im.resize((width, round(h * width / w)), Image.LANCZOS)
-            copy.save(target, "WEBP", quality=QUALITY.get(name, DEFAULT_QUALITY), method=6)
+            quality = QUALITY.get(name, RENDER_QUALITY if name.startswith("render-") else DEFAULT_QUALITY)
+            copy.save(target, "WEBP", quality=quality, method=6)
         manifest[name] = {"w": w, "h": h, "widths": sizes, "avg": average_colour(im)}
         print(f"{name:26s} {w}x{h}  ->  {', '.join(str(s) for s in sizes)}")
     # remove files that no longer belong to any picture

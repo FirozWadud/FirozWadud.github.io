@@ -1,4 +1,4 @@
-import { site, mentoring, workshops, awards, languages, sketches } from "../data/site.mjs";
+import { site, mentoring, workshops, awards, languages, sketches, renders } from "../data/site.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
 import { personLd } from "../lib/layout.mjs";
 import { hand, tick, arrow, print, printLink } from "../lib/parts.mjs";
@@ -10,7 +10,7 @@ export default function about() {
   const main = `
 <section class="nb-pagehead">
   <h1>Hello, I’m Firoz</h1>
-  ${hand("robots, pencils and a guitar")}
+  ${hand("robots, pencils, Blender and a guitar")}
 </section>
 <section class="nb-about">
   <div class="story">
@@ -50,8 +50,24 @@ export default function about() {
 </section>
 <section class="nb-sec" id="away">
   <div class="nb-head"><h2>Away from the screen</h2>${hand("I draw in pencil, play guitar and garden")}</div>
-  <ul class="nb-sketches five" data-gallery>
-    ${sketches.map((s) => `<li>${printLink(L, s.img, { alt: s.alt, caption: s.caption, shape: "nat", handCaption: true, sizes: "(min-width: 900px) 340px, 80vw" })}</li>`).join("")}
+  <ul class="nb-wall" data-gallery>
+    ${sketches
+      .map(
+        (s) =>
+          `<li${s.wide ? ' class="wide"' : ""}>${printLink(L, s.img, { alt: s.alt, caption: s.caption, shape: "nat", handCaption: true, sizes: s.wide ? "(min-width: 900px) 720px, 90vw" : "(min-width: 900px) 340px, 80vw" })}</li>`
+      )
+      .join("")}
+  </ul>
+</section>
+<section class="nb-sec" id="blender">
+  <div class="nb-head"><h2>Back on the screen</h2>${hand("3D for fun, in Blender")}</div>
+  <ul class="nb-wall renders" data-gallery>
+    ${renders
+      .map(
+        (r) =>
+          `<li${r.wide ? ' class="wide"' : ""}>${printLink(L, r.img, { alt: r.alt, caption: r.caption, shape: "nat", handCaption: true, sizes: r.wide ? "(min-width: 900px) 720px, 90vw" : "(min-width: 900px) 340px, 80vw" })}</li>`
+      )
+      .join("")}
   </ul>
 </section>`;
 
@@ -61,7 +77,7 @@ export default function about() {
     key: "about",
     title: `About · ${site.name}`,
     description:
-      "About Md Firoz Wadud: from robotics teams in Dhaka to an EIT Digital M.Sc. in Budapest and Stockholm. Teaching, mentoring, awards, and the sketches, guitar and garden away from the screen.",
+      "About Md Firoz Wadud: from robotics teams in Dhaka to an EIT Digital M.Sc. in Budapest and Stockholm. Teaching, mentoring, awards, and the pencil drawings, Blender renders, guitar and garden outside work.",
     ld: [personLd()],
     main,
   };

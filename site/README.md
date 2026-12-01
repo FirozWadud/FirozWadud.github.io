@@ -7,7 +7,7 @@ run one command, and commit.
 ```
 site/
   data/        ← the words and facts. This is where almost every update happens.
-    site.mjs       name, headline, availability, skills, courses, places on the map, mentoring, awards, sketches
+    site.mjs       name, headline, availability, skills, courses, places on the map, mentoring, awards, sketches, renders
     projects.mjs   every project (three have full case-study pages)
     research.mjs   papers, thesis, research interests
     journey.mjs    the year-by-year timeline
@@ -63,7 +63,14 @@ Photos are shown as taped prints, with a short handwritten caption.
 
 **Add your own sketch or diagram.** Draw it on paper, photograph or scan it straight on in good light, and add it
 like any other photo (steps above). It will sit on the page as a taped print. For `sketches` in `data/site.mjs`
-that is all it takes.
+that is all it takes: the About page shows three across and centres a short last row, so no layout change is needed.
+Add `wide: true` to give one picture two columns (good for a landscape drawing). The first three sketches are the
+ones the home page shows.
+
+**Add a 3D render.** Same steps, but name the file `render-something.jpg` (the `render-` prefix makes the image
+script keep a little more quality, because smooth backgrounds band otherwise) and add it to `renders` in
+`data/site.mjs`. They appear under "Back on the screen" on the About page. `wide: true` works here too. Crop a
+screenshot to the subject first (for example the Blender viewport without its side panels).
 
 **Add a photo gallery to a project.** In `data/projects.mjs`, give the project a `gallery: [{ img, alt, caption }]`
 list. Pictures that would sit alone on a row stretch across it automatically.
