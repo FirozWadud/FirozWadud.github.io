@@ -1,5 +1,5 @@
 /* Progressive enhancement only: every page works without this file.
-   Theme, email, copy buttons, the rover's notes, the photo viewer, the journey map, folds that open from a link, the message composer. */
+   Theme, email, copy buttons, holding the little animations until they are in view, the photo viewer, the journey map, folds that open from a link, the message composer. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -88,20 +88,35 @@
     })
   );
 
-  /* ───── the rover's notes are written in once, when it comes into view ───── */
-  const rover = $(".nb-rover");
-  if (rover && "IntersectionObserver" in window && !reduce) {
-    rover.classList.add("motion");
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          rover.classList.add("is-in");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.45 }
-    );
-    io.observe(rover);
+  /* ───── things that are taped down, drawn or written when they come into view ─────
+     The moves are plain CSS (04-motion.css) and start when the page paints, so what is above the fold needs no script.
+     Here we only hold back what is below the fold, and let it go once it scrolls into view. */
+  if ("IntersectionObserver" in window && !reduce) {
+    const hold = (selector, threshold) => {
+      // held: less than `threshold` of it is on screen right now
+      const below = $$(selector).filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top + r.height * threshold > innerHeight;
+      });
+      if (!below.length) return;
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.removeAttribute("data-wait");
+            io.unobserve(e.target);
+          }
+        },
+        { threshold, rootMargin: "0px 0px -6% 0px" }
+      );
+      below.forEach((el) => {
+        el.setAttribute("data-wait", "");
+        io.observe(el);
+      });
+    };
+    hold(".nb-rover", 0.45);
+    hold(".nb-art, .on-photo, .nb-map", 0.3);
+    hold(".print, .nb-outcomes li, .nb-result, .nb-log li, .nb-note", 0.15);
   }
 
   /* ───── a link that points into a closed fold opens it ───── */

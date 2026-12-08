@@ -78,7 +78,7 @@ function buildWorld() {
     topo: topo110,
     projection,
     box: [[0, top], [1000, bottom]],
-    pins: places,
+    pins: places.filter((p) => !p.europeOnly), // places in the crowded Europe cluster that only the Europe map pins
     arcs: true,
     label: "World map with the places I have studied, built and competed in marked by pins",
   });
@@ -97,7 +97,7 @@ function buildEurope() {
     box: [[bx0, by0], [bx1, by1]],
     borderLines: true,
     pins: places.filter(inside),
-    label: "Map of Europe with Budapest, Poznań, Ankara and Stockholm marked by pins",
+    label: "Map of Europe with Poznań, Budapest, Bari, Ankara and Stockholm marked by pins",
   });
 }
 
@@ -106,18 +106,18 @@ function buildEurope() {
 export function mapBlock(m, view, { buttons = false } = {}) {
   const labels = mapLabels[view] || {};
   const pins = m.pins
-    .map((p) => {
-      const at = `left:${p.left}%;top:${p.top}%`;
+    .map((p, i) => {
+      const at = `left:${p.left}%;top:${p.top}%;--i:${i}`;
       return buttons
         ? `<button type="button" class="nb-pin" data-place="${p.key}" style="${at}" aria-label="${esc(p.name)}, ${esc(p.country)}"></button>`
         : `<span class="nb-pin" style="${at}" aria-hidden="true"></span>`;
     })
     .join("");
   const names = m.pins
-    .map((p) => {
+    .map((p, i) => {
       const [dx, dy, side] = labels[p.key] || [12, -6, "l"];
       const tx = side === "r" ? `calc(${dx}px - 100%)` : `${dx}px`;
-      return `<span class="nb-plabel" data-for="${p.key}" aria-hidden="true" style="left:${p.left}%;top:${p.top}%;transform:translate(${tx},${dy}px)">${esc(shortName(p))}</span>`;
+      return `<span class="nb-plabel" data-for="${p.key}" aria-hidden="true" style="left:${p.left}%;top:${p.top}%;--i:${i};transform:translate(${tx},${dy}px)">${esc(shortName(p))}</span>`;
     })
     .join("");
   return `<div class="nb-map" style="aspect-ratio:${m.ratio}">${m.svg}${pins}${names}</div>`;

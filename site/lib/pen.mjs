@@ -338,11 +338,24 @@ export class Sheet {
     fn();
     const mine = this.layers;
     this.layers = saved;
-    const wrap = (arr) => (arr.length ? `<g class="note" data-n="${i}">${arr.join("")}</g>` : "");
+    const wrap = (arr) => (arr.length ? `<g class="note" data-n="${i}" style="--n:${i}">${arr.join("")}</g>` : "");
     this.layers.bl.push(wrap(mine.bl));
     if (mine.rd.length) this.layers.rd.push(wrap(mine.rd));
     if (mine.dash.length) this.layers.dash.push(wrap(mine.dash));
     if (mine.ink.length) this.layers.ink.push(wrap(mine.ink));
+    return this;
+  }
+
+  // a part: everything drawn inside fn is wrapped, in every layer it touches, in <g class="part part-NAME"> so the page can move it.
+  // cx, cy: the point the part turns around (a wheel's hub). Parts can nest.
+  part(name, fn, { cx, cy } = {}) {
+    const saved = this.layers;
+    this.layers = { mk: [], ink: [], dash: [], bl: [], rd: [] };
+    fn();
+    const mine = this.layers;
+    this.layers = saved;
+    const style = cx != null ? ` style="--cx:${r1(cx)}px;--cy:${r1(cy)}px"` : "";
+    for (const k of Object.keys(mine)) if (mine[k].length) this.layers[k].push(`<g class="part part-${name}"${style}>${mine[k].join("")}</g>`);
     return this;
   }
 

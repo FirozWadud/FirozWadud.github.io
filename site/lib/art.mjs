@@ -59,49 +59,50 @@ export function rover({ notes = true } = {}) {
       : "Pen sketch of a six-wheeled rover with a robotic arm and a camera on a mast.",
   });
   const G = 336;
-  // marker colour first (it sits under the ink)
-  s.fillRect(449, 36, 52, 28);
-  s.fillRect(326, 164, 96, 58, { dx: 5, dy: 4 });
-  s.fillCircle(505, 296, 29, { dx: 4, dy: 3 });
-  // body
-  s.rrect(215, 140, 300, 88, 11, { sw: 3.2 });
-  s.line(228, 160, 500, 160, { w: 1.7 });
-  for (const [x, y] of [[232, 150], [494, 150], [232, 216], [494, 216]]) s.circle(x, y, 2.6, { w: 1.5, turns: 1.1 });
-  // a small neural net inside the box
-  const cols = [[[340, 178], [340, 208]], [[372, 172], [372, 192], [372, 212]], [[404, 183], [404, 203]]];
-  cols.forEach((c, i) => {
-    if (cols[i + 1]) c.forEach((a) => cols[i + 1].forEach((b) => s.line(a[0], a[1], b[0], b[1], { w: 1.1, over: 0 })));
+  // the rover is one part (the page rolls it in) and each wheel is a part of its own (the page turns it); the ground stays put
+  s.part("rover", () => {
+    // marker colour first (it sits under the ink)
+    s.fillRect(449, 36, 52, 28);
+    s.fillRect(326, 164, 96, 58, { dx: 5, dy: 4 });
+    s.fillCircle(505, 296, 29, { dx: 4, dy: 3 });
+    // body
+    s.rrect(215, 140, 300, 88, 11, { sw: 3.2 });
+    s.line(228, 160, 500, 160, { w: 1.7 });
+    for (const [x, y] of [[232, 150], [494, 150], [232, 216], [494, 216]]) s.circle(x, y, 2.6, { w: 1.5, turns: 1.1 });
+    // a small neural net inside the box
+    const cols = [[[340, 178], [340, 208]], [[372, 172], [372, 192], [372, 212]], [[404, 183], [404, 203]]];
+    cols.forEach((c, i) => {
+      if (cols[i + 1]) c.forEach((a) => cols[i + 1].forEach((b) => s.line(a[0], a[1], b[0], b[1], { w: 1.1, over: 0 })));
+    });
+    cols.flat().forEach(([x, y]) => s.circle(x, y, 5, { w: 2, turns: 1.12 }));
+    // vent slots
+    for (let i = 0; i < 4; i++) s.line(440, 176 + i * 11, 484, 176 + i * 11, { w: 1.7, over: 0 });
+    // suspension
+    s.line(165, 296, 285, 238, { w: 3 });
+    s.line(285, 238, 285, 228, { w: 2.8 });
+    s.line(335, 296, 425, 240, { w: 3 });
+    s.line(505, 296, 425, 240, { w: 3 });
+    s.line(425, 240, 425, 228, { w: 2.8 });
+    pivot(s, 285, 238, 6);
+    pivot(s, 425, 240, 6);
+    // wheels
+    for (const x of [165, 335, 505]) s.part("wheel", () => wheel(s, x, 296, 40, { mark: false }), { cx: x, cy: 296 });
+    // mast and camera
+    s.line(470, 140, 470, 66, { w: 3 });
+    s.line(458, 140, 482, 140, { w: 2.2, over: 0 });
+    s.rect(449, 36, 52, 28, { sw: 3 });
+    s.circle(449, 50, 9, { w: 2.6 });
+    s.circle(449, 50, 3, { w: 1.8, turns: 1.1 });
+    // arm
+    s.line(246, 142, 160, 84, { w: 3.2 });
+    s.line(160, 84, 88, 120, { w: 3.2 });
+    pivot(s, 246, 142, 8);
+    pivot(s, 160, 84, 7);
+    pivot(s, 88, 120, 6);
+    s.bez([88, 126], [62, 138], null, [66, 158], { w: 2.8 });
+    s.bez([88, 126], [112, 138], null, [104, 160], { w: 2.8 });
+    s.circle(85, 154, 9, { w: 2.2, turns: 1.1 });
   });
-  cols.flat().forEach(([x, y]) => s.circle(x, y, 5, { w: 2, turns: 1.12 }));
-  // vent slots
-  for (let i = 0; i < 4; i++) s.line(440, 176 + i * 11, 484, 176 + i * 11, { w: 1.7, over: 0 });
-  // suspension
-  s.line(165, 296, 285, 238, { w: 3 });
-  s.line(285, 238, 285, 228, { w: 2.8 });
-  s.line(335, 296, 425, 240, { w: 3 });
-  s.line(505, 296, 425, 240, { w: 3 });
-  s.line(425, 240, 425, 228, { w: 2.8 });
-  pivot(s, 285, 238, 6);
-  pivot(s, 425, 240, 6);
-  // wheels
-  wheel(s, 165, 296, 40, { mark: false });
-  wheel(s, 335, 296, 40);
-  wheel(s, 505, 296, 40);
-  // mast and camera
-  s.line(470, 140, 470, 66, { w: 3 });
-  s.line(458, 140, 482, 140, { w: 2.2, over: 0 });
-  s.rect(449, 36, 52, 28, { sw: 3 });
-  s.circle(449, 50, 9, { w: 2.6 });
-  s.circle(449, 50, 3, { w: 1.8, turns: 1.1 });
-  // arm
-  s.line(246, 142, 160, 84, { w: 3.2 });
-  s.line(160, 84, 88, 120, { w: 3.2 });
-  pivot(s, 246, 142, 8);
-  pivot(s, 160, 84, 7);
-  pivot(s, 88, 120, 6);
-  s.bez([88, 126], [62, 138], null, [66, 158], { w: 2.8 });
-  s.bez([88, 126], [112, 138], null, [104, 160], { w: 2.8 });
-  s.circle(85, 154, 9, { w: 2.2, turns: 1.1 });
   // ground
   ground(s, G, 24, 700, { gaps: [262, 560], stones: [[110, 6], [612, 8], [658, 5]] });
   if (notes) {
@@ -309,6 +310,66 @@ export function pipeline() {
   return s.svg();
 }
 
+/* ─────────────────────────────  Fire alerts: press, text, sound  ───────────────────────────── */
+export function alerts() {
+  const s = new Sheet("alerts", 760, 320, {
+    title: "Three pen sketches in a row. Press: a box with a red push button on top, and a note saying up to five buttons. Text: a mobile mast sending a speech bubble with an alert mark to up to five phones. Sound: a siren horn with a warning lamp and sound waves.",
+  });
+  const oval = (cx, cy, rx, ry, n = 14) => Array.from({ length: n }, (_, i) => [cx + Math.cos((TAU * i) / n) * rx, cy + Math.sin((TAU * i) / n) * ry]);
+  // 1. press: a slab-shaped box, a red button on its lid, two screw holes
+  s.fillCircle(134, 190, 30, { dx: 3, dy: 3 });
+  s.poly([[52, 216], [84, 192], [218, 192], [186, 216]], { w: 2.8, closed: true });
+  s.poly([[52, 216], [186, 216], [186, 264], [52, 264]], { w: 3, closed: true });
+  s.poly([[186, 216], [218, 192], [218, 240], [186, 264]], { w: 2.8, closed: true });
+  s.circle(94, 205, 3, { w: 1.6, turns: 1.1 });
+  s.circle(172, 205, 3, { w: 1.6, turns: 1.1 });
+  s.ellipse(134, 200, 21, 8, { w: 2.6 });
+  s.line(113, 200, 113, 191, { w: 2.4, over: 0 });
+  s.line(155, 200, 155, 191, { w: 2.4, over: 0 });
+  s.ellipse(134, 191, 21, 8, { w: 2.6 });
+  s.hatch(oval(134, 191, 17, 5.5, 12), { gap: 4.2, angle: -40, w: 1.5, layer: "rd", inset: 1.2 });
+  s.arrow(134, 112, 134, 164, { bend: 0.14, head: 11 });
+  s.line(100, 178, 88, 170, { w: 1.9, over: 0 });
+  s.line(168, 178, 180, 170, { w: 1.9, over: 0 });
+  s.note(0, () => s.text(134, 96, "up to 5 buttons", { size: 24, anchor: "middle", rot: -2 }));
+  s.text(134, 298, "press", { size: 38, anchor: "middle", rot: -2 });
+  s.arrow(236, 200, 286, 200, { bend: -0.2, head: 11 });
+  // 2. text: a mast, signal, a speech bubble with an alert mark
+  s.line(310, 262, 322, 168, { w: 2.8 });
+  s.line(348, 262, 326, 168, { w: 2.8 });
+  for (const [y, a, b] of [[246, 313, 345], [222, 316, 340], [198, 319, 335]]) s.line(a, y, b, y - 16, { w: 1.8, over: 0 });
+  for (const [y, a, b] of [[246, 345, 313], [222, 340, 316]]) s.line(a, y - 24, b, y, { w: 1.8, over: 0 });
+  s.circle(324, 162, 5, { w: 2.2, turns: 1.1 });
+  s.arc(324, 162, 22, -1, 1, { layer: "bl", w: 2.1 });
+  s.arc(324, 162, 40, -0.95, 0.95, { layer: "bl", w: 2.1 });
+  s.arc(324, 162, 22, Math.PI - 1, Math.PI + 1, { layer: "bl", w: 2.1 });
+  s.fillRect(384, 126, 112, 78, { dx: 4, dy: 3 });
+  s.rrect(380, 122, 116, 80, 14, { sw: 3 });
+  s.poly([[398, 202], [388, 230], [424, 202]], { w: 2.6 });
+  s.line(404, 142, 404, 170, { layer: "rd", w: 4.4, over: 0 });
+  s.circle(404, 183, 3.4, { layer: "rd", w: 3.4, turns: 1.2 });
+  s.line(424, 148, 480, 148, { w: 2.2, over: 0 });
+  s.line(424, 164, 468, 164, { w: 2.2, over: 0 });
+  s.line(424, 180, 476, 180, { w: 2.2, over: 0 });
+  s.note(1, () => s.text(438, 100, "up to 5 phones", { size: 24, anchor: "middle", rot: -2 }));
+  s.text(405, 298, "text", { size: 38, anchor: "middle", rot: -2 });
+  s.arrow(514, 200, 562, 200, { bend: -0.2, head: 11 });
+  // 3. sound: a siren with a lamp on top, and sound waves
+  s.fillCircle(606, 160, 18, { dx: 3, dy: 3 });
+  s.rect(584, 184, 36, 58, { sw: 2.8 });
+  s.poly([[620, 192], [668, 160], [668, 266], [620, 234]], { w: 2.8, closed: true });
+  s.poly([[592, 184], [592, 168], [606, 156], [620, 168], [620, 184]], { w: 2.4 });
+  for (const [x1, y1, x2, y2] of [[606, 148, 606, 134], [590, 154, 580, 144], [622, 154, 632, 144]]) s.line(x1, y1, x2, y2, { w: 2, over: 0 });
+  s.arc(676, 213, 22, -0.75, 0.75, { layer: "bl", w: 2.2 });
+  s.arc(676, 213, 42, -0.75, 0.75, { layer: "bl", w: 2.2 });
+  s.arc(676, 213, 62, -0.72, 0.72, { layer: "bl", w: 2.2 });
+  s.line(580, 242, 580, 262, { w: 2.4, over: 0 });
+  s.line(624, 242, 624, 262, { w: 2.4, over: 0 });
+  s.note(2, () => s.text(640, 112, "a relay switches it", { size: 24, anchor: "middle", rot: -2 }));
+  s.text(640, 298, "sound", { size: 38, anchor: "middle", rot: -2 });
+  return s.svg();
+}
+
 /* ─────────────────────────────  Greenhouse robot: speed against accuracy  ───────────────────────────── */
 export const detectors = [
   { name: "YOLOv5n", map: 0.65, fps: 4 },
@@ -436,12 +497,12 @@ export function thesisDoodle() {
 // items: { ring:[cx,cy,rx,ry] } | { label:[x,y,text], arrow:[x1,y1,x2,y2,bend] }  in photo pixels
 export function marked(id, w, h, items) {
   const s = new Sheet(id, w, h, { cls: "on-photo", k: w / 720 });
-  const k = w / 720;
-  items.forEach((it, i) => {
+  let n = 0;
+  items.forEach((it) => {
     if (it.ring) s.ellipse(it.ring[0], it.ring[1], it.ring[2], it.ring[3], { layer: "rd", w: 3.4, turns: 1.1 });
     if (it.label) {
       const [x, y, t] = it.label;
-      s.note(i, () => {
+      s.note(n++, () => {
         s.text(x, y, t, { size: 32, rot: it.rot ?? -3 });
         if (it.arrow) s.arrow(it.arrow[0], it.arrow[1], it.arrow[2], it.arrow[3], { bend: it.arrow[4] ?? 0.2, head: 12, w: 2.6 });
       });
@@ -477,6 +538,15 @@ export const MARKS = {
     { label: [60, 60, "arm with six joints"], arrow: [330, 78, 520, 118, 0.12] },
     { label: [40, 345, "control box"], arrow: [200, 360, 262, 410, 0.2] },
     { label: [590, 686, "tracks"], arrow: [660, 668, 520, 640, 0.15] },
+  ] },
+  "iot-all-devices": { w: 1143, h: 859, items: [
+    { ring: [507, 603, 190, 178] },
+    { ring: [757, 187, 64, 42] },
+    { ring: [172, 405, 36, 31] },
+    { ring: [922, 468, 40, 33] },
+    { label: [30, 70, "emergency buttons"], arrow: [120, 96, 150, 366, 0.12] },
+    { label: [590, 70, "siren box"], arrow: [690, 92, 742, 140, 0.18] },
+    { label: [560, 818, "break-glass detector"], arrow: [548, 806, 540, 782, -0.2] },
   ] },
 };
 
@@ -518,4 +588,4 @@ export function favicon() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.m{fill:#FFE14D}.i{fill:#22262D}@media (prefers-color-scheme:dark){.m{fill:#F2C94C}}</style><g class="m" clip-path="inset(0 round 14)">${mk.join("")}</g><g class="i">${ink.join("")}</g></svg>`;
 }
 
-export const ARTS = { rover, autonomy, mission, pipeline, tradeoff, docLanding, oceanDrone, terrainDoodle, thesisDoodle };
+export const ARTS = { rover, autonomy, mission, pipeline, alerts, tradeoff, docLanding, oceanDrone, terrainDoodle, thesisDoodle };

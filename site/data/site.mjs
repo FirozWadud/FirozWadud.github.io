@@ -40,12 +40,12 @@ export const signposts = [
   { key: "contact", title: "Contact", text: "say hello, get my CV", href: "contact/" },
 ];
 
-// Home: "done so far". Every line is taken from the CV or a linked source.
+// Home: "done so far". Every line is taken from the CV, a linked source, or the places Firoz listed himself.
 export const highlights = [
   { big: "4th of 5", small: "at the European Robotics League Emergency final in Poland, and the Perseverance Award", href: "projects/dichari/" },
   { big: "0.85 mAP", small: "for a tomato detector on a Jetson Nano, for my thesis robot", href: "projects/greenhouse-robot/" },
   { big: "3 papers", small: "IEEE RAST 2023 and two at the International Astronautical Congress 2023", href: "research/" },
-  { big: "7 countries", small: "studied, built or competed in, beyond Bangladesh", href: "journey/" },
+  { big: "11 countries", small: "visited beyond Bangladesh, for study, competitions and travel", href: "journey/" },
 ];
 
 // Skills, grouped as on the CV. "usedIn" ticks the columns of the matrix on the Skills page (see matrixCols).
@@ -56,7 +56,7 @@ export const matrixCols = [
   { slug: "mongol-tori", label: "Mongol-Tori" },
   { slug: "cubesat-edge-ai", label: "CubeSat classifier" },
   { slug: "face-recognition", label: "Face recognition" },
-  { slug: "iot-slums", label: "Slum IoT" },
+  { slug: "fire-alerts", label: "Fire alerts" },
 ];
 
 export const skills = [
@@ -77,8 +77,8 @@ export const skills = [
   },
   {
     key: "edge", title: "Edge AI and IoT",
-    items: ["Edge TPU", "TensorFlow Lite", "Pruning and quantization", "Jetson Nano", "Raspberry Pi", "Real-time scheduling", "Sockets", "MQTT"],
-    usedIn: ["greenhouse-robot", "mongol-tori", "cubesat-edge-ai", "iot-slums"],
+    items: ["Edge TPU", "TensorFlow Lite", "Pruning and quantization", "Jetson Nano", "Raspberry Pi", "Arduino", "Real-time scheduling", "Sockets", "MQTT", "GSM and SMS"],
+    usedIn: ["greenhouse-robot", "mongol-tori", "cubesat-edge-ai", "fire-alerts"],
   },
   {
     key: "design", title: "Design and UAV",
@@ -159,7 +159,7 @@ export const mentoring = [
   { name: "Mongol-Tori", role: "Mentor", text: "BRAC University's Mars rover team.", since: "2022 to present", link: "projects/mongol-tori/" },
   { name: "RaptorX", role: "Co-advisor", text: "A VTOL drone team.", since: "2022 to present" },
   { name: "Alter", role: "Co-advisor", text: "A university rescue-robotics team.", since: "2023 to present" },
-  { name: "Diganta", role: "Co-advisor", text: "A CanSat team. I travelled with them to CanSat 2025 in the USA.", since: "2024 to present" },
+  { name: "Diganta", role: "Co-advisor", text: "A CanSat team. I went with them to CanSat 2025 in Virginia, USA.", since: "2024 to present" },
 ];
 
 export const workshops = [
@@ -191,25 +191,35 @@ export const places = [
   },
   {
     key: "utah", name: "Utah", country: "USA", lon: -110.7919, lat: 38.4064, when: "2019",
-    text: "The University Rover Challenge at the Mars Desert Research Station, 2019.",
+    text: "The University Rover Challenge at the Mars Desert Research Station, 2019. The trip also took me to Nevada and California.",
     links: [{ label: "Mongol-Tori", href: "projects/mongol-tori/" }],
     photo: { img: "mongoltori-mdrs-2019", alt: "The Mongol-Tori team and rover beside the Mars Desert Research Station sign in the Utah desert", focus: "50% 60%" },
   },
   {
-    key: "india", name: "India", country: "India", lon: 78.96, lat: 22.8, when: "January 2020",
-    text: "The Indian Rover Challenge, January 2020: 5th place.",
+    key: "chennai", name: "Chennai", country: "India", lon: 80.2707, lat: 13.0827, when: "January 2020",
+    text: "The Indian Rover Challenge, January 2020: 5th place. I visited Kolkata on the same trip.",
     links: [{ label: "Mongol-Tori", href: "projects/mongol-tori/" }],
   },
   {
     key: "poznan", name: "Poznań", country: "Poland", lon: 16.9252, lat: 52.4064, when: "June 2022",
-    text: "The European Robotics League Emergency final, June 2022: 4th of five, and the Perseverance Award.",
+    text: "The European Robotics League Emergency final, June 2022: 4th of five, and the Perseverance Award. I also visited Germany on that trip.",
     links: [{ label: "Dichari", href: "projects/dichari/" }],
     photo: { img: "dichari-poznan-2022", alt: "The Dichari team and the other finalists standing in a field in front of a hangar in Poznań, with their rescue robots in front", focus: "30% 50%" },
+  },
+  {
+    key: "virginia", name: "Virginia", country: "USA", lon: -79.0717, lat: 38.1496, when: "June 2025",
+    text: "CanSat 2025, as a mentor of the Diganta team while I was a research assistant at LaSSET. I also went to Washington, D.C.",
+    links: [{ label: "Mentoring", href: "about/#teaching" }],
   },
   {
     key: "budapest", name: "Budapest", country: "Hungary", lon: 19.0402, lat: 47.4979, when: "2025 to 2026",
     text: "Year one of the EIT Digital M.Sc. at BME: deep learning, computer vision, embedded AI and control.",
     links: [{ label: "Coursework", href: "skills/#courses" }],
+  },
+  {
+    key: "bari", name: "Bari", country: "Italy", lon: 16.8719, lat: 41.1171, when: "October 2025", europeOnly: true,
+    text: "The EIT Digital kick-off event.",
+    links: [],
   },
   {
     key: "ankara", name: "Ankara", country: "Turkey", lon: 32.8597, lat: 39.9334, when: "Summer 2026",
@@ -230,7 +240,9 @@ export const places = [
 ];
 
 // Country names exactly as in the world-atlas data set (used to tint the map)
-export const visitedCountries = ["Bangladesh", "Turkey", "Hungary", "Sweden", "Japan", "United States of America", "Poland", "India"];
+export const visitedCountries = ["Bangladesh", "Turkey", "Hungary", "Sweden", "Japan", "United States of America", "Poland", "India", "Italy", "Germany", "Slovakia", "Austria"];
+// Visited only for travelling: tinted on the map, no pin. The Journey page says so in one line.
+export const justTravelling = ["Slovakia", "Austria"];
 
 // Sketches (About page; the first three also appear on the Home page). wide: true gives a picture two columns on the About page.
 export const sketches = [
@@ -254,7 +266,7 @@ export const renders = [
 
 // Hand-placed pin labels on the maps: [dx, dy, side]. side "l" puts the text to the right of the pin, "r" to its left.
 export const mapLabels = {
-  world: { dhaka: [16, -6, "l"], india: [-16, 14, "r"], utah: [-16, -6, "r"], stockholm: [-16, -14, "r"], poznan: [-16, -4, "r"], budapest: [-16, 12, "r"], ankara: [14, 16, "l"], kyutech: [16, -6, "l"] },
-  europe: { stockholm: [16, -4, "l"], poznan: [-16, -4, "r"], budapest: [16, 8, "l"], ankara: [-16, -8, "r"] },
+  world: { dhaka: [16, -6, "l"], chennai: [-16, 10, "r"], utah: [-16, -6, "r"], virginia: [16, 2, "l"], stockholm: [-16, -14, "r"], poznan: [-16, -4, "r"], budapest: [-16, 12, "r"], ankara: [14, 16, "l"], kyutech: [16, -6, "l"] },
+  europe: { stockholm: [16, -4, "l"], poznan: [-16, -4, "r"], budapest: [16, 8, "l"], bari: [16, 6, "l"], ankara: [-16, -8, "r"] },
 };
 export const shortName = (p) => (p.key === "kyutech" ? "Fukuoka" : p.name);

@@ -88,6 +88,62 @@
    1152
   ]
  },
+ "iot-alarm": {
+  "avg": "#84633e",
+  "h": 651,
+  "w": 693,
+  "widths": [
+   480,
+   693
+  ]
+ },
+ "iot-all-devices": {
+  "avg": "#895d3e",
+  "h": 859,
+  "w": 1143,
+  "widths": [
+   480,
+   960,
+   1143
+  ]
+ },
+ "iot-callpoint": {
+  "avg": "#7d583a",
+  "h": 791,
+  "w": 1057,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "iot-detector": {
+  "avg": "#7e391d",
+  "h": 378,
+  "w": 582,
+  "widths": [
+   480
+  ]
+ },
+ "iot-schematic-buttons": {
+  "avg": "#eceae9",
+  "h": 831,
+  "w": 1836,
+  "widths": [
+   480,
+   960,
+   1600,
+   1836
+  ]
+ },
+ "iot-schematic-detector": {
+  "avg": "#edebea",
+  "h": 544,
+  "w": 882,
+  "widths": [
+   480,
+   882
+  ]
+ },
  "japan-kyutech-lab": {
   "avg": "#968888",
   "h": 1536,

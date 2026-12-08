@@ -82,6 +82,8 @@ export function renderGallery(L, items, { title = "Photos" } = {}) {
           caption: g.caption,
           handCaption: true,
           focus: g.focus,
+          shape: g.shape,
+          cls: g.cls,
           sizes: g.wide ? "(min-width: 900px) 700px, 100vw" : "(min-width: 900px) 340px, (min-width: 701px) 50vw, 100vw",
         })}</li>`
       )

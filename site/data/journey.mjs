@@ -32,7 +32,7 @@ export const timeline = [
     year: "2020",
     items: [
       { kind: "build", title: "Mongol-Tori rover, 2020 season", place: "BRAC University", text: "Autonomous driving and a new science module.", href: "projects/mongol-tori/" },
-      { kind: "compete", title: "5th at the Indian Rover Challenge", place: "India" },
+      { kind: "compete", title: "5th at the Indian Rover Challenge", place: "Chennai, India" },
       { kind: "teach", title: "Workshop: development boards and ROS", place: "IEEE RAS student chapter, BRAC" },
     ],
   },
@@ -42,7 +42,7 @@ export const timeline = [
       { kind: "compete", title: "3rd and 4th at the virtual University Rover Challenge", place: "Online", text: "Seasons 2020 and 2021.", href: "projects/mongol-tori/" },
       { kind: "compete", title: "Global Finalist, NASA Earth Observation Hackathon" },
       { kind: "compete", title: "4th in the JAXA Kibo Robot Programming Challenge, local round", text: "Programming the Astrobee and Int-Ball robots." },
-      { kind: "work", title: "Student researcher at United Purpose", place: "Dhaka, Bangladesh", text: "IoT devices that warn of fire and waterlogging in slums." },
+      { kind: "work", title: "Student researcher at United Purpose", place: "Dhaka, Bangladesh", text: "IoT devices for slum areas, including a text-message fire alarm.", href: "projects/fire-alerts/" },
       { kind: "teach", title: "Talk: Challenges of an Autonomous Mars Rover", place: "Mars Society Bangladesh" },
     ],
   },
@@ -76,8 +76,9 @@ export const timeline = [
   {
     year: "2025",
     items: [
-      { kind: "compete", title: "CanSat 2025", place: "USA", text: "With the Diganta team." },
+      { kind: "compete", title: "CanSat 2025", place: "Virginia, USA", text: "As a mentor of the Diganta team." },
       { kind: "study", title: "EIT Digital M.Sc. in Autonomous Systems and Intelligent Robotics, year one", place: "BME, Budapest, Hungary", href: "skills/#courses" },
+      { kind: "study", title: "EIT Digital kick-off event", place: "Bari, Italy" },
     ],
   },
   {

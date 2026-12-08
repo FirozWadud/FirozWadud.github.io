@@ -254,7 +254,7 @@ a.lb .print{transition:box-shadow .2s}
 .nb-ledger .v{display:block;color:var(--ink2);font-size:16px;line-height:24px}
 
 /* ───────── the map ───────── */
-.nb-map{position:relative;margin-top:36px;max-width:1100px}
+.nb-map{position:relative;margin-top:36px;max-width:1100px;container:map/inline-size}
 .nb-map>svg{display:block;width:100%;height:auto}
 .nb-map .map-land{fill:none;stroke:var(--ink2);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .nb-map .map-visited path{fill:var(--marksoft);stroke:var(--ink2);stroke-width:1.2;vector-effect:non-scaling-stroke}
@@ -267,9 +267,16 @@ button.nb-pin{cursor:pointer}
 button.nb-pin::before{content:"";position:absolute;inset:-5px}
 @media (pointer:coarse){button.nb-pin::before{inset:-7px}}
 .nb-pin.is-active{background:var(--mark);transform:scale(1.35)}
-.nb-plabel{position:absolute;font-family:var(--hand-font);font-size:21px;line-height:20px;color:var(--blue);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 6px var(--paper),0 0 6px var(--paper)}
+.nb-plabel{--pl:21px;position:absolute;font-family:var(--hand-font);font-size:var(--pl);line-height:calc(var(--pl) - 1px);color:var(--blue);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 6px var(--paper),0 0 6px var(--paper)}
 .nb-plabel.is-active{background:linear-gradient(transparent 62%,var(--marksoft) 62% 94%,transparent 94%)}
 .nb-map-link{display:block;text-decoration:none}
+/* a world map narrower than about 700px has no room for the Europe cluster: one note, "Europe", takes the Stockholm spot
+   and the rest live on the Europe map and the place buttons (phones get the same from the media query in 03-pages.css) */
+@container map (max-width:699px){
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel:is([data-for="poznan"],[data-for="budapest"],[data-for="ankara"]){display:none}
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel[data-for="stockholm"]{font-size:0}
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel[data-for="stockholm"]::after{content:"Europe";font-size:var(--pl);line-height:calc(var(--pl) - 1px)}
+}
 
 /* ───────── prints in a row (sketches) ───────── */
 .nb-sketches{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;max-width:1100px;align-items:start}
@@ -352,6 +359,8 @@ button.nb-pin::before{content:"";position:absolute;inset:-5px}
 .nb-gallery li.wide{grid-column:span 2}
 .nb-gallery li.drop{margin-top:24px}
 .nb-gallery .print img{aspect-ratio:4/3}
+.nb-gallery .print.nat img{aspect-ratio:auto}
+.print.schematic img{background:#fff;outline:1px solid rgba(34,38,45,.16);outline-offset:-1px}
 
 /* ───────── links list ───────── */
 .nb-linklist{margin-top:20px;max-width:900px;border-top:2px solid var(--ink)}
@@ -476,6 +485,7 @@ dialog.lightbox::backdrop{background:rgba(14,18,24,.88)}
 .nb-legend{display:flex;align-items:center;gap:10px;font-size:15px;line-height:22px;color:var(--ink2)}
 .nb-legend .sw{flex:none;width:24px;height:15px;border:1.5px solid var(--ink2);border-radius:3px;background:var(--marksoft)}
 .nb-journey .nb-map{margin-top:18px}
+.nb-also{margin-top:12px}
 .map-views [data-view][hidden]{display:none}
 .nb-placetabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .nb-placetabs button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);font-weight:600;font-size:16px;cursor:pointer}
@@ -671,11 +681,11 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-wall{gap:36px}
   .nb-wall>li,.nb-wall>li.wide,.nb-wall>li:nth-child(n),.nb-wall.renders>li:nth-child(n){flex-basis:100%;margin-top:0}
   .nb-gallery li.wide{grid-column:auto}
-  .nb-plabel{font-size:17px;line-height:16px}
+  .nb-plabel{--pl:17px}
   .nb-pin{width:14px;height:14px;margin:-7px 0 0 -7px}
   /* the world map is small here: the Europe cluster gets one label, the rest live on the Europe map and the place buttons */
-  .nb-map-link .nb-plabel[data-for="poznan"],.nb-map-link .nb-plabel[data-for="budapest"],.nb-map-link .nb-plabel[data-for="ankara"],.nb-map-link .nb-plabel[data-for="india"],
-  [data-view="world"] .nb-plabel[data-for="poznan"],[data-view="world"] .nb-plabel[data-for="budapest"],[data-view="world"] .nb-plabel[data-for="ankara"],[data-view="world"] .nb-plabel[data-for="india"]{display:none}
+  .nb-map-link .nb-plabel[data-for="poznan"],.nb-map-link .nb-plabel[data-for="budapest"],.nb-map-link .nb-plabel[data-for="ankara"],.nb-map-link .nb-plabel[data-for="chennai"],.nb-map-link .nb-plabel[data-for="virginia"],
+  [data-view="world"] .nb-plabel[data-for="poznan"],[data-view="world"] .nb-plabel[data-for="budapest"],[data-view="world"] .nb-plabel[data-for="ankara"],[data-view="world"] .nb-plabel[data-for="chennai"],[data-view="world"] .nb-plabel[data-for="virginia"]{display:none}
   .nb-map-link .nb-plabel[data-for="stockholm"],[data-view="world"] .nb-plabel[data-for="stockholm"]{font-size:0}
   .nb-map-link .nb-plabel[data-for="stockholm"]::after,[data-view="world"] .nb-plabel[data-for="stockholm"]::after{content:"Europe";font-size:17px;line-height:16px}
   .nb-rover{margin-left:calc(var(--pl) * -1 + 6px);margin-right:calc(var(--pr) * -1 + 6px)}
@@ -702,16 +712,50 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   details>*{display:block}
 }
 
-/* Motion. One moment on the home page: the rover's three notes are written in, one after another.
-   Everything else only moves when you do something: open a fold, pick a place, tick a box. */
+/* Motion. A few small moves, always the same ones, as if a pen and a roll of tape were involved:
+     a photo is taped down, a tick or an arrow is drawn, a note is written, a map pin is pushed in, the rover rolls in.
+   Each plays once, when the thing comes into view.
 
-/* The notes are hidden only after the script says it will write them in. Without script they are just there. */
-.nb-rover.motion .note{clip-path:inset(-10px 100% -10px -10px)}
-.nb-rover.motion.is-in .note{clip-path:inset(-10px -10px -10px -10px);transition:clip-path 1s cubic-bezier(.5,.1,.3,1)}
-.nb-rover.motion.is-in .note[data-n="0"]{transition-delay:.35s}
-.nb-rover.motion.is-in .note[data-n="1"]{transition-delay:1.5s}
-.nb-rover.motion.is-in .note[data-n="2"]{transition-delay:2.65s}
-.nb-rover.motion.is-in .note[data-n="3"]{transition-delay:3.8s}
+   How it works: every move is a plain CSS animation that starts when the page paints. So with no script, what is
+   above the fold still moves and nothing is ever left hidden. site.js only pauses the things below the fold (it puts
+   data-wait on them) and lets them go when they scroll into view.
+   Nothing here changes the layout (only translate, rotate, scale, opacity and clip-path), and none of it runs for
+   visitors who ask for less motion. */
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes write{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px -10px -10px -10px)}}
+  @keyframes tape-down{from{opacity:0;translate:0 16px;rotate:1.8deg}to{opacity:1;translate:0 0;rotate:0deg}}
+  @keyframes pin-in{from{scale:0}to{scale:1}}
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
+  @keyframes roll-in{from{translate:-150px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes wheel-in{from{rotate:-215deg}to{rotate:0deg}}
+
+  /* a photo is taped down (the second and third in a row a beat later) */
+  .print{animation:tape-down .6s cubic-bezier(.2,.8,.25,1) backwards}
+  .nb-gallery li:nth-child(3n+2) .print{animation-delay:.09s}
+  .nb-gallery li:nth-child(3n) .print{animation-delay:.18s}
+
+  /* the pen: notes are written one after another, ticks and arrows are drawn */
+  .note{animation:write .8s cubic-bezier(.5,.1,.3,1) calc(var(--n,0) * .45s + .3s) backwards}
+  :is(.nb-outcomes,.nb-result,.nb-log,.nb-note) :is(.nb-tick,.nb-arrow){animation:write .45s cubic-bezier(.5,.1,.3,1) var(--d,.15s) backwards}
+  :is(.nb-outcomes,.nb-log) li:nth-child(2){--d:.3s}
+  :is(.nb-outcomes,.nb-log) li:nth-child(3){--d:.45s}
+  :is(.nb-outcomes,.nb-log) li:nth-child(4){--d:.6s}
+
+  /* map pins are pushed in, in the order of the trips, then the names and the dashed lines come up */
+  .nb-map .nb-pin{animation:pin-in .5s cubic-bezier(.3,1.7,.5,1) calc(var(--i,0) * 70ms + .1s) backwards}
+  .nb-map .nb-plabel{animation:fade-in .4s ease-out calc(var(--i,0) * 70ms + .4s) backwards}
+  .nb-map .map-arcs{animation:fade-in .9s ease-out .7s backwards}
+
+  /* the home rover rolls in and its wheels turn as far as it travels (150 units over a wheel of radius 40 is 215 degrees);
+     its three notes are written once it has arrived. The ground stays put. */
+  :is(.nb-rover,.nf-art) .part-rover{animation:roll-in 1.5s cubic-bezier(.22,.75,.25,1) .15s backwards}
+  :is(.nb-rover,.nf-art) .part-wheel{transform-origin:var(--cx) var(--cy);animation:wheel-in 1.5s cubic-bezier(.22,.75,.25,1) .15s backwards}
+  .nb-rover .note{animation-duration:1s;animation-delay:calc(var(--n,0) * 1.1s + 1.5s)}
+
+  /* below the fold: held until site.js says the thing is in view */
+  [data-wait] :is(.note,.nb-tick,.nb-arrow,.part,.nb-pin,.nb-plabel,.map-arcs),.print[data-wait]{animation-play-state:paused}
+}
 
 /* opening a fold or picking a place */
 @keyframes fold-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

@@ -10,7 +10,7 @@ case study (page: true in data/projects.mjs) gets its card automatically. Cards 
 fall back to og-home.jpg, so this step is optional. The cards are drawn in the notebook style of the site:
 graph paper, a red margin line, the name on a yellow marker swipe and the photo as a taped print.
 """
-import json, os, pathlib, re, subprocess, tempfile
+import json, os, pathlib, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -103,13 +103,18 @@ cards = {
         portrait=True,
     )
 }
+only = set(sys.argv[1:])          # e.g. `python3 tools/social.py fire-alerts` makes just that card
+if only:
+    cards = {}
 for p in data["projects"]:
+    if only and p["slug"] not in only:
+        continue
     title = p["title"]
     size = "" if len(title) <= 9 else "mid" if len(title) <= 14 else "small"
     cards[f"og-{p['slug']}"] = card(
         p["kicker"],
         title,
-        first_sentence(p["tagline"]),
+        p.get("ogLead") or first_sentence(p["tagline"]),
         photo(p["hero"]["img"], 1600),
         f"firozwadud.github.io/projects/{p['slug']}/",
         size=size,
@@ -139,6 +144,9 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         Image.open(png).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
         print(f"{name}.jpg  {out.stat().st_size // 1024} KB")
 
+    if only:
+        browser.close()
+        raise SystemExit(0)
     icon = pathlib.Path(tmp) / "icon.html"
     icon.write_text(f"<!doctype html><style>html,body{{margin:0;width:180px;height:180px;background:#FFE14D}}</style>{svg}", encoding="utf-8")
     ip = browser.new_page(viewport={"width": 180, "height": 180})

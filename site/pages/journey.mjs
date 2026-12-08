@@ -1,4 +1,4 @@
-import { site, places, visitedCountries } from "../data/site.mjs";
+import { site, places, visitedCountries, justTravelling } from "../data/site.mjs";
 import { kinds, timeline } from "../data/journey.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
 import { hand, print, drawing } from "../lib/parts.mjs";
@@ -62,6 +62,7 @@ export default function journey() {
     <div data-view="world">${mapBlock(world, "world", { buttons: true })}</div>
     <div data-view="europe" hidden>${mapBlock(europe, "europe", { buttons: true })}</div>
   </div>
+  <p class="hand nb-also">${justTravelling.join(" and ")} were just for travelling, so they are tinted but have no pin.</p>
   <ul class="nb-placetabs js-only" aria-label="Places">
     ${places.map((p) => `<li><button type="button" data-place="${p.key}" aria-pressed="false">${esc(p.key === "kyutech" ? "Fukuoka" : p.name)}</button></li>`).join("")}
   </ul>
@@ -78,7 +79,7 @@ export default function journey() {
     key: "journey",
     title: `Journey · ${site.name}`,
     description:
-      "Where Md Firoz Wadud has studied, built and competed: Dhaka, Utah, India, Poznań, Budapest, Ankara, Stockholm and Fukuoka, on a map with a timeline from 2017 to 2027.",
+      "Where Md Firoz Wadud has studied, built and competed: Dhaka, Utah, Chennai, Poznań, Virginia, Budapest, Bari, Ankara, Stockholm and Fukuoka, on a map with a timeline from 2017 to 2027.",
     main,
   };
 }

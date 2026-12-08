@@ -103,6 +103,7 @@
 .nb-legend{display:flex;align-items:center;gap:10px;font-size:15px;line-height:22px;color:var(--ink2)}
 .nb-legend .sw{flex:none;width:24px;height:15px;border:1.5px solid var(--ink2);border-radius:3px;background:var(--marksoft)}
 .nb-journey .nb-map{margin-top:18px}
+.nb-also{margin-top:12px}
 .map-views [data-view][hidden]{display:none}
 .nb-placetabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .nb-placetabs button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);font-weight:600;font-size:16px;cursor:pointer}
@@ -298,11 +299,11 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-wall{gap:36px}
   .nb-wall>li,.nb-wall>li.wide,.nb-wall>li:nth-child(n),.nb-wall.renders>li:nth-child(n){flex-basis:100%;margin-top:0}
   .nb-gallery li.wide{grid-column:auto}
-  .nb-plabel{font-size:17px;line-height:16px}
+  .nb-plabel{--pl:17px}
   .nb-pin{width:14px;height:14px;margin:-7px 0 0 -7px}
   /* the world map is small here: the Europe cluster gets one label, the rest live on the Europe map and the place buttons */
-  .nb-map-link .nb-plabel[data-for="poznan"],.nb-map-link .nb-plabel[data-for="budapest"],.nb-map-link .nb-plabel[data-for="ankara"],.nb-map-link .nb-plabel[data-for="india"],
-  [data-view="world"] .nb-plabel[data-for="poznan"],[data-view="world"] .nb-plabel[data-for="budapest"],[data-view="world"] .nb-plabel[data-for="ankara"],[data-view="world"] .nb-plabel[data-for="india"]{display:none}
+  .nb-map-link .nb-plabel[data-for="poznan"],.nb-map-link .nb-plabel[data-for="budapest"],.nb-map-link .nb-plabel[data-for="ankara"],.nb-map-link .nb-plabel[data-for="chennai"],.nb-map-link .nb-plabel[data-for="virginia"],
+  [data-view="world"] .nb-plabel[data-for="poznan"],[data-view="world"] .nb-plabel[data-for="budapest"],[data-view="world"] .nb-plabel[data-for="ankara"],[data-view="world"] .nb-plabel[data-for="chennai"],[data-view="world"] .nb-plabel[data-for="virginia"]{display:none}
   .nb-map-link .nb-plabel[data-for="stockholm"],[data-view="world"] .nb-plabel[data-for="stockholm"]{font-size:0}
   .nb-map-link .nb-plabel[data-for="stockholm"]::after,[data-view="world"] .nb-plabel[data-for="stockholm"]::after{content:"Europe";font-size:17px;line-height:16px}
   .nb-rover{margin-left:calc(var(--pl) * -1 + 6px);margin-right:calc(var(--pr) * -1 + 6px)}

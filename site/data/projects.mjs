@@ -12,6 +12,7 @@
 // Content blocks inside a section: { p }, { ul }, { cards:[{title,text}] }, { stats:[{n,label}] },
 // { table:{head,rows} }, { figure:{img,alt,caption} }, { steps:[{title,text}] }, { note }, { cols:[{title,ul}] }
 // Inline markup in text: **bold**, *italic*, [label](url)
+// Optional: ogLead (the line on the share-preview card, if the tagline is too long for it), hero.ogFocus (crop of the photo on that card)
 // Write the way you talk. No em dashes.
 
 export const projects = [
@@ -363,6 +364,86 @@ export const projects = [
     ],
   },
 
+  // ───────────────────────────── Fire alerts over SMS ─────────────────────────────
+  {
+    slug: "fire-alerts",
+    page: true,
+    featured: false,
+    title: "Fire alerts over SMS",
+    kicker: "IoT for disaster risk reduction, United Purpose, Dhaka",
+    tagline: "Three low-cost boxes that raise a fire alarm: press a button, break the glass or let the sensors decide, and a text message does the rest.",
+    ogLead: "Press a button, break the glass or let the sensors decide. A text message does the rest.",
+    summary: "Three low-cost devices that raise a fire alarm by text message: an emergency button box, a break-glass detector and a siren box.",
+    date: "2021 to 2022",
+    note: "an Arduino Nano and a SIM800L in every box",
+    result: ["3 devices", "that raise a fire alarm by text message"],
+    role: "Student researcher",
+    years: "November 2021 to March 2022",
+    tags: ["edge"],
+    chips: ["IoT", "Embedded", "Arduino", "GSM and SMS", "Sensors", "Relays"],
+    hero: { img: "iot-all-devices", alt: "Five devices on a dark table: two white boxes with red push buttons, two long white boxes with mains sockets, and a red box marked FIRE with a glass panel", focus: "50% 50%", marks: "iot-all-devices" },
+    card: { img: "iot-all-devices", alt: "Five devices on a dark table: two white boxes with red push buttons, two long white boxes with mains sockets, and a red box marked FIRE with a glass panel", focus: "50% 50%" },
+    facts: [
+      ["what", "Three IoT devices that raise a fire alarm by text message"],
+      ["where", "United Purpose, Dhaka, November 2021 to March 2022, as a student researcher"],
+      ["built from", "An Arduino Nano and a SIM800L modem in every box, with an MQ-4 gas sensor, an LM35 temperature sensor, push buttons, a buzzer and a relay"],
+      ["code", "[Sketches and wiring drawings on GitHub](https://github.com/FirozWadud/IoT-Devices-For-Disasters-Risk-Reduction-Project)"],
+    ],
+    outcomes: [
+      { n: "3 devices", label: "a button box, a break-glass detector and a siren box" },
+      { n: "5 phones", label: "can be registered on the button box and the detector, by text message" },
+      { n: "SMS", label: "carries every alert, so a mobile signal is all it needs" },
+    ],
+    plates: [
+      {
+        id: "press-text-sound",
+        title: "Press, text, sound",
+        art: "alerts",
+        text: "Press a button and a text goes out to up to five phones. Text the siren box and it sounds.",
+      },
+      {
+        id: "what-sets-it-off",
+        title: "What sets off the detector",
+        log: [
+          { mark: "tick", label: "Glass broken", text: "It texts the registered numbers and sounds its own buzzer." },
+          { mark: "tick", label: "Smoke and heat both high", text: "The same: a text goes out and the buzzer sounds." },
+          { mark: "arrow", label: "Only one reading high", text: "The buzzer sounds, but no text goes out." },
+          { mark: "cross", label: "A false alarm", text: "Press reset. Everyone gets a text saying it was reset." },
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "idea", title: "The idea",
+        blocks: [
+          { p: "These devices are for densely populated slum areas. When a fire starts there, the first job is telling people. The three boxes do that over the mobile network, with cheap, common parts: an Arduino Nano and a SIM800L modem in each, plus a few buttons, sensors and a relay." },
+        ],
+      },
+      {
+        id: "boxes", title: "The three boxes",
+        blocks: [
+          {
+            cards: [
+              { title: "Emergency buttons", text: "A box that takes up to five push buttons, wired out to wherever people can reach them. Press one and the box texts up to five phones. You set the numbers and the warning message by texting the box, and it keeps them in memory through a power cut." },
+              { title: "Break-glass detector", text: "A red call point with a smoke sensor and a temperature sensor inside. Break the glass, or let smoke and heat both read high, and it texts the registered numbers. Its own buzzer sounds when either reading is high. A reset button deals with false alarms." },
+              { title: "Siren box", text: "A relay behind a mains socket. Text the box and it switches a siren or strobe on, and a second text switches it off." },
+            ],
+          },
+          { p: "Everything travels as SMS, so there is no wifi to set up. A mobile signal is enough." },
+          { note: "There is also a GPRS version of the detector that sends over the internet, with SMS as the fallback. In the repo it is marked beta." },
+        ],
+      },
+    ],
+    gallery: [
+      { img: "iot-callpoint", alt: "Two white boxes with a red push button each, wired by black cables to a longer white box with a mains inlet, on a dark table", caption: "The button box and two emergency buttons." },
+      { img: "iot-alarm", alt: "A white box seen from above, with a black mains inlet and red switch and a two-pin socket on its lid", caption: "The siren box: mains in, a socket out." },
+      { img: "iot-detector", alt: "A red call point box marked FIRE, with a glass panel on top and a USB cable", caption: "The break-glass detector." },
+      { img: "iot-schematic-detector", alt: "Wiring drawing of the detector: a gas sensor, a temperature sensor, a buzzer and two switches around an Arduino Nano and a SIM800L modem", caption: "Wiring for the detector.", shape: "nat", cls: "schematic" },
+      { img: "iot-schematic-buttons", alt: "Wiring drawing of the button box: five push buttons with resistors, an Arduino Nano and a SIM800L modem", caption: "Wiring for the button box: five buttons, a Nano and a SIM800L.", wide: true, shape: "nat", cls: "schematic" },
+    ],
+    links: [],
+  },
+
   // ───────────────────────────── Short entries ─────────────────────────────
   {
     slug: "cubesat-edge-ai", page: false, featured: false,
@@ -409,15 +490,6 @@ export const projects = [
     role: "Robot programming",
     tags: ["robotics", "space", "competition"],
     chips: ["Astrobee", "Int-Ball", "ISS"],
-  },
-  {
-    slug: "iot-slums", page: false, featured: false,
-    title: "IoT devices for slum communities",
-    kicker: "United Purpose, Dhaka, November 2021 to March 2022",
-    summary: "IoT devices that warn of fire and waterlogging risk in densely populated slum areas.",
-    role: "Student researcher",
-    tags: ["edge"],
-    chips: ["IoT", "Embedded", "Sensors"],
   },
   {
     slug: "enigma-dashboard", page: false, featured: false,

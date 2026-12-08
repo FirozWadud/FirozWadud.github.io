@@ -71,7 +71,7 @@ export function workIndex() {
     key: "work",
     title: `Work · ${site.name}`,
     description:
-      "Projects by Md Firoz Wadud: the Dichari rescue robots, a tomato-harvesting robot, the Mongol-Tori Mars rover, edge AI for a CubeSat and more.",
+      "Projects by Md Firoz Wadud: the Dichari rescue robots, a tomato-harvesting robot, the Mongol-Tori Mars rover, SMS fire alarms, edge AI for a CubeSat and more.",
     main,
   };
 }

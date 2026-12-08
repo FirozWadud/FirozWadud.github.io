@@ -90,6 +90,13 @@ one picture in the margin: `pic: { img, alt, caption }` for a photo, or `pic: { 
 
 **Add a place to the map.** In `data/site.mjs` → `places`, add a `key`, `name`, `country`, `lon`, `lat`, `when`
 and `text`. If the country is new, add its name to `visitedCountries` in the same file so it is coloured in (use the Natural Earth spelling, for example "United States of America").
+Add `europeOnly: true` to a place in the crowded Europe cluster to pin it on the Europe map only (it stays in the
+place buttons, and picking it switches to the Europe map). A country visited only for travelling goes in
+`visitedCountries` and in `justTravelling`: it is coloured in with no pin, and the Journey page says so in one line.
+Pins drop in the order of `places`, so keep that list in the order the trips happened.
+Where each name sits next to its pin is `mapLabels` (per view: `[dx, dy, side]`, in pixels). On a world map narrower than
+about 700px the Europe names fold into one note, "Europe" (a container query in `src/css/02-components.css`), so a new
+place in that cluster needs no extra rule. Check it by eye at 390, 820 and 1440 wide.
 
 **Change availability** ("open to…"). `data/site.mjs` → `availability`. It shows in the hero, the footer and
 the contact page.
@@ -100,7 +107,8 @@ Never put the original CV in this repository.
 
 **Share cards and the home-screen icon** (the picture that appears when a link is posted). Run `npm run build`
 once, then `python3 tools/social.py`. It makes one card for the home page and one per case study, and draws the
-icon from `favicon.svg`. It needs `pip install playwright pillow` and Chrome. Optional: pages without a card use
+icon from `favicon.svg`. To make only the card for one new case study, give its slug:
+`python3 tools/social.py fire-alerts` (then nothing else is touched). It needs `pip install playwright pillow` and Chrome. Optional: pages without a card use
 the home one.
 
 ## The hand-drawn pictures
@@ -108,7 +116,7 @@ the home one.
 The diagrams are not images. They are drawn at build time by a small "pen" (`lib/pen.mjs`, using the
 `perfect-freehand` library) that wobbles a little, so they look inked by hand and always come out the same.
 
-* `lib/art.mjs` holds the drawings: `rover`, `autonomy`, `mission`, `pipeline`, `tradeoff`, `docLanding`,
+* `lib/art.mjs` holds the drawings: `rover`, `autonomy`, `mission`, `pipeline`, `alerts`, `tradeoff`, `docLanding`,
   `oceanDrone`, `terrainDoodle`, `thesisDoodle`. Each is a short function with plain coordinates, so a label or a
   position can be changed by editing a number.
 * To use one, give its name in the data: `doodle: "docLanding"` (research), `art: "autonomy"` (a case-study
@@ -117,6 +125,10 @@ The diagrams are not images. They are drawn at build time by a small "pen" (`lib
   `art.mjs`, and use its name.
 * **Notes on photos** (rings and blue handwritten labels) are the `MARKS` list in `art.mjs`, one entry per photo
   name. A project's `hero.marks` names the entry to use.
+* **Notes and parts** are what the page can animate. Wrap a label (and its arrow) in `s.note(n, () => { ... })` and
+  the page writes it in, one note after another (`n` = 0, 1, 2 ...). Wrap something that should move in
+  `s.part("name", () => { ... }, { cx, cy })`; `cx, cy` is the point it turns around. The home rover is one part,
+  and each wheel is a part of its own.
 
 ## What must never go in this repository
 
@@ -131,9 +143,14 @@ publisher holds the copyright (link to the DOI or listing instead). Team members
   handwriting, both self-hosted (no font service sees your visitors). Bright by default, dark ("night paper") by
   choice; the choice is remembered on that device only.
 * **No logo.** The name, set in type on a yellow marker swipe, is the mark. The tab icon is a hand-inked F.
-* **Little motion.** The only thing that animates by itself is the handwritten notes on the home-page rover,
-  which write themselves in once when you scroll to them. Everything else moves only when you click. Nothing
-  moves for visitors who ask their device for reduced motion.
+* **Little motion.** A few small moves, always the same ones: a photo is taped down, a red tick or a blue arrow is
+  drawn, a pen note is written, a map pin drops (in the order of the trips), and the home-page rover rolls in with
+  its wheels turning. Each plays once, when it comes into view. They are plain CSS animations in
+  `src/css/04-motion.css`; `site.js` only holds back the ones below the fold (it sets `data-wait`) and lets them go
+  as they scroll into view. So without script nothing is ever hidden, nothing moves the layout (only translate,
+  rotate, scale, opacity and clip-path), and nothing moves for visitors who ask their device for reduced motion.
+  To add one to a new element, give it one of the existing classes (`.print`, `.note`, `.nb-tick`) rather than a
+  new animation.
 * **No trackers, no cookies, no analytics.** The only thing stored is the light/dark choice, on the visitor's device.
 * **Email:** the address is assembled by JavaScript, so simple scrapers do not find it. The contact page lets a
   visitor tick what they are writing about and write a few lines; it then opens their own email app. Nothing is sent

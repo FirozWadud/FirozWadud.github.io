@@ -142,7 +142,7 @@ a.lb .print{transition:box-shadow .2s}
 .nb-ledger .v{display:block;color:var(--ink2);font-size:16px;line-height:24px}
 
 /* ───────── the map ───────── */
-.nb-map{position:relative;margin-top:36px;max-width:1100px}
+.nb-map{position:relative;margin-top:36px;max-width:1100px;container:map/inline-size}
 .nb-map>svg{display:block;width:100%;height:auto}
 .nb-map .map-land{fill:none;stroke:var(--ink2);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .nb-map .map-visited path{fill:var(--marksoft);stroke:var(--ink2);stroke-width:1.2;vector-effect:non-scaling-stroke}
@@ -155,9 +155,16 @@ button.nb-pin{cursor:pointer}
 button.nb-pin::before{content:"";position:absolute;inset:-5px}
 @media (pointer:coarse){button.nb-pin::before{inset:-7px}}
 .nb-pin.is-active{background:var(--mark);transform:scale(1.35)}
-.nb-plabel{position:absolute;font-family:var(--hand-font);font-size:21px;line-height:20px;color:var(--blue);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 6px var(--paper),0 0 6px var(--paper)}
+.nb-plabel{--pl:21px;position:absolute;font-family:var(--hand-font);font-size:var(--pl);line-height:calc(var(--pl) - 1px);color:var(--blue);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 6px var(--paper),0 0 6px var(--paper)}
 .nb-plabel.is-active{background:linear-gradient(transparent 62%,var(--marksoft) 62% 94%,transparent 94%)}
 .nb-map-link{display:block;text-decoration:none}
+/* a world map narrower than about 700px has no room for the Europe cluster: one note, "Europe", takes the Stockholm spot
+   and the rest live on the Europe map and the place buttons (phones get the same from the media query in 03-pages.css) */
+@container map (max-width:699px){
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel:is([data-for="poznan"],[data-for="budapest"],[data-for="ankara"]){display:none}
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel[data-for="stockholm"]{font-size:0}
+  :is(.nb-map-link,[data-view="world"]) .nb-plabel[data-for="stockholm"]::after{content:"Europe";font-size:var(--pl);line-height:calc(var(--pl) - 1px)}
+}
 
 /* ───────── prints in a row (sketches) ───────── */
 .nb-sketches{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;max-width:1100px;align-items:start}
@@ -240,6 +247,8 @@ button.nb-pin::before{content:"";position:absolute;inset:-5px}
 .nb-gallery li.wide{grid-column:span 2}
 .nb-gallery li.drop{margin-top:24px}
 .nb-gallery .print img{aspect-ratio:4/3}
+.nb-gallery .print.nat img{aspect-ratio:auto}
+.print.schematic img{background:#fff;outline:1px solid rgba(34,38,45,.16);outline-offset:-1px}
 
 /* ───────── links list ───────── */
 .nb-linklist{margin-top:20px;max-width:900px;border-top:2px solid var(--ink)}
