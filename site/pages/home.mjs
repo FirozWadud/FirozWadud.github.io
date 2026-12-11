@@ -4,7 +4,7 @@ import { papers, thesis } from "../data/research.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
 import { personLd, prettyDate } from "../lib/layout.mjs";
 import { worldMap, mapBlock } from "../lib/map.mjs";
-import { tick, arrow, hand, print, chips, mark, drawing } from "../lib/parts.mjs";
+import { tick, arrow, hand, print, chips, mark, drawing, thumbLink } from "../lib/parts.mjs";
 import { entry, moreStrip } from "./work.mjs";
 
 export default function home() {
@@ -78,13 +78,10 @@ export default function home() {
 </section>`;
 
   const about = `
-<section class="nb-sec" id="about">
-  <div class="nb-head"><h2>Away from the screen</h2>${hand("pencil, guitar, a garden")}</div>
-  <ul class="nb-sketches">
-    ${sketches
-      .slice(0, 3)
-      .map((s) => `<li>${print(L, s.img, { alt: s.alt, shape: "nat", sizes: "(min-width: 900px) 340px, 80vw", caption: s.caption, handCaption: true })}</li>`)
-      .join("")}
+<section class="nb-sec quiet" id="about">
+  <h2>Away from the screen</h2>
+  <ul class="nb-thumbs small" data-gallery>
+    ${sketches.slice(0, 3).map((s) => `<li>${thumbLink(L, s.img, { alt: s.alt })}</li>`).join("")}
   </ul>
   <p class="nb-more-cta"><a class="nb-btn" href="${L("about/")}">More about me</a></p>
 </section>`;

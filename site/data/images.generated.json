@@ -268,16 +268,6 @@
    808
   ]
  },
- "sketch-colour-figure": {
-  "avg": "#aba79a",
-  "h": 1800,
-  "w": 1350,
-  "widths": [
-   480,
-   960,
-   1350
-  ]
- },
  "sketch-corridor": {
   "avg": "#afa79e",
   "h": 1800,
@@ -318,15 +308,6 @@
    960,
    1600,
    2000
-  ]
- },
- "sketch-portrait": {
-  "avg": "#bbb9b2",
-  "h": 1052,
-  "w": 684,
-  "widths": [
-   480,
-   684
   ]
  },
  "sketch-rooftop": {

@@ -244,15 +244,14 @@ export const visitedCountries = ["Bangladesh", "Turkey", "Hungary", "Sweden", "J
 // Visited only for travelling: tinted on the map, no pin. The Journey page says so in one line.
 export const justTravelling = ["Slovakia", "Austria"];
 
-// Sketches (About page; the first three also appear on the Home page). wide: true gives a picture two columns on the About page.
+// Pencil drawings. They are shown small and quiet: a row of plain thumbnails with no captions, opening larger when clicked.
+// The alt text is what screen readers read and what the photo viewer shows. The first three are also on the Home page.
 export const sketches = [
-  { img: "sketch-guitarist", alt: "Pencil drawing of a long-haired man sitting on wide steps playing an acoustic guitar, with trees and buildings fading into the distance", caption: "A guitarist on the steps. Pencil, one-point perspective." },
-  { img: "sketch-desk", alt: "Pencil drawing of a person working at a laptop on a folding desk in a bright room, with a stack of books on the floor", caption: "A desk by the window. Pencil." },
-  { img: "sketch-colour-figure", alt: "A standing human figure filled with a pattern of colourful leaves, flowers and hearts", caption: "Leaves and flowers. Colour pens on paper." },
-  { img: "sketch-corridor", alt: "Pencil drawing of a long corridor in strong one-point perspective with arched openings along its side", caption: "A corridor in one-point perspective." },
-  { img: "sketch-pavilion", alt: "Pencil drawing of a two-storey modern house with a flat roof in two-point perspective", caption: "A house in two-point perspective." },
-  { img: "sketch-rooftop", alt: "Pencil drawing of a flat rooftop with a small house, a water tank and tall palm trees behind a low brick wall", caption: "A rooftop with palms and a water tank. Pencil.", wide: true },
-  { img: "sketch-portrait", alt: "Pencil portrait of a young woman with long hair, looking at the viewer", caption: "A portrait of my wife. Pencil." },
+  { img: "sketch-guitarist", alt: "Pencil drawing of a long-haired man sitting on wide steps playing an acoustic guitar, with trees and buildings fading into the distance" },
+  { img: "sketch-desk", alt: "Pencil drawing of a person working at a laptop on a folding desk in a bright room, with a stack of books on the floor" },
+  { img: "sketch-corridor", alt: "Pencil drawing of a long corridor in strong one-point perspective with arched openings along its side" },
+  { img: "sketch-pavilion", alt: "Pencil drawing of a two-storey modern house with a flat roof in two-point perspective" },
+  { img: "sketch-rooftop", alt: "Pencil drawing of a flat rooftop with a small house, a water tank and tall palm trees behind a low brick wall" },
 ];
 
 // 3D work made for fun (About page, "Back on the screen"). wide: true gives a picture two columns.

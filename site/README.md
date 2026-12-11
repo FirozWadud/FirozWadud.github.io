@@ -59,13 +59,13 @@ or two per entry is plenty.
 3. Use the file name without the extension in a data file: `{ img: "cubesat-lab", alt: "…" }`.
    Always write an `alt`: a sentence describing what is in the picture, for people who cannot see it.
 
-Photos are shown as taped prints, with a short handwritten caption.
+Photos are shown as taped prints, with a short handwritten caption (drawings are the exception, see below).
 
-**Add your own sketch or diagram.** Draw it on paper, photograph or scan it straight on in good light, and add it
-like any other photo (steps above). It will sit on the page as a taped print. For `sketches` in `data/site.mjs`
-that is all it takes: the About page shows three across and centres a short last row, so no layout change is needed.
-Add `wide: true` to give one picture two columns (good for a landscape drawing). The first three sketches are the
-ones the home page shows.
+**Add your own sketch.** Draw it on paper, photograph or scan it straight on in good light, and add it like any
+other photo (steps above), then add a line to `sketches` in `data/site.mjs`. Drawings are kept quiet on purpose:
+small plain thumbnails in one row, no tape, no tilt and no captions, so they do not compete with the work. Clicking
+one opens it larger in the photo viewer, and the `alt` is what screen readers read. Sketches have no `wide` option or
+caption. The first three sketches are the ones the Home page shows.
 
 **Add a 3D render.** Same steps, but name the file `render-something.jpg` (the `render-` prefix makes the image
 script keep a little more quality, because smooth backgrounds band otherwise) and add it to `renders` in

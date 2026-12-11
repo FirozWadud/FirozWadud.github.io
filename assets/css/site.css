@@ -278,10 +278,16 @@ button.nb-pin::before{content:"";position:absolute;inset:-5px}
   :is(.nb-map-link,[data-view="world"]) .nb-plabel[data-for="stockholm"]::after{content:"Europe";font-size:var(--pl);line-height:calc(var(--pl) - 1px)}
 }
 
-/* ───────── prints in a row (sketches) ───────── */
-.nb-sketches{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;max-width:1100px;align-items:start}
-.nb-sketches li:nth-child(3n+2){margin-top:28px}
-.nb-sketches .print img{background:#fff}
+/* ───────── drawings, kept quiet: small plain thumbnails, no tape, tilt or captions ───────── */
+.nb-sec.quiet{padding-top:72px}
+.nb-sec.quiet h2{font-size:clamp(20px,2.3vw,24px);line-height:1.2;letter-spacing:0;font-stretch:100%;font-weight:700;color:var(--ink2)}
+.nb-quiet-note{margin-top:4px;font-size:16px;line-height:24px;color:var(--ink2)}
+.nb-thumbs{--th:112px;margin-top:16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.nb-thumbs.small{--th:96px}
+.nb-thumb{display:block;line-height:0;border-radius:2px}
+.nb-thumb img{display:block;height:var(--th);width:auto;max-width:none;border-radius:2px;outline:1px solid var(--rule);outline-offset:-1px;opacity:.88;transition:opacity .2s}
+.nb-thumb:hover img,.nb-thumb:focus-visible img{opacity:1}
+.nb-sec.quiet .nb-more-cta{margin-top:28px}
 
 /* ───────── notebook cards: ruled paper, red top edge ───────── */
 .nb-card{position:relative;background:var(--card);border:2px solid var(--ink);border-top:6px solid var(--red);border-radius:4px;padding:16px 24px 14px;background-image:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--blue) 24%,transparent) 27px 28px);background-position:0 16px}
@@ -623,7 +629,7 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-toc .nm{font-size:32px;line-height:38px}
   .nb-ledger li a{grid-template-columns:96px 52px minmax(0,1fr);gap:14px}
   .nb-ledger .sketch{width:96px}
-  .nb-sketches,.nb-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .nb-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
   .nb-wall{gap:36px 24px}
   .nb-wall>li,.nb-wall>li:nth-child(n){flex-basis:calc((100% - 24px) / 2);margin-top:0;align-self:flex-start}
   .nb-wall>li:nth-child(even){margin-top:24px}
@@ -658,6 +664,9 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
 @media (max-width:700px){
   .tl-pic{max-width:250px}
   .nb-sec{padding-top:64px}
+  .nb-sec.quiet{padding-top:56px}
+  .nb-thumbs{--th:96px;gap:10px}
+  .nb-thumbs.small{--th:84px}
   .nb-hero{padding-top:20px}
   .nb-hero .nb-lead{font-size:18px;line-height:28px}
   .nb-cta .nb-btn{flex:1 1 auto}
@@ -676,8 +685,8 @@ html:not(.js) .cp-direct{padding-left:0;border-left:0}
   .nb-next a.next{text-align:left}
   .nb-next a.next strong{justify-content:flex-start}
   .nb-ruled li{grid-template-columns:minmax(0,1fr);gap:0}
-  .nb-sketches,.nb-gallery{grid-template-columns:minmax(0,1fr);gap:36px}
-  .nb-sketches li:nth-child(3n+2),.nb-gallery li.drop{margin-top:0}
+  .nb-gallery{grid-template-columns:minmax(0,1fr);gap:36px}
+  .nb-gallery li.drop{margin-top:0}
   .nb-wall{gap:36px}
   .nb-wall>li,.nb-wall>li.wide,.nb-wall>li:nth-child(n),.nb-wall.renders>li:nth-child(n){flex-basis:100%;margin-top:0}
   .nb-gallery li.wide{grid-column:auto}

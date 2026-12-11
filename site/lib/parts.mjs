@@ -35,6 +35,12 @@ export function printLink(L, name, { alt, caption = "", ...rest }) {
   return `<a class="lb" href="${href}" data-caption="${esc(caption)}" data-alt="${esc(alt)}">${print(L, name, { alt, caption, tag: "div", ...rest })}</a>`;
 }
 
+// A small picture for a quiet row: no tape, no caption, no tilt. It still opens in the photo viewer.
+// The height is set in CSS (.nb-thumb img), so the row stays even whatever shape each picture has.
+export function thumbLink(L, name, { alt = "", sizes = "180px" } = {}) {
+  return `<a class="lb nb-thumb" href="${imgLarge(L, name)}" data-caption="" data-alt="${esc(alt)}">${img(L, name, { alt, sizes })}</a>`;
+}
+
 // A pen drawing from art.mjs by name, wrapped as a plate
 export const drawing = (name) => {
   if (!ARTS[name]) throw new Error(`Unknown drawing "${name}". Add it to ARTS in lib/art.mjs.`);

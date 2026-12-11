@@ -1,7 +1,7 @@
 import { site, mentoring, workshops, awards, languages, sketches, renders } from "../data/site.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
 import { personLd } from "../lib/layout.mjs";
-import { hand, tick, arrow, print, printLink } from "../lib/parts.mjs";
+import { hand, tick, arrow, print, printLink, thumbLink } from "../lib/parts.mjs";
 
 export default function about() {
   const L = linker(1);
@@ -48,15 +48,11 @@ export default function about() {
     ${awards.map((a, i) => `<li>${tick(i)}<span><strong>${esc(a.year)}</strong> ${esc(a.text)}</span></li>`).join("")}
   </ul>
 </section>
-<section class="nb-sec" id="away">
-  <div class="nb-head"><h2>Away from the screen</h2>${hand("I draw in pencil, play guitar and garden")}</div>
-  <ul class="nb-wall" data-gallery>
-    ${sketches
-      .map(
-        (s) =>
-          `<li${s.wide ? ' class="wide"' : ""}>${printLink(L, s.img, { alt: s.alt, caption: s.caption, shape: "nat", handCaption: true, sizes: s.wide ? "(min-width: 900px) 720px, 90vw" : "(min-width: 900px) 340px, 80vw" })}</li>`
-      )
-      .join("")}
+<section class="nb-sec quiet" id="away">
+  <h2>Away from the screen</h2>
+  <p class="nb-quiet-note">I draw in pencil, play guitar and garden.</p>
+  <ul class="nb-thumbs" data-gallery>
+    ${sketches.map((s) => `<li>${thumbLink(L, s.img, { alt: s.alt })}</li>`).join("")}
   </ul>
 </section>
 <section class="nb-sec" id="blender">
