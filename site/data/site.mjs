@@ -244,23 +244,17 @@ export const visitedCountries = ["Bangladesh", "Turkey", "Hungary", "Sweden", "J
 // Visited only for travelling: tinted on the map, no pin. The Journey page says so in one line.
 export const justTravelling = ["Slovakia", "Austria"];
 
-// Pencil drawings. They are shown small and quiet: a row of plain thumbnails with no captions, opening larger when clicked.
-// The alt text is what screen readers read and what the photo viewer shows. The first three are also on the Home page.
-export const sketches = [
-  { img: "sketch-guitarist", alt: "Pencil drawing of a long-haired man sitting on wide steps playing an acoustic guitar, with trees and buildings fading into the distance" },
-  { img: "sketch-desk", alt: "Pencil drawing of a person working at a laptop on a folding desk in a bright room, with a stack of books on the floor" },
+// Creative hobbies: pencil drawings and a little 3D. They are shown small and quiet on the About page: one row of plain
+// thumbnails with no captions, opening larger when clicked. The alt text is what screen readers read and what the photo
+// viewer shows, so say whether it is a drawing or a 3D render. home: true also puts the picture in the small row on the Home page.
+export const hobbies = [
+  { img: "sketch-guitarist", home: true, alt: "Pencil drawing of a long-haired man sitting on wide steps playing an acoustic guitar, with trees and buildings fading into the distance" },
+  { img: "sketch-desk", home: true, alt: "Pencil drawing of a person working at a laptop on a folding desk in a bright room, with a stack of books on the floor" },
   { img: "sketch-corridor", alt: "Pencil drawing of a long corridor in strong one-point perspective with arched openings along its side" },
   { img: "sketch-pavilion", alt: "Pencil drawing of a two-storey modern house with a flat roof in two-point perspective" },
   { img: "sketch-rooftop", alt: "Pencil drawing of a flat rooftop with a small house, a water tank and tall palm trees behind a low brick wall" },
-];
-
-// 3D work made for fun (About page, "Back on the screen"). wide: true gives a picture two columns.
-export const renders = [
-  { img: "render-robot-dog", alt: "A red four-legged robot dog standing on a brick-paved street among fallen autumn leaves", caption: "A robot dog on the street.", wide: true },
-  { img: "render-rover", alt: "The Blender viewport showing a four-wheeled rover chassis with spoked wheels and a black frame on a grid floor", caption: "A rover chassis." },
-  { img: "render-donut-chocolate", alt: "A rendered donut with chocolate glaze and colourful sprinkles on a red background", caption: "Chocolate donut." },
-  { img: "render-donut-pink", alt: "A rendered donut with pink glaze and colourful sprinkles on a purple background", caption: "Pink donut." },
-  { img: "render-glass-cup", alt: "A rendered purple-tinted glass cup with a handle, standing on a dark blue square", caption: "A glass cup." },
+  { img: "render-robot-dog", home: true, alt: "3D render of a red four-legged robot dog standing on a brick-paved street among fallen autumn leaves" },
+  { img: "render-donut-chocolate", alt: "3D render of a donut with chocolate glaze and colourful sprinkles on a red background" },
 ];
 
 // Hand-placed pin labels on the maps: [dx, dy, side]. side "l" puts the text to the right of the pin, "r" to its left.

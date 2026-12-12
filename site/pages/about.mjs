@@ -1,7 +1,7 @@
-import { site, mentoring, workshops, awards, languages, sketches, renders } from "../data/site.mjs";
+import { site, mentoring, workshops, awards, languages, hobbies } from "../data/site.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
 import { personLd } from "../lib/layout.mjs";
-import { hand, tick, arrow, print, printLink, thumbLink } from "../lib/parts.mjs";
+import { hand, tick, arrow, print, thumbLink } from "../lib/parts.mjs";
 
 export default function about() {
   const L = linker(1);
@@ -48,22 +48,11 @@ export default function about() {
     ${awards.map((a, i) => `<li>${tick(i)}<span><strong>${esc(a.year)}</strong> ${esc(a.text)}</span></li>`).join("")}
   </ul>
 </section>
-<section class="nb-sec quiet" id="away">
-  <h2>Away from the screen</h2>
-  <p class="nb-quiet-note">I draw in pencil, play guitar and garden.</p>
+<section class="nb-sec quiet" id="hobbies">
+  <h2>Creative hobbies</h2>
+  <p class="nb-quiet-note">I draw in pencil, do a little 3D in Blender, play guitar and garden.</p>
   <ul class="nb-thumbs" data-gallery>
-    ${sketches.map((s) => `<li>${thumbLink(L, s.img, { alt: s.alt })}</li>`).join("")}
-  </ul>
-</section>
-<section class="nb-sec" id="blender">
-  <div class="nb-head"><h2>Back on the screen</h2>${hand("3D for fun, in Blender")}</div>
-  <ul class="nb-wall renders" data-gallery>
-    ${renders
-      .map(
-        (r) =>
-          `<li${r.wide ? ' class="wide"' : ""}>${printLink(L, r.img, { alt: r.alt, caption: r.caption, shape: "nat", handCaption: true, sizes: r.wide ? "(min-width: 900px) 720px, 90vw" : "(min-width: 900px) 340px, 80vw" })}</li>`
-      )
-      .join("")}
+    ${hobbies.map((h) => `<li>${thumbLink(L, h.img, { alt: h.alt })}</li>`).join("")}
   </ul>
 </section>`;
 

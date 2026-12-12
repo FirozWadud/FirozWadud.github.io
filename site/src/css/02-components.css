@@ -173,8 +173,9 @@ button.nb-pin::before{content:"";position:absolute;inset:-5px}
 .nb-thumbs{--th:112px;margin-top:16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
 .nb-thumbs.small{--th:96px}
 .nb-thumb{display:block;line-height:0;border-radius:2px}
-.nb-thumb img{display:block;height:var(--th);width:auto;max-width:none;border-radius:2px;outline:1px solid var(--rule);outline-offset:-1px;opacity:.88;transition:opacity .2s}
-.nb-thumb:hover img,.nb-thumb:focus-visible img{opacity:1}
+/* a little paler than the page's other pictures, so a bright render does not outshine the pencil; full colour on hover and focus */
+.nb-thumb img{display:block;height:var(--th);width:auto;max-width:none;border-radius:2px;outline:1px solid var(--rule);outline-offset:-1px;opacity:.88;filter:saturate(.7);transition:opacity .2s,filter .2s}
+.nb-thumb:hover img,.nb-thumb:focus-visible img{opacity:1;filter:none}
 .nb-sec.quiet .nb-more-cta{margin-top:28px}
 
 /* ───────── notebook cards: ruled paper, red top edge ───────── */

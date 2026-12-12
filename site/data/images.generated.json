@@ -231,24 +231,6 @@
    960
   ]
  },
- "render-donut-pink": {
-  "avg": "#806a9b",
-  "h": 1080,
-  "w": 1080,
-  "widths": [
-   480,
-   960
-  ]
- },
- "render-glass-cup": {
-  "avg": "#36323c",
-  "h": 1080,
-  "w": 1080,
-  "widths": [
-   480,
-   960
-  ]
- },
  "render-robot-dog": {
   "avg": "#927e6f",
   "h": 900,
@@ -257,15 +239,6 @@
    480,
    960,
    1600
-  ]
- },
- "render-rover": {
-  "avg": "#434343",
-  "h": 600,
-  "w": 808,
-  "widths": [
-   480,
-   808
   ]
  },
  "sketch-corridor": {

@@ -1,4 +1,4 @@
-import { site, signposts, highlights, sketches } from "../data/site.mjs";
+import { site, signposts, highlights, hobbies } from "../data/site.mjs";
 import { projects } from "../data/projects.mjs";
 import { papers, thesis } from "../data/research.mjs";
 import { linker, icon, esc } from "../lib/html.mjs";
@@ -79,9 +79,9 @@ export default function home() {
 
   const about = `
 <section class="nb-sec quiet" id="about">
-  <h2>Away from the screen</h2>
+  <h2>Creative hobbies</h2>
   <ul class="nb-thumbs small" data-gallery>
-    ${sketches.slice(0, 3).map((s) => `<li>${thumbLink(L, s.img, { alt: s.alt })}</li>`).join("")}
+    ${hobbies.filter((h) => h.home).map((s) => `<li>${thumbLink(L, s.img, { alt: s.alt })}</li>`).join("")}
   </ul>
   <p class="nb-more-cta"><a class="nb-btn" href="${L("about/")}">More about me</a></p>
 </section>`;

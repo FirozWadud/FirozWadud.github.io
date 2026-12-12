@@ -7,7 +7,7 @@ run one command, and commit.
 ```
 site/
   data/        ← the words and facts. This is where almost every update happens.
-    site.mjs       name, headline, availability, skills, courses, places on the map, mentoring, awards, sketches, renders
+    site.mjs       name, headline, availability, skills, courses, places on the map, mentoring, awards, hobbies (drawings and 3D renders)
     projects.mjs   every project (three have full case-study pages)
     research.mjs   papers, thesis, research interests
     journey.mjs    the year-by-year timeline
@@ -59,18 +59,15 @@ or two per entry is plenty.
 3. Use the file name without the extension in a data file: `{ img: "cubesat-lab", alt: "…" }`.
    Always write an `alt`: a sentence describing what is in the picture, for people who cannot see it.
 
-Photos are shown as taped prints, with a short handwritten caption (drawings are the exception, see below).
+Photos are shown as taped prints, with a short handwritten caption (the Creative hobbies pictures are the exception, see below).
 
-**Add your own sketch.** Draw it on paper, photograph or scan it straight on in good light, and add it like any
-other photo (steps above), then add a line to `sketches` in `data/site.mjs`. Drawings are kept quiet on purpose:
-small plain thumbnails in one row, no tape, no tilt and no captions, so they do not compete with the work. Clicking
-one opens it larger in the photo viewer, and the `alt` is what screen readers read. Sketches have no `wide` option or
-caption. The first three sketches are the ones the Home page shows.
-
-**Add a 3D render.** Same steps, but name the file `render-something.jpg` (the `render-` prefix makes the image
-script keep a little more quality, because smooth backgrounds band otherwise) and add it to `renders` in
-`data/site.mjs`. They appear under "Back on the screen" on the About page. `wide: true` works here too. Crop a
-screenshot to the subject first (for example the Blender viewport without its side panels).
+**Add a drawing or a 3D render (Creative hobbies).** Draw on paper, photograph or scan it straight on in good light,
+or crop a render to its subject, and add it like any other photo (steps above). Name a render `render-something.jpg`
+(the `render-` prefix makes the image script keep a little more quality, because smooth backgrounds band otherwise).
+Then add a line to `hobbies` in `data/site.mjs`. The hobbies are kept quiet on purpose: small plain thumbnails in one
+row on the About page, no tape, no tilt and no captions, so they do not compete with the work. Clicking one opens it
+larger in the photo viewer, and the `alt` is what screen readers read, so say whether it is a pencil drawing or a 3D
+render. Add `home: true` to show a picture in the small row on the Home page too (three fit well).
 
 **Add a photo gallery to a project.** In `data/projects.mjs`, give the project a `gallery: [{ img, alt, caption }]`
 list. Pictures that would sit alone on a row stretch across it automatically.
