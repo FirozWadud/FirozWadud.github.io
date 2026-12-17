@@ -76,7 +76,7 @@
   </header>
   <div class="nb-case-sum">
     <dl class="nb-facts nb-card plain">
-      <div><dt>what</dt><dd>B.Sc. thesis, Computer Science and Engineering, BRAC University</dd></div><div><dt>team</dt><dd>Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam</dd></div><div><dt>supervisors</dt><dd>Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)</dd></div><div><dt>built from</dt><dd>Parts you can buy in a local market: an Arduino, a Raspberry Pi, a Jetson Nano and linear actuators</dd></div>
+      <div><dt>my part</dt><dd>The ROS side (nodes, topics, and the URDF model in Gazebo and RViz) and the vision models (dataset, detectors, tracking).</dd></div><div><dt>what</dt><dd>B.Sc. thesis, Computer Science and Engineering, BRAC University. <a href="https://hdl.handle.net/10361/21813" target="_blank" rel="noopener">Read the full thesis<span class="sr-only"> (opens in a new tab)</span></a>.</dd></div><div><dt>team</dt><dd>Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam</dd></div><div><dt>supervisors</dt><dd>Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)</dd></div><div><dt>built from</dt><dd>Parts you can buy in a local market: an Arduino, a Raspberry Pi, a Jetson Nano and linear actuators</dd></div>
     </dl>
     <ul class="nb-outcomes" aria-label="Outcomes">
       <li><svg class="mk mk-tk nb-tick" viewBox="0 0 36 34" aria-hidden="true" focusable="false"><use href="#tk0"/></svg><span><strong>6-DOF</strong> arm, driven by inverse kinematics</span></li><li><svg class="mk mk-tk nb-tick" viewBox="0 0 36 34" aria-hidden="true" focusable="false"><use href="#tk1"/></svg><span><strong>0.85 mAP</strong> best detector on a Jetson Nano (YOLOR), at 2.5 FPS</span></li><li><svg class="mk mk-tk nb-tick" viewBox="0 0 36 34" aria-hidden="true" focusable="false"><use href="#tk2"/></svg><span><strong>14,346</strong> tomatoes in our own night-time dataset, after augmentation</span></li>
@@ -107,11 +107,11 @@
 <details class="nb-fold" id="robot">
     <summary><span class="fold-title">The robot</span><span class="fold-plus" aria-hidden="true"></span></summary>
     <div class="nb-prose"><div class="nb-cards"><article class="nb-card"><h4>Moves</h4><p>A tracked base for mud and soil. The greenhouse is cut into a grid and an A* search finds the shortest path between plant beds, with ROS and Gazebo tying it together.</p></article><article class="nb-card"><h4>Reaches</h4><p>A six-degree-of-freedom arm built on feedback linear actuators. An Arduino reads the actuators' analog position, and we map those readings to joint angles in radians.</p></article><article class="nb-card"><h4>Solves</h4><p>Inverse kinematics (pseudo-inverse of the Jacobian) turns a target point in space into joint angles, so the gripper reaches the fruit.</p></article><article class="nb-card"><h4>Sees</h4><p>Cameras and a detection-and-tracking pipeline pick out ripe and unripe tomatoes, keep following each one, and check leaves for disease.</p></article></div>
-<p>Everything runs on ROS, with a Python GUI for manual and automatic control. A <strong>Raspberry Pi</strong> or <strong>Jetson Nano</strong> runs the high-level software, and three motor drivers move the arm.</p></div>
+<p>Everything runs on ROS. I set up its nodes and topics, and a URDF model of the robot in Gazebo and RViz: the joint angles go to the model first, so each arm motion can be checked before the real arm moves. A Python GUI gives manual and automatic control, a <strong>Raspberry Pi</strong> or <strong>Jetson Nano</strong> runs the high-level software, and three motor drivers move the arm.</p></div>
   </details>
 <details class="nb-fold" id="vision">
     <summary><span class="fold-title">Teaching it to see tomatoes</span><span class="fold-plus" aria-hidden="true"></span></summary>
-    <div class="nb-prose"><p>No public dataset matched our greenhouse, so we collected our own: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. We cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. We combined these with public tomato sets and trained several detectors by transfer learning.</p>
+    <div class="nb-prose"><p>No public dataset matched our greenhouse, so I collected one: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. I cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. I combined these with public tomato sets and trained several detectors by transfer learning.</p>
 <p>For disease, we compared OpenAI's CLIP with ResNet-34 as classifiers on eight tomato leaf classes (9,978 images from a public plant-disease set). Detected fruit is then followed from frame to frame with DeepSORT.</p>
 <figure class="nb-tablefig"><div class="nb-tablewrap" tabindex="0" role="region" aria-label="Table"><table class="nb-table">
 <thead><tr><th scope="col">Detector on a Jetson Nano</th><th scope="col">mAP</th><th scope="col">Frames per second</th></tr></thead>
@@ -136,6 +136,12 @@
   </ul>
 </section>
   
+<section class="nb-sec" id="links">
+  <div class="nb-head"><h2>Read more</h2></div>
+  <ul class="nb-linklist">
+    <li><a href="https://hdl.handle.net/10361/21813" target="_blank" rel="noopener"><span class="ll-title">Greenhouse monitoring and harvesting mobile robot with 6DOF manipulator utilizing ROS, inverse kinematics and deep learning models</span><span class="ll-note">The full thesis, BRAC University Institutional Repository</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
   <nav class="nb-next" aria-label="More case studies">
     <a class="prev" href="../../projects/dichari/" rel="prev">
       <span class="hand">previous</span>
@@ -154,7 +160,7 @@
     <a class="nb-textlink" href="../../assets/cv/Md-Firoz-Wadud-CV.pdf" download>CV</a>
     <a class="nb-textlink" href="https://github.com/FirozWadud" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="nb-textlink" href="https://www.linkedin.com/in/firozwadud" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></div>
-  <small>Md Firoz Wadud, Stockholm, Sweden. Last updated 12 December 2026. Plain HTML, no trackers, no cookies.</small>
+  <small>Md Firoz Wadud, Stockholm, Sweden. Last updated 18 December 2026. Plain HTML, no trackers, no cookies.</small>
 </footer>
 </div>
 <script src="../../assets/js/site.js?v=24a6e18b" defer></script>

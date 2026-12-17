@@ -136,14 +136,15 @@ export const projects = [
     date: "2021 to 2022",
     note: "my B.Sc. thesis, with three teammates",
     result: ["0.85 mAP", "for the best detector on a Jetson Nano (YOLOR), at 2.5 frames per second"],
-    role: "Thesis team member (four students)",
+    role: "ROS integration and the vision models",
     years: "2021 to 2022",
     tags: ["robotics", "vision", "edge"],
     chips: ["ROS", "Gazebo", "A* path planning", "Inverse kinematics", "YOLO", "DeepSORT", "Jetson Nano"],
     hero: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%", marks: "greenhouse-robot" },
     card: { img: "greenhouse-robot", alt: "The tracked greenhouse robot with its arm raised, holding a yellow fruit in its gripper", focus: "55% 40%" },
     facts: [
-      ["what", "B.Sc. thesis, Computer Science and Engineering, BRAC University"],
+      ["my part", "The ROS side (nodes, topics, and the URDF model in Gazebo and RViz) and the vision models (dataset, detectors, tracking)."],
+      ["what", "B.Sc. thesis, Computer Science and Engineering, BRAC University. [Read the full thesis](https://hdl.handle.net/10361/21813)."],
       ["team", "Md. Hashibul Islam, Md. Firoz Wadud, Md. Raihan Rahman and A S M Hasibul Alam"],
       ["supervisors", "Dr Md. Khalilur Rhaman (supervisor), Dr Md. Golam Rabiul Alam (co-supervisor)"],
       ["built from", "Parts you can buy in a local market: an Arduino, a Raspberry Pi, a Jetson Nano and linear actuators"],
@@ -185,13 +186,13 @@ export const projects = [
               { title: "Sees", text: "Cameras and a detection-and-tracking pipeline pick out ripe and unripe tomatoes, keep following each one, and check leaves for disease." },
             ],
           },
-          { p: "Everything runs on ROS, with a Python GUI for manual and automatic control. A **Raspberry Pi** or **Jetson Nano** runs the high-level software, and three motor drivers move the arm." },
+          { p: "Everything runs on ROS. I set up its nodes and topics, and a URDF model of the robot in Gazebo and RViz: the joint angles go to the model first, so each arm motion can be checked before the real arm moves. A Python GUI gives manual and automatic control, a **Raspberry Pi** or **Jetson Nano** runs the high-level software, and three motor drivers move the arm." },
         ],
       },
       {
         id: "vision", title: "Teaching it to see tomatoes",
         blocks: [
-          { p: "No public dataset matched our greenhouse, so we collected our own: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. We cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. We combined these with public tomato sets and trained several detectors by transfer learning." },
+          { p: "No public dataset matched our greenhouse, so I collected one: tomatoes photographed at night with a 50-lumen flashlight, and at different times of day. I cropped, re-exposed, rotated and sheared the images to avoid underfitting: 332 night images grew to 4,782 images with 14,346 labelled tomatoes. I combined these with public tomato sets and trained several detectors by transfer learning." },
           { p: "For disease, we compared OpenAI's CLIP with ResNet-34 as classifiers on eight tomato leaf classes (9,978 images from a public plant-disease set). Detected fruit is then followed from frame to frame with DeepSORT." },
           {
             table: {
@@ -222,7 +223,9 @@ export const projects = [
       { img: "greenhouse-astar", alt: "A grid map where a path found by the A star algorithm routes around black obstacle cells", caption: "A* finding a path around obstacles on the greenhouse grid." },
       { img: "greenhouse-team", alt: "Four students from the thesis team crowding into a selfie in a university room", caption: "The thesis team." },
     ],
-    links: [],
+    links: [
+      { label: "Greenhouse monitoring and harvesting mobile robot with 6DOF manipulator utilizing ROS, inverse kinematics and deep learning models", href: "https://hdl.handle.net/10361/21813", note: "The full thesis, BRAC University Institutional Repository" },
+    ],
   },
 
   // ───────────────────────────── Mongol-Tori ─────────────────────────────
@@ -244,7 +247,7 @@ export const projects = [
     hero: { img: "mongoltori-rover-field", alt: "The Mongol-Tori rover on red soil with its robotic arm raised", focus: "50% 55%", marks: "mongoltori-rover-field" },
     card: { img: "mongoltori-rover-field", alt: "The Mongol-Tori rover on red soil with its robotic arm raised", focus: "50% 55%" },
     facts: [
-      ["my part", "Electronics, the power system and autonomous navigation."],
+      ["my part", "The electronics and power system first, then autonomous navigation from the 2020 season."],
       ["team", "Students from mechanical, electronics and computer science at BRAC University"],
       ["advisors", "Dr Md. Khalilur Rhaman and Abdulla Hil Kafi"],
       ["competitions", "University Rover Challenge (USA), Indian Rover Challenge"],
@@ -273,13 +276,14 @@ export const projects = [
       {
         id: "autonomy", title: "Driving itself",
         blocks: [
-          { p: "For the autonomous traversal task I built on a proven flight-controller stack instead of starting from scratch, and added vision and obstacle sensing on top." },
+          { p: "In 2019 the rover scored zero in the autonomous task, so I took it over. I started from a flight-controller stack I knew from building drones, added vision on top, and later wrote my own stack." },
           {
             cards: [
-              { title: "Waypoints", text: "A Pixhawk 4 running ArduRover with a GPS-compass module holds position within 50 cm and follows waypoints set in Mission Planner. Skid-steer outputs are mapped by an ATmega2560 onto the motor drivers." },
+              { title: "Waypoints", text: "A Pixhawk 4 running ArduRover with a GPS-compass module follows waypoints set in Mission Planner. An ATmega2560 maps its skid-steer outputs onto the motor drivers." },
               { title: "Obstacles", text: "A 360-degree RPLidar scans around the rover. When it sees something in the path, it tells the microcontroller to steer around it and then rejoin the waypoints." },
-              { title: "Tags", text: "AR tags are recognised with OpenCV using contour detection and homography, about 80% accurate. In 2021 we added ArUco and ar_track_alvar detection." },
-              { title: "A second stack", text: "In 2021 we also built an autonomy stack from scratch on a Raspberry Pi: USB GPS and an IMU feeding a PID waypoint follower, with a map GUI on OpenStreetMap." },
+              { title: "Tags", text: "AR tags are recognised with OpenCV using contour detection and homography. In 2021 we added ArUco and ar_track_alvar detection." },
+              { title: "My own stack", text: "In 2021 I wrote a second stack from scratch on a Raspberry Pi: a USB GPS and an MPU-9250 IMU with my own compass calibration, feeding a PID waypoint follower, with a map GUI on OpenStreetMap." },
+              { title: "ROS", text: "I then connected the Raspberry Pi to ROS Melodic. The base station runs the master and sends manual driving and autonomous commands, and a node on the rover turns them into motor commands." },
             ],
           },
           { p: "To find hidden objects the AI sub-team ran pre-trained Single Shot Detectors on an NVIDIA Jetson Nano." },
@@ -306,7 +310,8 @@ export const projects = [
           { p: "A rover that crosses rough ground gets bumped, shorted and wired by tired students. The electronics were designed for that." },
           {
             ul: [
-              "Modular boards that plug in, so a faulty one can be swapped and debugged on the bench.",
+              "I designed, printed and wired the PCBs and the power distribution for four drive motors, six arm motors, two extender actuators, cameras and radio, GPS, IMU and LiDAR, and a science module with 14 sensors.",
+              "Modular boards that plug in, so a faulty one can be swapped during a competition and debugged on the bench.",
               "Back-EMF-protected 30 A motor drivers for smooth wheel control, and a Schottky-diode reverse-polarity circuit that saves the devices from a wrongly connected battery.",
               "Over-current protection on the main board and a high-current kill switch for emergency shutdown.",
               "One centralised power system, so every part of the rover runs out of charge at the same time: about 45 to 48 minutes on a full set of batteries.",

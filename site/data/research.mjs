@@ -59,6 +59,7 @@ export const thesis = {
   doodle: "thesisDoodle",
   plain: "A tracked robot with a six-joint arm that finds ripe tomatoes in a greenhouse and reaches out to pick them.",
   caseStudy: "projects/greenhouse-robot/",
+  link: "https://hdl.handle.net/10361/21813",
 };
 
 // Questions I want to work on next. Shown as open boxes on the Research page.

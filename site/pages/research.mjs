@@ -54,7 +54,7 @@ export default function research() {
       <p class="plain">${esc(thesis.plain)}</p>
       <p class="authors">${authorList(thesis.authors)}</p>
       <p class="venue">${esc(thesis.school)}. ${esc(thesis.supervisors)}.</p>
-      <p class="pp-actions"><a class="nb-btn small" href="${L(thesis.caseStudy)}">Read the case study ${icon("arrow")}</a></p>
+      <p class="pp-actions"><a class="nb-btn small" href="${L(thesis.caseStudy)}">Read the case study ${icon("arrow")}</a>${thesis.link ? ` <a class="nb-btn small" href="${thesis.link}" target="_blank" rel="noopener">${icon("up-right")}Read the thesis<span class="sr-only"> (opens in a new tab)</span></a>` : ""}</p>
     </div>
   </article>
   <p class="nb-fine">Want to read one in full? ${emailLink(L, { cls: "nb-textlink", html: "Email me" })} and I’ll point you to the best way to get it.</p>
